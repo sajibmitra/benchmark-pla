@@ -135,6 +135,12 @@ class OptimizedRPLACalculation(CostCalculation):
         self.garbages+=total_garbages
         self.ancilla_input_count+=total_ancilla_input_count
         self.feynman_xor_plane_gates = int(total_fg_gates)
+        self._finish_xor_overlay(
+            nabla=count_nabla,
+            triangle=count_triangle,
+            lambda_xor=count_lambda,
+            xdot=xdot,
+        )
 
         # Print results
         if not self.quiet:
@@ -170,6 +176,7 @@ class OptimizedRPLACalculation(CostCalculation):
         # Products whose cube matched P_QG (already generated): skip further AND ops for them
         skipped_generated_product_idx: set[int] = set()
         ndot = 0
+        n_swap_literals = 0
         template_counts = {
             'α': 0, 'β': 0, 'γ': 0, 'π': 0,
             'α_prime': 0, 'β_prime': 0, 'γ_prime': 0, 'π_prime': 0
@@ -240,9 +247,11 @@ class OptimizedRPLACalculation(CostCalculation):
                                 else:
                                     skipped_generated_product_idx.add(i)
                                     ndot += 1
-                # else:
-                #     # Algorithm 4 line 32: no product contains both I_g and I_h
-                #     self.swap_literals_alg2(g, h)
+                else:
+                    # Algorithm 4 line 32 would SwapLiterals; Prefix Cube does not
+                    # permute rails (primed templates absorb polarity instead).
+                    n_swap_literals += 1
+                    # self.swap_literals_alg2(g, h)
         # Calculate AND plane statistics
         total_and_operations = sum(p.getSize() - 1 for p in self.products if p.getSize() > 1)
         and_tdot = ndot
@@ -283,7 +292,23 @@ class OptimizedRPLACalculation(CostCalculation):
         self.gates += total_gates
         self.garbages += total_garbages
         self.ancilla_input_count += total_ancilla_input_count
-        
+        primed = (
+            template_counts["α_prime"]
+            + template_counts["β_prime"]
+            + template_counts["γ_prime"]
+            + template_counts["π_prime"]
+        )
+        # Prefix Cube reports primed OpAND templates as literal swaps and does
+        # not execute SwapLiterals (n_swap_literals is counted, not added).
+        self._finish_and_overlay(
+            primed=primed,
+            swap_literals=0,
+            ndot=ndot,
+            n_inputs=self._opt_total_literals,
+            g_and=total_gates,
+        )
+        self.n_deferred_swap_pairs = int(n_swap_literals)
+
         # Calculate delay (AND plane only)
         self.delay = 0
         for product in self.products:

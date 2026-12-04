@@ -90,6 +90,14 @@ class Tara2016Calculation(CostCalculation):
         self.and_template_gate_total = tb
         self.umg_template_gates = tb
         self.ung_template_gates = 0
+        self._finish_and_overlay(
+            primed=0,
+            swap_literals=0,
+            ndot=ndot,
+            n_inputs=n_lit,
+            g_and=tb,
+            extra_copies=f2g,
+        )
 
         # Theorem 2: GB_AND = i + q − DOT (q = realized TB ANDs).
         gb_and = max(0, n_lit + tb - ndot)
@@ -140,6 +148,7 @@ class Tara2016Calculation(CostCalculation):
         gtc = 0
         gbc = 0
         ndot = 0
+        xor_copies = 0
 
         for fn in ordered_fns:
             for k, pj in enumerate(fn.productsList):
@@ -153,6 +162,7 @@ class Tara2016Calculation(CostCalculation):
                         ndot += 1
                     else:
                         gtc += 1
+                        xor_copies += 1
                 elif is_last_share:
                     gtc += 1
                     gbc += 1
@@ -174,6 +184,12 @@ class Tara2016Calculation(CostCalculation):
         self.gates += fg
         self.garbages += gb_xor
         self.ancilla_input_count += ai_xor
+        self._finish_xor_overlay(
+            nabla=xor_copies,
+            triangle=0,
+            lambda_xor=max(0, fg - xor_copies),
+            xdot=ndot,
+        )
 
         if not self.quiet:
             print("==========================================================")

@@ -42,6 +42,7 @@ class Mitra2016Calculation(OptimizedRPLACalculation):
         }
 
         n_lit = self._opt_total_literals
+        n_swap_literals = 0
         for g in range(n_lit - 1):
             for h in range(g + 1, n_lit):
                 swap_flag = 0
@@ -53,8 +54,9 @@ class Mitra2016Calculation(OptimizedRPLACalculation):
 
                 if swap_flag <= 0:
                     # Alg. 4 line 32 — SwapLiterals when no mutual products.
-                    # Deferred: global column swaps destabilize ESOP cubes in this
-                    # host representation; paper Java grid tracks line signals separately.
+                    # Counted as a literal swap even though the host representation
+                    # does not permute cube columns (that would destabilize ESOP bits).
+                    n_swap_literals += 1
                     continue
 
                 for i in range(len(self.products)):
@@ -140,6 +142,19 @@ class Mitra2016Calculation(OptimizedRPLACalculation):
         self.gates += total_gates
         self.garbages += total_garbages
         self.ancilla_input_count += total_ancilla_input_count
+        primed = (
+            template_counts["α_prime"]
+            + template_counts["β_prime"]
+            + template_counts["γ_prime"]
+            + template_counts["π_prime"]
+        )
+        self._finish_and_overlay(
+            primed=primed,
+            swap_literals=n_swap_literals,
+            ndot=ndot,
+            n_inputs=n_lit,
+            g_and=total_gates,
+        )
 
         self.delay = 0
         for product in self.products:

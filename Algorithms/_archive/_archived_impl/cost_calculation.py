@@ -21,6 +21,66 @@ class CostCalculation:
         self.umg_template_gates = 0
         self.ung_template_gates = 0
         self.and_template_gate_total = 0
+        # Table 9 construction primitives (SW, CP, RX, OP, BU)
+        self.n_literal_swaps = 0
+        self.n_signal_copies = 0
+        self.n_routing_cross = 0
+        self.n_output_preserve = 0
+        self.n_bennett_uncompute = 0
+        self.n_and_dot = 0
+        self.n_xor_dot = 0
+        self.n_primed_templates = 0
+        self.n_swap_literals = 0
+        self.n_nabla = 0
+        self.n_triangle = 0
+        self.n_lambda = 0
+        self.n_f2g_copies = 0
+
+    def overlay_metrics(self) -> dict:
+        """Literal swaps, signal copies, routing crossings, output preservations, Bennett uncompute."""
+        return {
+            "sw": int(self.n_literal_swaps),
+            "cp": int(self.n_signal_copies),
+            "rx": int(self.n_routing_cross),
+            "op": int(self.n_output_preserve),
+            "bu": int(self.n_bennett_uncompute),
+        }
+
+    def _finish_and_overlay(
+        self,
+        *,
+        primed: int,
+        swap_literals: int,
+        ndot: int,
+        n_inputs: int,
+        g_and: int,
+        extra_copies: int = 0,
+    ) -> None:
+        self.n_primed_templates = int(primed)
+        self.n_swap_literals = int(swap_literals)
+        self.n_literal_swaps = int(primed) + int(swap_literals)
+        self.n_and_dot = int(ndot)
+        self.n_f2g_copies = int(extra_copies)
+        self.n_output_preserve = int(n_inputs)
+        self.n_bennett_uncompute = int(max(0, g_and))
+
+    def _finish_xor_overlay(
+        self,
+        *,
+        nabla: int = 0,
+        triangle: int = 0,
+        lambda_xor: int = 0,
+        xdot: int = 0,
+        extra_copies: int = 0,
+    ) -> None:
+        self.n_nabla = int(nabla)
+        self.n_triangle = int(triangle)
+        self.n_lambda = int(lambda_xor)
+        self.n_xor_dot = int(xdot)
+        self.n_signal_copies = (
+            int(nabla) + int(triangle) + int(extra_copies) + int(self.n_f2g_copies)
+        )
+        self.n_routing_cross = int(self.n_and_dot) + int(xdot)
 
     def xorPlane(self, plane_banner="Mitra2012 Design"):
         self.xorTDOT = 0
