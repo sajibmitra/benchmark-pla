@@ -1,0 +1,11 @@
+# Benchmark "newtpla1" written by ABC on Fri Dec  4 16:25:21 2026
+.i 10
+.o 2
+.ilb pi0 pi1 pi2 pi3 pi4 pi5 pi6 pi7 pi8 pi9
+.ob po0 po1
+.p 4
+10-000111- 10
+-01000111- 10
+00-000111- 01
+10100011-1 01
+.e

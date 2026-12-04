@@ -1,0 +1,14 @@
+# Benchmark "newapla2" written by ABC on Fri Dec  4 16:25:20 2026
+.i 6
+.o 7
+.ilb pi0 pi1 pi2 pi3 pi4 pi5
+.ob po0 po1 po2 po3 po4 po5 po6
+.p 7
+110011 1000000
+010011 0100000
+111011 0010000
+011011 0001000
+101011 0000100
+001011 0000010
+100011 0000001
+.e
