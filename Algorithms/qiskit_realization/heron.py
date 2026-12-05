@@ -122,7 +122,7 @@ def check(n, m, rows, out, operations):
     return len(tests)
 
 
-def compile_heron(width, operations):
+def phase_circuit(width, operations):
     # Explicit phase-gate expansion gives both methods the same optimization input.
     circuit = QuantumCircuit(width)
     for *controls, target in operations:
@@ -132,7 +132,13 @@ def compile_heron(width, operations):
             circuit.h(target)
             (circuit.cz if len(controls) == 1 else circuit.ccz)(*controls, target)
             circuit.h(target)
-    native = transpile(circuit, basis_gates=list(BASIS), optimization_level=2, seed_transpiler=42)
+    return circuit
+
+
+def compile_heron(width, operations, *, optimization_level=2):
+    circuit = phase_circuit(width, operations)
+    native = transpile(circuit, basis_gates=list(BASIS), optimization_level=optimization_level,
+                       seed_transpiler=42)
     if set(native.count_ops()) - set(BASIS) or native.num_qubits != width:
         raise ValueError("Unexpected basis or width after unrouted compilation")
     return native
