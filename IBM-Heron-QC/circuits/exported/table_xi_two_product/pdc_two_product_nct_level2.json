@@ -1,0 +1,73 @@
+{
+  "name": "pdc_two_product_nct_level2",
+  "benchmark": "pdc",
+  "method": "nct",
+  "description": "Table XI two-product nct for pdc: ranks 154,192, shared_prefix=13",
+  "n_inputs": 14,
+  "n_work": 25,
+  "n_outputs": 3,
+  "optimization_level": 2,
+  "operations": 1651,
+  "depth": 555,
+  "qubits": 42,
+  "gate_counts": {
+    "rz": 648,
+    "sx": 606,
+    "cz": 303,
+    "x": 94
+  },
+  "esop_sha256": "6d1f097ac4b77c7ba74950a6e6b0b494f51fe0c09de84f89431956c0f0b36858",
+  "input_names": [
+    "d",
+    "b",
+    "c",
+    "a",
+    "e",
+    "f",
+    "g",
+    "l",
+    "m",
+    "n",
+    "o",
+    "p",
+    "k",
+    "h"
+  ],
+  "output_names": [
+    "f5",
+    "f20",
+    "f27"
+  ],
+  "active_input_indices": [
+    3,
+    1,
+    2,
+    0,
+    4,
+    5,
+    6,
+    11,
+    12,
+    13,
+    14,
+    15,
+    10,
+    7
+  ],
+  "active_output_indices": [
+    4,
+    19,
+    26
+  ],
+  "rank_1": 154,
+  "rank_2": 192,
+  "pattern_1": "0000111---011111",
+  "pattern_2": "00001110--011111",
+  "shared_prefix": 13,
+  "manuscript_ref": "Table XI two-product companion (table_rep20_heron_two)",
+  "files": {
+    "qpy": "pdc_two_product_nct_level2.qpy",
+    "qasm": "pdc_two_product_nct_level2.qasm",
+    "json": "pdc_two_product_nct_level2.json"
+  }
+}

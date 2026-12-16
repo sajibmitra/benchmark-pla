@@ -1,0 +1,7 @@
+# IBM Quantum Open Plan / Heron hardware kit for misex1 (Fig. 5)
+qiskit>=2.6.2,<3
+qiskit-ibm-runtime>=0.40
+qiskit-aer>=0.14
+numpy>=1.24
+matplotlib>=3.8
+python-dotenv>=1.0

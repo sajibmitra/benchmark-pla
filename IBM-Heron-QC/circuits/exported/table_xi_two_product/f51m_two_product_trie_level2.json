@@ -1,0 +1,59 @@
+{
+  "name": "f51m_two_product_trie_level2",
+  "benchmark": "f51m",
+  "method": "trie",
+  "description": "Table XI two-product trie for f51m: ranks 47,63, shared_prefix=7",
+  "n_inputs": 8,
+  "n_work": 7,
+  "n_outputs": 2,
+  "optimization_level": 2,
+  "operations": 494,
+  "depth": 280,
+  "qubits": 17,
+  "gate_counts": {
+    "rz": 195,
+    "sx": 186,
+    "cz": 93,
+    "x": 20
+  },
+  "esop_sha256": "6a15704c77bc9744ce2b0ad07f2605d7535b0b8bbf5d4451198964d3a7672e99",
+  "input_names": [
+    "e",
+    "d",
+    "f",
+    "c",
+    "g",
+    "b",
+    "h",
+    "a"
+  ],
+  "output_names": [
+    "f1",
+    "f2"
+  ],
+  "active_input_indices": [
+    4,
+    3,
+    5,
+    2,
+    6,
+    1,
+    7,
+    0
+  ],
+  "active_output_indices": [
+    0,
+    1
+  ],
+  "rank_1": 47,
+  "rank_2": 63,
+  "pattern_1": "-0110010",
+  "pattern_2": "00110010",
+  "shared_prefix": 7,
+  "manuscript_ref": "Table XI two-product companion (table_rep20_heron_two)",
+  "files": {
+    "qpy": "f51m_two_product_trie_level2.qpy",
+    "qasm": "f51m_two_product_trie_level2.qasm",
+    "json": "f51m_two_product_trie_level2.json"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "misex1_two_product_heron_level2",
+  "description": "Two-product misex1 subset (P5,P11) with shared b'c' UNG prefix; budget-friendly Open Plan smoke circuit.",
+  "n_inputs": 5,
+  "n_work": 6,
+  "n_outputs": 5,
+  "optimization_level": 2,
+  "operations": 432,
+  "depth": 183,
+  "qubits": 16,
+  "gate_counts": {
+    "rz": 167,
+    "sx": 164,
+    "cz": 86,
+    "x": 15
+  },
+  "esop_sha256": "be1f29f0595bdc542ff4f9cbbd7460157c7e6fe53403f844f258fbd4cb726c7d",
+  "input_names": [
+    "b",
+    "c",
+    "a",
+    "d",
+    "g"
+  ],
+  "output_names": [
+    "f2",
+    "f3",
+    "f5",
+    "f6",
+    "f7"
+  ],
+  "manuscript_ref": "Table qiskit_two_product / shared-prefix Heron illustration",
+  "files": {
+    "qpy": "misex1_two_product_heron_level2.qpy",
+    "qasm": "misex1_two_product_heron_level2.qasm"
+  }
+}

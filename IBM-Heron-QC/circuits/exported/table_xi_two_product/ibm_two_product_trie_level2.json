@@ -1,0 +1,71 @@
+{
+  "name": "ibm_two_product_trie_level2",
+  "benchmark": "ibm",
+  "method": "trie",
+  "description": "Table XI two-product trie for ibm: ranks 1161,1162, shared_prefix=12",
+  "n_inputs": 14,
+  "n_work": 13,
+  "n_outputs": 2,
+  "optimization_level": 2,
+  "operations": 902,
+  "depth": 500,
+  "qubits": 29,
+  "gate_counts": {
+    "rz": 356,
+    "sx": 342,
+    "cz": 171,
+    "x": 33
+  },
+  "esop_sha256": "4409de6f53417a9aa6ce793c7334d49884e9d7ac8db6c4306d8dedc11659a753",
+  "input_names": [
+    "h",
+    "e",
+    "g",
+    "o",
+    "q",
+    "c",
+    "i",
+    "d",
+    "f",
+    "j",
+    "a",
+    "b",
+    "y",
+    "}"
+  ],
+  "output_names": [
+    "f6",
+    "f8"
+  ],
+  "active_input_indices": [
+    7,
+    4,
+    6,
+    14,
+    16,
+    2,
+    8,
+    3,
+    5,
+    9,
+    0,
+    1,
+    24,
+    28
+  ],
+  "active_output_indices": [
+    5,
+    7
+  ],
+  "rank_1": 1161,
+  "rank_2": 1162,
+  "pattern_1": "1010000101----1-0-----------1-------------------",
+  "pattern_2": "1010000101----1-0-------1-----------------------",
+  "shared_prefix": 12,
+  "manuscript_ref": "Table XI two-product companion (table_rep20_heron_two)",
+  "files": {
+    "qpy": "ibm_two_product_trie_level2.qpy",
+    "qasm": "ibm_two_product_trie_level2.qasm",
+    "json": "ibm_two_product_trie_level2.json"
+  }
+}

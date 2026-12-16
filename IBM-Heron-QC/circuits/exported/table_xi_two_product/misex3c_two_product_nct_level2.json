@@ -1,0 +1,71 @@
+{
+  "name": "misex3c_two_product_nct_level2",
+  "benchmark": "misex3c",
+  "method": "nct",
+  "description": "Table XI two-product nct for misex3c: ranks 1142,1170, shared_prefix=13",
+  "n_inputs": 14,
+  "n_work": 26,
+  "n_outputs": 2,
+  "optimization_level": 2,
+  "operations": 1709,
+  "depth": 555,
+  "qubits": 42,
+  "gate_counts": {
+    "rz": 675,
+    "sx": 628,
+    "cz": 314,
+    "x": 92
+  },
+  "esop_sha256": "502cf1188831c7e0017cd01cec6b15f2556e652df94410045c30c6d420d72b58",
+  "input_names": [
+    "m",
+    "e",
+    "n",
+    "f",
+    "d",
+    "j",
+    "h",
+    "i",
+    "k",
+    "c",
+    "g",
+    "b",
+    "l",
+    "a"
+  ],
+  "output_names": [
+    "f13",
+    "f14"
+  ],
+  "active_input_indices": [
+    12,
+    4,
+    13,
+    5,
+    3,
+    9,
+    7,
+    8,
+    10,
+    2,
+    6,
+    1,
+    11,
+    0
+  ],
+  "active_output_indices": [
+    12,
+    13
+  ],
+  "rank_1": 1142,
+  "rank_2": 1170,
+  "pattern_1": "01100010001110",
+  "pattern_2": "11100010001110",
+  "shared_prefix": 13,
+  "manuscript_ref": "Table XI two-product companion (table_rep20_heron_two)",
+  "files": {
+    "qpy": "misex3c_two_product_nct_level2.qpy",
+    "qasm": "misex3c_two_product_nct_level2.qasm",
+    "json": "misex3c_two_product_nct_level2.json"
+  }
+}

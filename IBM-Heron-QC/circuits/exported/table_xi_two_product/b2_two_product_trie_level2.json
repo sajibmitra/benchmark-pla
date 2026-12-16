@@ -1,0 +1,67 @@
+{
+  "name": "b2_two_product_trie_level2",
+  "benchmark": "b2",
+  "method": "trie",
+  "description": "Table XI two-product trie for b2: ranks 225,226, shared_prefix=11",
+  "n_inputs": 12,
+  "n_work": 11,
+  "n_outputs": 2,
+  "optimization_level": 2,
+  "operations": 772,
+  "depth": 432,
+  "qubits": 25,
+  "gate_counts": {
+    "rz": 305,
+    "sx": 290,
+    "cz": 145,
+    "x": 32
+  },
+  "esop_sha256": "42bd6795568fb53343176bb432b9022dcd585d475cb05454e3b2472f5c2c2933",
+  "input_names": [
+    "n",
+    "k",
+    "l",
+    "o",
+    "m",
+    "g",
+    "f",
+    "a",
+    "i",
+    "e",
+    "h",
+    "j"
+  ],
+  "output_names": [
+    "f9",
+    "f11"
+  ],
+  "active_input_indices": [
+    13,
+    10,
+    11,
+    14,
+    12,
+    6,
+    5,
+    0,
+    8,
+    4,
+    7,
+    9
+  ],
+  "active_output_indices": [
+    8,
+    10
+  ],
+  "rank_1": 225,
+  "rank_2": 226,
+  "pattern_1": "0---10010-11100-",
+  "pattern_2": "0---10010011100-",
+  "shared_prefix": 11,
+  "manuscript_ref": "Table XI two-product companion (table_rep20_heron_two)",
+  "files": {
+    "qpy": "b2_two_product_trie_level2.qpy",
+    "qasm": "b2_two_product_trie_level2.qasm",
+    "json": "b2_two_product_trie_level2.json"
+  }
+}

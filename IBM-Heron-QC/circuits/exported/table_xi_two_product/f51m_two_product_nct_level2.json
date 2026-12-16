@@ -1,0 +1,59 @@
+{
+  "name": "f51m_two_product_nct_level2",
+  "benchmark": "f51m",
+  "method": "nct",
+  "description": "Table XI two-product nct for f51m: ranks 47,63, shared_prefix=7",
+  "n_inputs": 8,
+  "n_work": 13,
+  "n_outputs": 2,
+  "optimization_level": 2,
+  "operations": 859,
+  "depth": 326,
+  "qubits": 23,
+  "gate_counts": {
+    "rz": 339,
+    "sx": 316,
+    "cz": 158,
+    "x": 46
+  },
+  "esop_sha256": "6a15704c77bc9744ce2b0ad07f2605d7535b0b8bbf5d4451198964d3a7672e99",
+  "input_names": [
+    "e",
+    "d",
+    "f",
+    "c",
+    "g",
+    "b",
+    "h",
+    "a"
+  ],
+  "output_names": [
+    "f1",
+    "f2"
+  ],
+  "active_input_indices": [
+    4,
+    3,
+    5,
+    2,
+    6,
+    1,
+    7,
+    0
+  ],
+  "active_output_indices": [
+    0,
+    1
+  ],
+  "rank_1": 47,
+  "rank_2": 63,
+  "pattern_1": "-0110010",
+  "pattern_2": "00110010",
+  "shared_prefix": 7,
+  "manuscript_ref": "Table XI two-product companion (table_rep20_heron_two)",
+  "files": {
+    "qpy": "f51m_two_product_nct_level2.qpy",
+    "qasm": "f51m_two_product_nct_level2.qasm",
+    "json": "f51m_two_product_nct_level2.json"
+  }
+}

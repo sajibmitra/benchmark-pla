@@ -1,0 +1,44 @@
+{
+  "timestamp_utc": "20261215T175051Z",
+  "benchmark": "ryy6",
+  "method": "trie",
+  "circuit": "ryy6_two_product_trie_level2",
+  "manuscript_ref": "Table XI two-product companion (table_rep20_heron_two)",
+  "backend": "ibm_kingston",
+  "input_bits": 0,
+  "input_bits_bin": "00000000000000",
+  "expected_output_bits": 0,
+  "expected_output_bin": "0",
+  "shots": 256,
+  "gate_counts": {
+    "rz": 386,
+    "sx": 365,
+    "cz": 184,
+    "x": 42
+  },
+  "unrouted": {
+    "ops": 977,
+    "depth": 557,
+    "qubits": 29
+  },
+  "isa": {
+    "ops": 1252,
+    "depth": 799,
+    "qubits": 156
+  },
+  "shared_prefix": 12,
+  "rank_1": 119,
+  "rank_2": 123,
+  "pattern_1": "-01101010-10110-",
+  "pattern_2": "-01101010011110-",
+  "dry_run": false,
+  "transpile_only": false,
+  "job_id": "dcgns1851mas73dhs550",
+  "usage": "0",
+  "counts": {
+    "0": 225,
+    "1": 31
+  },
+  "mode_output_bin": "0",
+  "match_expected": true
+}

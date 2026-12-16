@@ -1,0 +1,104 @@
+{
+  "timestamp_utc": "20261215T174816Z",
+  "benchmark": "misex3c",
+  "nct": {
+    "timestamp_utc": "20261215T174816Z",
+    "benchmark": "misex3c",
+    "method": "nct",
+    "circuit": "misex3c_two_product_nct_level2",
+    "manuscript_ref": "Table XI two-product companion (table_rep20_heron_two)",
+    "backend": "ibm_kingston",
+    "input_bits": 0,
+    "input_bits_bin": "00000000000000",
+    "expected_output_bits": 0,
+    "expected_output_bin": "00",
+    "shots": 256,
+    "gate_counts": {
+      "rz": 675,
+      "sx": 628,
+      "cz": 314,
+      "x": 92
+    },
+    "unrouted": {
+      "ops": 1709,
+      "depth": 555,
+      "qubits": 42
+    },
+    "isa": {
+      "ops": 3076,
+      "depth": 1075,
+      "qubits": 156
+    },
+    "shared_prefix": 13,
+    "rank_1": 1142,
+    "rank_2": 1170,
+    "pattern_1": "01100010001110",
+    "pattern_2": "11100010001110",
+    "dry_run": false,
+    "transpile_only": false,
+    "job_id": "dcgnqooo52fc7384afug",
+    "usage": "0",
+    "counts": {
+      "00": 211,
+      "01": 10,
+      "10": 32,
+      "11": 3
+    },
+    "mode_output_bin": "00",
+    "match_expected": true
+  },
+  "trie": {
+    "timestamp_utc": "20261215T174816Z",
+    "benchmark": "misex3c",
+    "method": "trie",
+    "circuit": "misex3c_two_product_trie_level2",
+    "manuscript_ref": "Table XI two-product companion (table_rep20_heron_two)",
+    "backend": "ibm_kingston",
+    "input_bits": 0,
+    "input_bits_bin": "00000000000000",
+    "expected_output_bits": 0,
+    "expected_output_bin": "00",
+    "shots": 256,
+    "gate_counts": {
+      "rz": 379,
+      "sx": 367,
+      "cz": 184,
+      "x": 38
+    },
+    "unrouted": {
+      "ops": 968,
+      "depth": 554,
+      "qubits": 30
+    },
+    "isa": {
+      "ops": 1227,
+      "depth": 791,
+      "qubits": 156
+    },
+    "shared_prefix": 13,
+    "rank_1": 1142,
+    "rank_2": 1170,
+    "pattern_1": "01100010001110",
+    "pattern_2": "11100010001110",
+    "dry_run": false,
+    "transpile_only": false,
+    "job_id": "dcgnqsdq9bcs73a9jg40",
+    "usage": "0",
+    "counts": {
+      "00": 222,
+      "01": 20,
+      "10": 11,
+      "11": 3
+    },
+    "mode_output_bin": "00",
+    "match_expected": true
+  },
+  "deltas": {
+    "unrouted_g": -741,
+    "unrouted_d": -1,
+    "unrouted_q": -12,
+    "isa_g": -1849,
+    "isa_d": -284,
+    "isa_q": 0
+  }
+}

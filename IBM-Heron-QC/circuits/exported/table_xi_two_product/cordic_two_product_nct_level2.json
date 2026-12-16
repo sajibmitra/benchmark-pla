@@ -1,0 +1,77 @@
+{
+  "name": "cordic_two_product_nct_level2",
+  "benchmark": "cordic",
+  "method": "nct",
+  "description": "Table XI two-product nct for cordic: ranks 1,13, shared_prefix=16",
+  "n_inputs": 18,
+  "n_work": 32,
+  "n_outputs": 1,
+  "optimization_level": 2,
+  "operations": 2105,
+  "depth": 669,
+  "qubits": 51,
+  "gate_counts": {
+    "rz": 835,
+    "sx": 770,
+    "cz": 386,
+    "x": 114
+  },
+  "esop_sha256": "1fbe30d486f880c70df67180f7dd596f945ddb0c10d4f6e41967e56b1c36da9f",
+  "input_names": [
+    "g",
+    "h",
+    "i",
+    "j",
+    "k",
+    "l",
+    "m",
+    "n",
+    "t",
+    "w",
+    "q",
+    "r",
+    "s",
+    "u",
+    "v",
+    "f",
+    "o",
+    "p"
+  ],
+  "output_names": [
+    "f2"
+  ],
+  "active_input_indices": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    19,
+    22,
+    16,
+    17,
+    18,
+    20,
+    21,
+    5,
+    14,
+    15
+  ],
+  "active_output_indices": [
+    1
+  ],
+  "rank_1": 1,
+  "rank_2": 13,
+  "pattern_1": "-----000000000-01000000",
+  "pattern_2": "-----0000000001-1000000",
+  "shared_prefix": 16,
+  "manuscript_ref": "Table XI two-product companion (table_rep20_heron_two)",
+  "files": {
+    "qpy": "cordic_two_product_nct_level2.qpy",
+    "qasm": "cordic_two_product_nct_level2.qasm",
+    "json": "cordic_two_product_nct_level2.json"
+  }
+}

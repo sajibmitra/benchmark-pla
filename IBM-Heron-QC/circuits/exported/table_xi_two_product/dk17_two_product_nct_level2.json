@@ -1,0 +1,63 @@
+{
+  "name": "dk17_two_product_nct_level2",
+  "benchmark": "dk17",
+  "method": "nct",
+  "description": "Table XI two-product nct for dk17: ranks 1,2, shared_prefix=9",
+  "n_inputs": 10,
+  "n_work": 17,
+  "n_outputs": 2,
+  "optimization_level": 2,
+  "operations": 1121,
+  "depth": 403,
+  "qubits": 29,
+  "gate_counts": {
+    "rz": 444,
+    "sx": 412,
+    "cz": 206,
+    "x": 59
+  },
+  "esop_sha256": "6216a85443770e90760bf4d4ce461021c38df534d242fed133d93434e0d88909",
+  "input_names": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h",
+    "i",
+    "j"
+  ],
+  "output_names": [
+    "f4",
+    "f9"
+  ],
+  "active_input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "active_output_indices": [
+    3,
+    8
+  ],
+  "rank_1": 1,
+  "rank_2": 2,
+  "pattern_1": "000000010-",
+  "pattern_2": "0000000100",
+  "shared_prefix": 9,
+  "manuscript_ref": "Table XI two-product companion (table_rep20_heron_two)",
+  "files": {
+    "qpy": "dk17_two_product_nct_level2.qpy",
+    "qasm": "dk17_two_product_nct_level2.qasm",
+    "json": "dk17_two_product_nct_level2.json"
+  }
+}

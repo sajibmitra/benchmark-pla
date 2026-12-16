@@ -1,0 +1,77 @@
+{
+  "name": "table5_two_product_nct_level2",
+  "benchmark": "table5",
+  "method": "nct",
+  "description": "Table XI two-product nct for table5: ranks 90,91, shared_prefix=14",
+  "n_inputs": 16,
+  "n_work": 29,
+  "n_outputs": 3,
+  "optimization_level": 2,
+  "operations": 1911,
+  "depth": 631,
+  "qubits": 48,
+  "gate_counts": {
+    "rz": 753,
+    "sx": 702,
+    "cz": 351,
+    "x": 105
+  },
+  "esop_sha256": "396c67cd2c7f7d2d9efbc1adb32a328aa16a5ad4d681d6838cce0ad6aeec2d6c",
+  "input_names": [
+    "n",
+    "a",
+    "b",
+    "e",
+    "h",
+    "c",
+    "d",
+    "o",
+    "p",
+    "i",
+    "j",
+    "k",
+    "l",
+    "m",
+    "q",
+    "f"
+  ],
+  "output_names": [
+    "f2",
+    "f11",
+    "f13"
+  ],
+  "active_input_indices": [
+    13,
+    0,
+    1,
+    4,
+    7,
+    2,
+    3,
+    14,
+    15,
+    8,
+    9,
+    10,
+    11,
+    12,
+    16,
+    5
+  ],
+  "active_output_indices": [
+    1,
+    10,
+    12
+  ],
+  "rank_1": 90,
+  "rank_2": 91,
+  "pattern_1": "000110-110001110-",
+  "pattern_2": "000110-1100011101",
+  "shared_prefix": 14,
+  "manuscript_ref": "Table XI two-product companion (table_rep20_heron_two)",
+  "files": {
+    "qpy": "table5_two_product_nct_level2.qpy",
+    "qasm": "table5_two_product_nct_level2.qasm",
+    "json": "table5_two_product_nct_level2.json"
+  }
+}

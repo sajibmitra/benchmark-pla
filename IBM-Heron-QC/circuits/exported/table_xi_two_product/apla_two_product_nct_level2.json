@@ -1,0 +1,63 @@
+{
+  "name": "apla_two_product_nct_level2",
+  "benchmark": "apla",
+  "method": "nct",
+  "description": "Table XI two-product nct for apla: ranks 6,7, shared_prefix=9",
+  "n_inputs": 10,
+  "n_work": 17,
+  "n_outputs": 2,
+  "optimization_level": 2,
+  "operations": 1121,
+  "depth": 403,
+  "qubits": 29,
+  "gate_counts": {
+    "rz": 443,
+    "sx": 412,
+    "cz": 206,
+    "x": 60
+  },
+  "esop_sha256": "eb19141062e68c73a078e41e7fbccf39a5d787424516e6674a156bfa7b8311aa",
+  "input_names": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "i",
+    "h",
+    "j"
+  ],
+  "output_names": [
+    "f4",
+    "f11"
+  ],
+  "active_input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    7,
+    9
+  ],
+  "active_output_indices": [
+    3,
+    10
+  ],
+  "rank_1": 6,
+  "rank_2": 7,
+  "pattern_1": "000000100-",
+  "pattern_2": "0000001001",
+  "shared_prefix": 9,
+  "manuscript_ref": "Table XI two-product companion (table_rep20_heron_two)",
+  "files": {
+    "qpy": "apla_two_product_nct_level2.qpy",
+    "qasm": "apla_two_product_nct_level2.qasm",
+    "json": "apla_two_product_nct_level2.json"
+  }
+}

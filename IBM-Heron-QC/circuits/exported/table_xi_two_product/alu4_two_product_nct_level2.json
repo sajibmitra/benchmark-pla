@@ -1,0 +1,63 @@
+{
+  "name": "alu4_two_product_nct_level2",
+  "benchmark": "alu4",
+  "method": "nct",
+  "description": "Table XI two-product nct for alu4: ranks 38,46, shared_prefix=9",
+  "n_inputs": 10,
+  "n_work": 17,
+  "n_outputs": 2,
+  "optimization_level": 2,
+  "operations": 1121,
+  "depth": 403,
+  "qubits": 29,
+  "gate_counts": {
+    "rz": 443,
+    "sx": 412,
+    "cz": 206,
+    "x": 60
+  },
+  "esop_sha256": "8369d7f51ae54a6b87b22706529aa79d31e54aa826fcd441d6ca16e4fa0cb945",
+  "input_names": [
+    "h",
+    "g",
+    "f",
+    "d",
+    "i",
+    "l",
+    "n",
+    "m",
+    "k",
+    "e"
+  ],
+  "output_names": [
+    "f5",
+    "f8"
+  ],
+  "active_input_indices": [
+    7,
+    6,
+    5,
+    3,
+    8,
+    11,
+    13,
+    12,
+    10,
+    4
+  ],
+  "active_output_indices": [
+    4,
+    7
+  ],
+  "rank_1": 38,
+  "rank_2": 46,
+  "pattern_1": "---0-0001-0100",
+  "pattern_2": "---000001-0100",
+  "shared_prefix": 9,
+  "manuscript_ref": "Table XI two-product companion (table_rep20_heron_two)",
+  "files": {
+    "qpy": "alu4_two_product_nct_level2.qpy",
+    "qasm": "alu4_two_product_nct_level2.qasm",
+    "json": "alu4_two_product_nct_level2.json"
+  }
+}

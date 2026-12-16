@@ -1,0 +1,77 @@
+{
+  "name": "b3_two_product_trie_level2",
+  "benchmark": "b3",
+  "method": "trie",
+  "description": "Table XI two-product trie for b3: ranks 188,189, shared_prefix=15",
+  "n_inputs": 16,
+  "n_work": 15,
+  "n_outputs": 3,
+  "optimization_level": 2,
+  "operations": 1050,
+  "depth": 588,
+  "qubits": 34,
+  "gate_counts": {
+    "rz": 412,
+    "sx": 396,
+    "cz": 200,
+    "x": 42
+  },
+  "esop_sha256": "9e5256cbb0ac5360ca2408e663bc5c4b038d185331a5b2b873b628ed2ede4041",
+  "input_names": [
+    "|",
+    "b",
+    "a",
+    "z",
+    "d",
+    "q",
+    "c",
+    "e",
+    "s",
+    "r",
+    "h",
+    "\u0080",
+    "p",
+    "v",
+    "g",
+    "w"
+  ],
+  "output_names": [
+    "f17",
+    "f18",
+    "f20"
+  ],
+  "active_input_indices": [
+    27,
+    1,
+    0,
+    25,
+    3,
+    16,
+    2,
+    4,
+    18,
+    17,
+    7,
+    31,
+    15,
+    21,
+    6,
+    22
+  ],
+  "active_output_indices": [
+    16,
+    17,
+    19
+  ],
+  "rank_1": 188,
+  "rank_2": 189,
+  "pattern_1": "00010-10-------0000--1---0-0---1",
+  "pattern_2": "00010-10-------0000--11--0-0---1",
+  "shared_prefix": 15,
+  "manuscript_ref": "Table XI two-product companion (table_rep20_heron_two)",
+  "files": {
+    "qpy": "b3_two_product_trie_level2.qpy",
+    "qasm": "b3_two_product_trie_level2.qasm",
+    "json": "b3_two_product_trie_level2.json"
+  }
+}

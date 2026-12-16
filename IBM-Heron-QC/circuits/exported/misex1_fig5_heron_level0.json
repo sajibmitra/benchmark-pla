@@ -1,0 +1,42 @@
+{
+  "name": "misex1_fig5_heron_level0",
+  "description": "Full misex1 Prefix-Cube compute--XOR--uncompute in Heron basis (share=True, opt=0).",
+  "n_inputs": 8,
+  "n_work": 36,
+  "n_outputs": 7,
+  "optimization_level": 0,
+  "operations": 5691,
+  "depth": 2331,
+  "qubits": 51,
+  "gate_counts": {
+    "rz": 3540,
+    "sx": 1518,
+    "cz": 543,
+    "x": 90
+  },
+  "esop_sha256": "be1f29f0595bdc542ff4f9cbbd7460157c7e6fe53403f844f258fbd4cb726c7d",
+  "input_names": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h"
+  ],
+  "output_names": [
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7"
+  ],
+  "manuscript_ref": "fig:misex1_heron_registers (Fig. 5 quantum circuit realization)",
+  "files": {
+    "qpy": "misex1_fig5_heron_level0.qpy",
+    "qasm": "misex1_fig5_heron_level0.qasm"
+  }
+}

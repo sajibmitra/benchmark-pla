@@ -1,0 +1,69 @@
+{
+  "name": "ryy6_two_product_trie_level2",
+  "benchmark": "ryy6",
+  "method": "trie",
+  "description": "Table XI two-product trie for ryy6: ranks 119,123, shared_prefix=12",
+  "n_inputs": 14,
+  "n_work": 14,
+  "n_outputs": 1,
+  "optimization_level": 2,
+  "operations": 977,
+  "depth": 557,
+  "qubits": 29,
+  "gate_counts": {
+    "rz": 386,
+    "sx": 365,
+    "cz": 184,
+    "x": 42
+  },
+  "esop_sha256": "493f4079edc31b75500798772b8eb06703ef3b31782d9645e1149cee1bdc0d96",
+  "input_names": [
+    "b",
+    "c",
+    "d",
+    "f",
+    "m",
+    "h",
+    "n",
+    "k",
+    "e",
+    "g",
+    "o",
+    "i",
+    "l",
+    "j"
+  ],
+  "output_names": [
+    "f1"
+  ],
+  "active_input_indices": [
+    1,
+    2,
+    3,
+    5,
+    12,
+    7,
+    13,
+    10,
+    4,
+    6,
+    14,
+    8,
+    11,
+    9
+  ],
+  "active_output_indices": [
+    0
+  ],
+  "rank_1": 119,
+  "rank_2": 123,
+  "pattern_1": "-01101010-10110-",
+  "pattern_2": "-01101010011110-",
+  "shared_prefix": 12,
+  "manuscript_ref": "Table XI two-product companion (table_rep20_heron_two)",
+  "files": {
+    "qpy": "ryy6_two_product_trie_level2.qpy",
+    "qasm": "ryy6_two_product_trie_level2.qasm",
+    "json": "ryy6_two_product_trie_level2.json"
+  }
+}

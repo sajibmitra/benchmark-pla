@@ -1,0 +1,61 @@
+{
+  "name": "apex3_two_product_trie_level2",
+  "benchmark": "apex3",
+  "method": "trie",
+  "description": "Table XI two-product trie for apex3: ranks 52,326, shared_prefix=8",
+  "n_inputs": 9,
+  "n_work": 8,
+  "n_outputs": 2,
+  "optimization_level": 2,
+  "operations": 559,
+  "depth": 322,
+  "qubits": 19,
+  "gate_counts": {
+    "rz": 218,
+    "sx": 212,
+    "cz": 108,
+    "x": 21
+  },
+  "esop_sha256": "aa2823995965833aa7ffa375e58c2ab5511c973b0f68492391f0491b5663b035",
+  "input_names": [
+    "\u008f",
+    "\u0090",
+    "\u0092",
+    "\u0091",
+    "\u0094",
+    "\u0093",
+    "\u0096",
+    "\u0095",
+    "\u008a"
+  ],
+  "output_names": [
+    "f2",
+    "f10"
+  ],
+  "active_input_indices": [
+    46,
+    47,
+    49,
+    48,
+    51,
+    50,
+    53,
+    52,
+    41
+  ],
+  "active_output_indices": [
+    1,
+    9
+  ],
+  "rank_1": 52,
+  "rank_2": 326,
+  "pattern_1": "----------------------------------------------00000001",
+  "pattern_2": "-----------------------------------------1----00000001",
+  "shared_prefix": 8,
+  "manuscript_ref": "Table XI two-product companion (table_rep20_heron_two)",
+  "files": {
+    "qpy": "apex3_two_product_trie_level2.qpy",
+    "qasm": "apex3_two_product_trie_level2.qasm",
+    "json": "apex3_two_product_trie_level2.json"
+  }
+}

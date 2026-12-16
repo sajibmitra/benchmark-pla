@@ -1,0 +1,46 @@
+{
+  "timestamp_utc": "20261215T174349Z",
+  "benchmark": "dk17",
+  "method": "trie",
+  "circuit": "dk17_two_product_trie_level2",
+  "manuscript_ref": "Table XI two-product companion (table_rep20_heron_two)",
+  "backend": "ibm_kingston",
+  "input_bits": 0,
+  "input_bits_bin": "0000000000",
+  "expected_output_bits": 0,
+  "expected_output_bin": "00",
+  "shots": 256,
+  "gate_counts": {
+    "rz": 241,
+    "sx": 238,
+    "cz": 121,
+    "x": 24
+  },
+  "unrouted": {
+    "ops": 624,
+    "depth": 360,
+    "qubits": 21
+  },
+  "isa": {
+    "ops": 793,
+    "depth": 519,
+    "qubits": 156
+  },
+  "shared_prefix": 9,
+  "rank_1": 1,
+  "rank_2": 2,
+  "pattern_1": "000000010-",
+  "pattern_2": "0000000100",
+  "dry_run": false,
+  "transpile_only": false,
+  "job_id": "dcgnongo52fc7384ado0",
+  "usage": "0",
+  "counts": {
+    "11": 6,
+    "00": 232,
+    "01": 15,
+    "10": 3
+  },
+  "mode_output_bin": "00",
+  "match_expected": true
+}

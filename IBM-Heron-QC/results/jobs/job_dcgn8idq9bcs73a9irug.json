@@ -1,0 +1,62 @@
+{
+  "timestamp_utc": "20261215T170918Z",
+  "benchmark": "misex1",
+  "method": "trie",
+  "circuit": "misex1_two_product_trie_level2",
+  "manuscript_ref": "Table XI two-product companion (table_rep20_heron_two)",
+  "backend": "ibm_kingston",
+  "input_bits": 0,
+  "input_bits_bin": "00000",
+  "expected_output_bits": 2,
+  "expected_output_bin": "00010",
+  "shots": 256,
+  "gate_counts": {
+    "rz": 167,
+    "sx": 164,
+    "cz": 86,
+    "x": 15
+  },
+  "unrouted": {
+    "ops": 432,
+    "depth": 183,
+    "qubits": 16
+  },
+  "isa": {
+    "ops": 720,
+    "depth": 337,
+    "qubits": 156
+  },
+  "shared_prefix": 2,
+  "rank_1": 7,
+  "rank_2": 19,
+  "pattern_1": "0000--0-",
+  "pattern_2": "1001----",
+  "dry_run": false,
+  "transpile_only": false,
+  "job_id": "dcgn8idq9bcs73a9irug",
+  "usage": "0",
+  "counts": {
+    "00000": 33,
+    "11110": 6,
+    "00010": 159,
+    "00011": 20,
+    "10000": 2,
+    "00001": 4,
+    "11101": 3,
+    "01010": 7,
+    "11111": 1,
+    "10110": 4,
+    "10010": 5,
+    "11011": 1,
+    "00110": 1,
+    "11000": 1,
+    "11001": 1,
+    "01100": 2,
+    "11100": 2,
+    "10111": 2,
+    "01111": 1,
+    "11010": 1
+  },
+  "mode_output_bin": "00010",
+  "match_expected": true
+}

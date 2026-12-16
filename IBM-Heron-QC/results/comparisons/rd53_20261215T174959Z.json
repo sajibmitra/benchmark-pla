@@ -1,0 +1,104 @@
+{
+  "timestamp_utc": "20261215T174959Z",
+  "benchmark": "rd53",
+  "nct": {
+    "timestamp_utc": "20261215T174959Z",
+    "benchmark": "rd53",
+    "method": "nct",
+    "circuit": "rd53_two_product_nct_level2",
+    "manuscript_ref": "Table XI two-product companion (table_rep20_heron_two)",
+    "backend": "ibm_kingston",
+    "input_bits": 0,
+    "input_bits_bin": "00000",
+    "expected_output_bits": 0,
+    "expected_output_bin": "00",
+    "shots": 256,
+    "gate_counts": {
+      "rz": 184,
+      "sx": 172,
+      "cz": 86,
+      "x": 22
+    },
+    "unrouted": {
+      "ops": 464,
+      "depth": 212,
+      "qubits": 14
+    },
+    "isa": {
+      "ops": 733,
+      "depth": 344,
+      "qubits": 156
+    },
+    "shared_prefix": 4,
+    "rank_1": 8,
+    "rank_2": 17,
+    "pattern_1": "0-011",
+    "pattern_2": "01011",
+    "dry_run": false,
+    "transpile_only": false,
+    "job_id": "dcgnriasm80s73dsh2ng",
+    "usage": "0",
+    "counts": {
+      "00": 239,
+      "01": 9,
+      "11": 1,
+      "10": 7
+    },
+    "mode_output_bin": "00",
+    "match_expected": true
+  },
+  "trie": {
+    "timestamp_utc": "20261215T174959Z",
+    "benchmark": "rd53",
+    "method": "trie",
+    "circuit": "rd53_two_product_trie_level2",
+    "manuscript_ref": "Table XI two-product companion (table_rep20_heron_two)",
+    "backend": "ibm_kingston",
+    "input_bits": 0,
+    "input_bits_bin": "00000",
+    "expected_output_bits": 0,
+    "expected_output_bin": "00",
+    "shots": 256,
+    "gate_counts": {
+      "rz": 114,
+      "sx": 108,
+      "cz": 54,
+      "x": 9
+    },
+    "unrouted": {
+      "ops": 285,
+      "depth": 166,
+      "qubits": 11
+    },
+    "isa": {
+      "ops": 367,
+      "depth": 246,
+      "qubits": 156
+    },
+    "shared_prefix": 4,
+    "rank_1": 8,
+    "rank_2": 17,
+    "pattern_1": "0-011",
+    "pattern_2": "01011",
+    "dry_run": false,
+    "transpile_only": false,
+    "job_id": "dcgnrk851mas73dhs4j0",
+    "usage": "0",
+    "counts": {
+      "00": 222,
+      "10": 24,
+      "11": 3,
+      "01": 7
+    },
+    "mode_output_bin": "00",
+    "match_expected": true
+  },
+  "deltas": {
+    "unrouted_g": -179,
+    "unrouted_d": -46,
+    "unrouted_q": -3,
+    "isa_g": -366,
+    "isa_d": -98,
+    "isa_q": 0
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "misex1_fig5_meas_sample_0xA5",
+  "parent": "misex1_fig5_heron_level2",
+  "input_bits": 165,
+  "input_bits_bin": "10100101",
+  "expected_output_bits": 89,
+  "expected_output_bin": "1011001",
+  "shots_hint": 1024,
+  "files": {
+    "qpy": "misex1_fig5_meas_sample_0xA5.qpy"
+  }
+}

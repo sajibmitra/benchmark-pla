@@ -12,6 +12,7 @@ Python package (`eda_hub`) that scores **benchmark PLA/ESOP circuits** with reve
 | `eda_hub/` | Algorithm code and tool lookup |
 | `Algorithms/` | Optional legacy import shims (same logic as `eda_hub`) |
 | `scripts/` | Setup and batch runners |
+| `IBM-Heron-QC/results/` | IBM Heron `ibm_kingston` Sampler jobs, routed ISA metrics, and per-shot counts for manuscript Table XII |
 
 Default MCNC PLA/ESOP files:
 

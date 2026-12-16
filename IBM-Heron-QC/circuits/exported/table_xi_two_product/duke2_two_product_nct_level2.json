@@ -1,0 +1,69 @@
+{
+  "name": "duke2_two_product_nct_level2",
+  "benchmark": "duke2",
+  "method": "nct",
+  "description": "Table XI two-product nct for duke2: ranks 37,38, shared_prefix=12",
+  "n_inputs": 13,
+  "n_work": 24,
+  "n_outputs": 2,
+  "optimization_level": 2,
+  "operations": 1578,
+  "depth": 517,
+  "qubits": 39,
+  "gate_counts": {
+    "rz": 626,
+    "sx": 580,
+    "cz": 290,
+    "x": 82
+  },
+  "esop_sha256": "b8788b088f47fc12a09b70efa65e34ad400f0cc3cb0ff7796660ab8fb8193e2c",
+  "input_names": [
+    "s",
+    "r",
+    "h",
+    "f",
+    "j",
+    "p",
+    "i",
+    "v",
+    "o",
+    "m",
+    "g",
+    "n",
+    "q"
+  ],
+  "output_names": [
+    "f7",
+    "f17"
+  ],
+  "active_input_indices": [
+    18,
+    17,
+    7,
+    5,
+    9,
+    15,
+    8,
+    21,
+    14,
+    12,
+    6,
+    13,
+    16
+  ],
+  "active_output_indices": [
+    6,
+    16
+  ],
+  "rank_1": 37,
+  "rank_2": 38,
+  "pattern_1": "-----00010--1000001--0",
+  "pattern_2": "-----00010--1000101--0",
+  "shared_prefix": 12,
+  "manuscript_ref": "Table XI two-product companion (table_rep20_heron_two)",
+  "files": {
+    "qpy": "duke2_two_product_nct_level2.qpy",
+    "qasm": "duke2_two_product_nct_level2.qasm",
+    "json": "duke2_two_product_nct_level2.json"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "misex1_two_product_trie_level2",
+  "benchmark": "misex1",
+  "method": "trie",
+  "description": "Table XI two-product trie for misex1: ranks 7,19, shared_prefix=2",
+  "n_inputs": 5,
+  "n_work": 6,
+  "n_outputs": 5,
+  "optimization_level": 2,
+  "operations": 432,
+  "depth": 183,
+  "qubits": 16,
+  "gate_counts": {
+    "rz": 167,
+    "sx": 164,
+    "cz": 86,
+    "x": 15
+  },
+  "esop_sha256": "be1f29f0595bdc542ff4f9cbbd7460157c7e6fe53403f844f258fbd4cb726c7d",
+  "input_names": [
+    "b",
+    "c",
+    "a",
+    "d",
+    "g"
+  ],
+  "output_names": [
+    "f2",
+    "f3",
+    "f5",
+    "f6",
+    "f7"
+  ],
+  "active_input_indices": [
+    1,
+    2,
+    0,
+    3,
+    6
+  ],
+  "active_output_indices": [
+    1,
+    2,
+    4,
+    5,
+    6
+  ],
+  "rank_1": 7,
+  "rank_2": 19,
+  "pattern_1": "0000--0-",
+  "pattern_2": "1001----",
+  "shared_prefix": 2,
+  "manuscript_ref": "Table XI two-product companion (table_rep20_heron_two)",
+  "files": {
+    "qpy": "misex1_two_product_trie_level2.qpy",
+    "qasm": "misex1_two_product_trie_level2.qasm",
+    "json": "misex1_two_product_trie_level2.json"
+  }
+}

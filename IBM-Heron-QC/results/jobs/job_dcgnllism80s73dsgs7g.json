@@ -1,0 +1,46 @@
+{
+  "timestamp_utc": "20261215T173725Z",
+  "benchmark": "apla",
+  "method": "nct",
+  "circuit": "apla_two_product_nct_level2",
+  "manuscript_ref": "Table XI two-product companion (table_rep20_heron_two)",
+  "backend": "ibm_kingston",
+  "input_bits": 0,
+  "input_bits_bin": "0000000000",
+  "expected_output_bits": 0,
+  "expected_output_bin": "00",
+  "shots": 256,
+  "gate_counts": {
+    "rz": 443,
+    "sx": 412,
+    "cz": 206,
+    "x": 60
+  },
+  "unrouted": {
+    "ops": 1121,
+    "depth": 403,
+    "qubits": 29
+  },
+  "isa": {
+    "ops": 1873,
+    "depth": 716,
+    "qubits": 156
+  },
+  "shared_prefix": 9,
+  "rank_1": 6,
+  "rank_2": 7,
+  "pattern_1": "000000100-",
+  "pattern_2": "0000001001",
+  "dry_run": false,
+  "transpile_only": false,
+  "job_id": "dcgnllism80s73dsgs7g",
+  "usage": "0",
+  "counts": {
+    "10": 53,
+    "00": 187,
+    "01": 9,
+    "11": 7
+  },
+  "mode_output_bin": "00",
+  "match_expected": true
+}

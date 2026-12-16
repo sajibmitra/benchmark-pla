@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Estimate unrouted / routed metrics for Table XI two-product NCT vs trie.
+
+Transpile against a live backend is classical (0 QPU minutes) when credentials exist.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "circuits"))
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from load_env import load_dotenv  # noqa: E402
+from table_xi_two_product import (  # noqa: E402
+    TABLE_XI_NAMES,
+    attach_input_and_measure,
+    build_two_product,
+)
+
+
+def main():
+    load_dotenv()
+    import os
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--benchmark", choices=TABLE_XI_NAMES, default="misex1")
+    parser.add_argument("--method", choices=("nct", "trie", "both"), default="both")
+    parser.add_argument("--backend", default=os.environ.get("IBM_QUANTUM_BACKEND") or None)
+    parser.add_argument(
+        "--instance",
+        default=os.environ.get("IBM_QUANTUM_CRN")
+        or os.environ.get("IBM_QUANTUM_INSTANCE_NAME")
+        or None,
+    )
+    parser.add_argument("--opt", type=int, default=2)
+    args = parser.parse_args()
+
+    methods = ("nct", "trie") if args.method == "both" else (args.method,)
+    rows = []
+    measured_list = []
+    for method in methods:
+        unitary, meta = build_two_product(args.benchmark, method, optimization_level=args.opt)
+        measured = attach_input_and_measure(
+            unitary, n_inputs=meta.n_inputs, n_outputs=meta.n_outputs, input_bits=0,
+        )
+        row = {
+            "benchmark": args.benchmark,
+            "method": method,
+            "name": meta.name,
+            "unrouted_ops": meta.operations,
+            "unrouted_depth": meta.depth,
+            "qubits": meta.qubits,
+            "gate_counts": meta.gate_counts,
+            "shared_prefix": meta.shared_prefix,
+            "rank_1": meta.rank_1,
+            "rank_2": meta.rank_2,
+        }
+        rows.append(row)
+        measured_list.append((measured, row))
+        print(f"{args.benchmark}/{method}: unrouted {meta.operations} ops / "
+              f"depth {meta.depth} / {meta.qubits}q")
+
+    try:
+        from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
+        from qiskit_ibm_runtime import QiskitRuntimeService
+    except ImportError:
+        print("qiskit-ibm-runtime not available; skipped routed estimate")
+    else:
+        try:
+            kwargs = {}
+            if args.instance:
+                kwargs["instance"] = args.instance
+            service = QiskitRuntimeService(**kwargs)
+            if args.backend:
+                backend = service.backend(args.backend)
+            else:
+                names = {b.name for b in service.backends(operational=True, simulator=False)}
+                backend = None
+                for cand in ("ibm_kingston", "ibm_fez", "ibm_marrakesh", "ibm_torino"):
+                    if cand in names:
+                        backend = service.backend(cand)
+                        break
+                if backend is None:
+                    backend = service.least_busy(operational=True, simulator=False)
+            print(f"\nRouting against {backend.name} (classical; no QPU charge)...")
+            pm = generate_preset_pass_manager(
+                backend=backend, optimization_level=args.opt, seed_transpiler=42,
+            )
+            for measured, row in measured_list:
+                isa = pm.run(measured)
+                row["backend"] = backend.name
+                row["isa_ops"] = isa.size()
+                row["isa_depth"] = isa.depth()
+                print(f"  {row['method']}: ISA {isa.size()} ops / depth {isa.depth()}")
+        except Exception as exc:
+            print(f"\nCould not reach IBM Quantum for routed estimate: {exc}")
+
+    print(
+        "\nOpen Plan: run one cover at a time with "
+        "`python scripts/run_ibm_hardware.py --benchmark NAME --method both --shots 256`.\n"
+        "Start with rd53 / misex1 / f51m. Queue wait is free.\n"
+    )
+
+    out = ROOT / "results" / "budget_estimate.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(rows, indent=2) + "\n")
+    print(f"Wrote {out}")
+
+
+if __name__ == "__main__":
+    main()

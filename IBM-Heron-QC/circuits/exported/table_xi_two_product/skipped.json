@@ -1,0 +1,11 @@
+[
+  {
+    "benchmark": "e64",
+    "method": "nct",
+    "qubits": 194,
+    "max_qubits": 156,
+    "reason": "194 > 156 (beyond current Heron capacity)",
+    "operations": 8325,
+    "depth": 2455
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "name": "apex1_two_product_nct_level2",
+  "benchmark": "apex1",
+  "method": "nct",
+  "description": "Table XI two-product nct for apex1: ranks 21,22, shared_prefix=12",
+  "n_inputs": 14,
+  "n_work": 24,
+  "n_outputs": 1,
+  "optimization_level": 2,
+  "operations": 1581,
+  "depth": 516,
+  "qubits": 39,
+  "gate_counts": {
+    "rz": 625,
+    "sx": 578,
+    "cz": 290,
+    "x": 88
+  },
+  "esop_sha256": "fb2cabd93bfb345781a8a302fd9f91eb235972a140464462082b19dadedfeb00",
+  "input_names": [
+    "t",
+    "~",
+    "u",
+    "\u007f",
+    "v",
+    "}",
+    "x",
+    "\u0082",
+    "\u0080",
+    "\u0081",
+    "\u0083",
+    "\u0084",
+    "\u0085",
+    "\u0086"
+  ],
+  "output_names": [
+    "f18"
+  ],
+  "active_input_indices": [
+    19,
+    29,
+    20,
+    30,
+    21,
+    28,
+    23,
+    33,
+    31,
+    32,
+    34,
+    35,
+    36,
+    37
+  ],
+  "active_output_indices": [
+    17
+  ],
+  "rank_1": 21,
+  "rank_2": 22,
+  "pattern_1": "-------------------001-1----01000000-1-------",
+  "pattern_2": "-------------------001-1----010000001--------",
+  "shared_prefix": 12,
+  "manuscript_ref": "Table XI two-product companion (table_rep20_heron_two)",
+  "files": {
+    "qpy": "apex1_two_product_nct_level2.qpy",
+    "qasm": "apex1_two_product_nct_level2.qasm",
+    "json": "apex1_two_product_nct_level2.json"
+  }
+}

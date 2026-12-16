@@ -1,0 +1,110 @@
+{
+  "timestamp_utc": "20261215T175732Z",
+  "benchmark": "table5",
+  "nct": {
+    "timestamp_utc": "20261215T175732Z",
+    "benchmark": "table5",
+    "method": "nct",
+    "circuit": "table5_two_product_nct_level2",
+    "manuscript_ref": "Table XI two-product companion (table_rep20_heron_two)",
+    "backend": "ibm_kingston",
+    "input_bits": 0,
+    "input_bits_bin": "0000000000000000",
+    "expected_output_bits": 0,
+    "expected_output_bin": "000",
+    "shots": 256,
+    "gate_counts": {
+      "rz": 753,
+      "sx": 702,
+      "cz": 351,
+      "x": 105
+    },
+    "unrouted": {
+      "ops": 1911,
+      "depth": 631,
+      "qubits": 48
+    },
+    "isa": {
+      "ops": 3410,
+      "depth": 1146,
+      "qubits": 156
+    },
+    "shared_prefix": 14,
+    "rank_1": 90,
+    "rank_2": 91,
+    "pattern_1": "000110-110001110-",
+    "pattern_2": "000110-1100011101",
+    "dry_run": false,
+    "transpile_only": false,
+    "job_id": "dcgnv3g51mas73dhs8s0",
+    "usage": "0",
+    "counts": {
+      "010": 8,
+      "000": 203,
+      "011": 27,
+      "100": 6,
+      "111": 2,
+      "001": 10
+    },
+    "mode_output_bin": "000",
+    "match_expected": true
+  },
+  "trie": {
+    "timestamp_utc": "20261215T175732Z",
+    "benchmark": "table5",
+    "method": "trie",
+    "circuit": "table5_two_product_trie_level2",
+    "manuscript_ref": "Table XI two-product companion (table_rep20_heron_two)",
+    "backend": "ibm_kingston",
+    "input_bits": 0,
+    "input_bits_bin": "0000000000000000",
+    "expected_output_bits": 0,
+    "expected_output_bin": "000",
+    "shots": 256,
+    "gate_counts": {
+      "rz": 440,
+      "sx": 421,
+      "cz": 211,
+      "x": 42
+    },
+    "unrouted": {
+      "ops": 1114,
+      "depth": 624,
+      "qubits": 35
+    },
+    "isa": {
+      "ops": 1811,
+      "depth": 1120,
+      "qubits": 156
+    },
+    "shared_prefix": 14,
+    "rank_1": 90,
+    "rank_2": 91,
+    "pattern_1": "000110-110001110-",
+    "pattern_2": "000110-1100011101",
+    "dry_run": false,
+    "transpile_only": false,
+    "job_id": "dcgnv5oo52fc7384alcg",
+    "usage": "0",
+    "counts": {
+      "010": 77,
+      "000": 126,
+      "110": 17,
+      "011": 7,
+      "100": 20,
+      "101": 3,
+      "111": 2,
+      "001": 4
+    },
+    "mode_output_bin": "000",
+    "match_expected": true
+  },
+  "deltas": {
+    "unrouted_g": -797,
+    "unrouted_d": -7,
+    "unrouted_q": -13,
+    "isa_g": -1599,
+    "isa_d": -26,
+    "isa_q": 0
+  }
+}
