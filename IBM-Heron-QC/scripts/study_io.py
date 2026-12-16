@@ -1,4 +1,4 @@
-"""Append-only JSON/CSV writers for Table XI two-product comparative study."""
+"""Append-only JSON/CSV writers for two-product and full-cover Heron studies."""
 
 from __future__ import annotations
 

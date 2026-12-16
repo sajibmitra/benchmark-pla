@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Classical checks for full-cover NCT/trie circuits (0 QPU time).
+"""Classical checks for two-product and full-cover NCT/trie circuits (0 QPU time).
 
-Default: verify the full-cover realizations that can fit a 156-qubit Heron
-backend. Use ``--scope two_product`` for the legacy Table XI pair check.
-Aer statevector is used only when the compiled circuit has at most 20 qubits.
+Default: verify the two-product realization of every cover, then the full-cover
+realizations that fit a 156-qubit Heron backend. Aer statevector is used only
+when the compiled two-product circuit has at most 20 qubits.
 """
 
 from __future__ import annotations
@@ -21,13 +21,14 @@ from full_cover import (  # noqa: E402
     attach_input_and_measure as attach_full_cover,
     build_full_cover,
     expected_output as expected_full_cover,
-    logical_width,
+    logical_width as full_cover_width,
 )
 from table_xi_two_product import (  # noqa: E402
-    TABLE_XI_NAMES,
+    TWO_PRODUCT_NAMES,
     attach_input_and_measure,
     build_two_product,
     expected_output,
+    logical_width as two_product_width,
 )
 
 
@@ -64,7 +65,7 @@ def pattern_list(n_inputs: int) -> list[int]:
 
 
 def verify_full_cover(benchmark: str, method: str) -> bool:
-    width = logical_width(benchmark, method)
+    width = full_cover_width(benchmark, method)
     if width > HERON_QUBITS:
         print(f"  {benchmark}/{method}: skip hardware path, logical_q={width} > {HERON_QUBITS}")
         return True
@@ -85,11 +86,19 @@ def verify_full_cover(benchmark: str, method: str) -> bool:
     return True
 
 
-def verify_one(benchmark: str, method: str, shots: int) -> bool:
+def verify_two_product(benchmark: str, method: str, shots: int) -> bool:
+    width = two_product_width(benchmark, method)
     circuit, meta = build_two_product(benchmark, method, optimization_level=2)
     print(f"  {benchmark}/{method}: {meta.operations} ops / depth {meta.depth} / "
           f"{meta.qubits}q  ranks={meta.rank_1},{meta.rank_2} shared={meta.shared_prefix}")
+    if meta.qubits != width:
+        print(f"  FAIL {benchmark}/{method}: compiled width {meta.qubits} != logical {width}")
+        return False
     # build_two_product already ran heron.check on the logical schedule.
+    if meta.qubits > HERON_QUBITS:
+        print(f"  {benchmark}/{method}: classical OK; hardware path skipped, "
+              f"logical_q={meta.qubits} > {HERON_QUBITS}")
+        return True
     if meta.qubits > AER_QUBIT_LIMIT:
         for bits in pattern_list(meta.n_inputs)[:4]:
             _ = expected_output(benchmark, bits)
@@ -122,31 +131,34 @@ def verify_one(benchmark: str, method: str, shots: int) -> bool:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--benchmark", choices=FULL_COVER_NAMES, default=None,
-                        help="single cover (default full-cover check: misex1 rd53 dk17 apla)")
+                        help="single cover (default: every two-product cover)")
     parser.add_argument("--method", choices=("nct", "trie", "both"), default="both")
-    parser.add_argument("--scope", choices=("full", "two_product"), default="full")
+    parser.add_argument(
+        "--scope",
+        choices=("two_product", "full", "both"),
+        default="both",
+        help="two_product, full, or both (default)",
+    )
     parser.add_argument("--shots", type=int, default=256)
     args = parser.parse_args()
 
     methods = ("nct", "trie") if args.method == "both" else (args.method,)
     all_ok = True
-    if args.scope == "full":
+    if args.scope in ("two_product", "both"):
+        covers = (args.benchmark,) if args.benchmark else TWO_PRODUCT_NAMES
+        print("== Two-product local verification ==")
+        for benchmark in covers:
+            for method in methods:
+                all_ok &= verify_two_product(benchmark, method, args.shots)
+    if args.scope in ("full", "both"):
         covers = (args.benchmark,) if args.benchmark else ("misex1", "rd53", "dk17", "apla")
         print("== Full-cover local verification ==")
         for benchmark in covers:
             for method in methods:
                 all_ok &= verify_full_cover(benchmark, method)
-    else:
-        covers = (args.benchmark,) if args.benchmark else ("misex1", "rd53", "dk17")
-        print("== Table XI two-product local verification ==")
-        for benchmark in covers:
-            if benchmark not in TABLE_XI_NAMES:
-                raise SystemExit(f"{benchmark} is not a Table XI cover")
-            for method in methods:
-                all_ok &= verify_one(benchmark, method, args.shots)
 
     # Keep Fig. 5 caption check for misex1 continuity
-    if args.benchmark in (None, "misex1"):
+    if args.benchmark in (None, "misex1") and args.scope in ("full", "both"):
         print("\n== Fig. 5 full-cover compile caption check (misex1) ==")
         from misex1_fig5 import compile_fig5, build_logical_schedule
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Estimate unrouted / routed metrics for Table XI two-product NCT vs trie.
+"""Estimate unrouted / routed metrics for two-product or full-cover circuits.
 
 Transpile against a live backend is classical (0 QPU minutes) when credentials exist.
+The default scope is the two-product pair used by Table XII.
 """
 
 from __future__ import annotations
@@ -16,11 +17,40 @@ sys.path.insert(0, str(ROOT / "circuits"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from load_env import load_dotenv  # noqa: E402
+from full_cover import (  # noqa: E402
+    FULL_COVER_NAMES,
+    attach_input_and_measure as attach_full_cover,
+    build_full_cover,
+    logical_width as full_cover_width,
+)
 from table_xi_two_product import (  # noqa: E402
-    TABLE_XI_NAMES,
+    TWO_PRODUCT_NAMES,
     attach_input_and_measure,
     build_two_product,
+    logical_width as two_product_width,
 )
+
+COVER_NAMES = FULL_COVER_NAMES
+assert COVER_NAMES == TWO_PRODUCT_NAMES
+
+
+def build_unitary(scope: str, benchmark: str, method: str, opt: int):
+    if scope == "full":
+        return build_full_cover(benchmark, method, optimization_level=opt)
+    return build_two_product(benchmark, method, optimization_level=opt)
+
+
+def width_of(scope: str, benchmark: str, method: str) -> int:
+    if scope == "full":
+        return full_cover_width(benchmark, method)
+    return two_product_width(benchmark, method)
+
+
+def attach(scope: str, unitary, meta):
+    attach_fn = attach_full_cover if scope == "full" else attach_input_and_measure
+    return attach_fn(
+        unitary, n_inputs=meta.n_inputs, n_outputs=meta.n_outputs, input_bits=0,
+    )
 
 
 def main():
@@ -28,8 +58,14 @@ def main():
     import os
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--benchmark", choices=TABLE_XI_NAMES, default="misex1")
+    parser.add_argument("--benchmark", choices=COVER_NAMES, default="misex1")
     parser.add_argument("--method", choices=("nct", "trie", "both"), default="both")
+    parser.add_argument(
+        "--scope",
+        choices=("two_product", "full"),
+        default="two_product",
+        help="two_product = one pair (default); full = every product",
+    )
     parser.add_argument("--backend", default=os.environ.get("IBM_QUANTUM_BACKEND") or None)
     parser.add_argument(
         "--instance",
@@ -41,29 +77,36 @@ def main():
     args = parser.parse_args()
 
     methods = ("nct", "trie") if args.method == "both" else (args.method,)
+    limit = int(os.environ.get("IBM_QUANTUM_MAX_QUBITS", "156"))
     rows = []
     measured_list = []
     for method in methods:
-        unitary, meta = build_two_product(args.benchmark, method, optimization_level=args.opt)
-        measured = attach_input_and_measure(
-            unitary, n_inputs=meta.n_inputs, n_outputs=meta.n_outputs, input_bits=0,
-        )
+        width = width_of(args.scope, args.benchmark, method)
+        if width > limit:
+            print(f"Skip {args.benchmark}/{method}: {width} logical qubits > {limit}")
+            continue
+        unitary, meta = build_unitary(args.scope, args.benchmark, method, args.opt)
+        measured = attach(args.scope, unitary, meta)
         row = {
             "benchmark": args.benchmark,
+            "scope": args.scope,
             "method": method,
             "name": meta.name,
             "unrouted_ops": meta.operations,
             "unrouted_depth": meta.depth,
             "qubits": meta.qubits,
             "gate_counts": meta.gate_counts,
-            "shared_prefix": meta.shared_prefix,
-            "rank_1": meta.rank_1,
-            "rank_2": meta.rank_2,
+            "shared_prefix": getattr(meta, "shared_prefix", ""),
+            "rank_1": getattr(meta, "rank_1", ""),
+            "rank_2": getattr(meta, "rank_2", ""),
         }
         rows.append(row)
         measured_list.append((measured, row))
-        print(f"{args.benchmark}/{method}: unrouted {meta.operations} ops / "
+        print(f"{args.benchmark}/{args.scope}/{method}: unrouted {meta.operations} ops / "
               f"depth {meta.depth} / {meta.qubits}q")
+
+    if not rows:
+        raise SystemExit(f"No {args.scope} realization of {args.benchmark} fits {limit} qubits.")
 
     try:
         from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
@@ -103,6 +146,7 @@ def main():
     print(
         "\nOpen Plan: run one cover at a time with "
         "`python scripts/run_ibm_hardware.py --benchmark NAME --method both --shots 256`.\n"
+        "Default scope is the two-product pair. Use `--scope full` for a full cover.\n"
         "Start with rd53 / misex1 / f51m. Queue wait is free.\n"
     )
 

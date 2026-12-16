@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
-"""Submit full-cover NCT vs Prefix-Cube circuits to a real IBM Quantum backend.
+"""Submit two-product or full-cover NCT vs Prefix-Cube circuits to IBM Quantum.
 
-Primary workflow (one cover at a time)::
+Primary workflow (one cover at a time, two-product pair)::
 
     python scripts/run_ibm_hardware.py --benchmark misex1 --method both --shots 256
-    python scripts/run_ibm_hardware.py --benchmark rd53 --method trie --shots 256
+    python scripts/run_ibm_hardware.py --scope full --benchmark misex1 --method both
 
-The default scope is the full ESOP cover. A method is submitted only when its
-logical width fits the backend. On a 156-qubit Heron processor the matched
-NCT/trie pair currently fits only for misex1 and rd53.
-
-Legacy two-product Table XI circuits remain available with ``--scope two_product``.
+The default scope is the two-product realization used by manuscript Table XII.
+Every one of the 20 covers has a two-product NCT circuit and a two-product trie.
+``--scope full`` builds every surviving product of the cover. A method is
+submitted only when its logical width fits the backend.
 
 Prerequisites: save Open Plan credentials with ``scripts/save_account.py``.
 Queue wait is free; only QPU execution burns the ~10 free minutes.
@@ -35,14 +34,19 @@ from full_cover import (  # noqa: E402
     build_full_cover,
     expected_output as expected_full_cover,
     load_full_cover,
-    logical_width,
+    logical_width as full_cover_width,
 )
 from table_xi_two_product import (  # noqa: E402
+    TWO_PRODUCT_NAMES,
     attach_input_and_measure,
     build_two_product,
     expected_output,
     load_two_product,
+    logical_width as two_product_width,
 )
+
+COVER_NAMES = FULL_COVER_NAMES
+assert COVER_NAMES == TWO_PRODUCT_NAMES
 
 
 def parse_input_bits(text: str, n_inputs: int) -> int:
@@ -84,7 +88,25 @@ def get_counts(result0):
     raise RuntimeError(f"Could not extract counts from result data fields: {list(data)}")
 
 
-def build_measured_table_xi(benchmark: str, method: str, input_bits: int, opt: int):
+def scope_width(scope: str, benchmark: str, method: str) -> int:
+    if scope == "full":
+        return full_cover_width(benchmark, method)
+    return two_product_width(benchmark, method)
+
+
+def print_capacity(limit: int, scopes: tuple[str, ...]) -> None:
+    for scope in scopes:
+        label = "Two-product" if scope == "two_product" else "Full-cover"
+        print(f"{label} logical widths versus {limit} qubits")
+        for name in COVER_NAMES:
+            widths = {method: scope_width(scope, name, method) for method in ("nct", "trie")}
+            fit = ",".join(method for method, width in widths.items() if width <= limit) or "none"
+            print(f"{name:8s} nct={widths['nct']:5d} trie={widths['trie']:5d} fits={fit}")
+        if scope != scopes[-1]:
+            print()
+
+
+def build_measured_two_product(benchmark: str, method: str, input_bits: int, opt: int):
     unitary, meta = build_two_product(benchmark, method, optimization_level=opt)
     expected = expected_output(benchmark, input_bits)
     measured = attach_input_and_measure(
@@ -109,7 +131,7 @@ def build_measured_full_cover(benchmark: str, method: str, input_bits: int, opt:
 
 
 def build_measured_fig5(input_bits: int, opt: int):
-    from misex1_fig5 import (  # local import keeps Table XI path light
+    from misex1_fig5 import (  # local import keeps the two-product path light
         attach_input_and_measure as attach,
         build_logical_schedule,
         compile_fig5,
@@ -165,7 +187,7 @@ def run_one(
         n_out = meta.n_outputs
         n_in = meta.n_inputs
     else:
-        measured, meta, expected = build_measured_table_xi(benchmark, method, input_bits, opt)
+        measured, meta, expected = build_measured_two_product(benchmark, method, input_bits, opt)
         report_benchmark = benchmark
         report_method = method
         gate_counts = meta.gate_counts
@@ -184,13 +206,13 @@ def run_one(
     if meta.qubits > max_qubits:
         raise SystemExit(
             f"Skip {report_benchmark}/{report_method}: {meta.qubits} logical qubits > "
-            f"{max_qubits} on {backend.name}. Full-cover hardware runs require the "
-            f"logical circuit to fit the backend."
+            f"{max_qubits} on {backend.name}. Hardware runs require the "
+            f"{scope} circuit to fit the backend."
         )
 
     print(f"circuit={getattr(meta, 'name', report_method)}  "
           f"qubits={meta.qubits}  ops={meta.operations}  depth={meta.depth}")
-    print(f"backend={backend.name}  method={report_method}  "
+    print(f"backend={backend.name}  scope={scope}  method={report_method}  "
           f"input={format(input_bits, f'0{n_in}b')}  "
           f"expected_y={format(expected, f'0{n_out}b')}  shots={shots}")
 
@@ -271,9 +293,9 @@ def main():
     )
     parser.add_argument(
         "--benchmark",
-        choices=FULL_COVER_NAMES,
+        choices=COVER_NAMES,
         default=None,
-        help="MCNC cover. Default scope is the full cover.",
+        help="MCNC cover. Default scope is the two-product pair.",
     )
     parser.add_argument(
         "--method",
@@ -283,9 +305,9 @@ def main():
     )
     parser.add_argument(
         "--scope",
-        choices=("full", "two_product"),
-        default="full",
-        help="full = every product of the cover; two_product = legacy Table XI pair",
+        choices=("two_product", "full"),
+        default=None,
+        help="two_product = one pair per cover (default); full = every product",
     )
     parser.add_argument(
         "--circuit",
@@ -296,7 +318,7 @@ def main():
     parser.add_argument(
         "--list-capacity",
         action="store_true",
-        help="print full-cover logical widths and exit without contacting IBM",
+        help="print logical widths and exit without contacting IBM",
     )
     parser.add_argument("--input-bits", default="0",
                         help="classical input pattern (int, 0b..., or binary string)")
@@ -322,15 +344,11 @@ def main():
 
     if args.list_capacity:
         limit = int(os.environ.get("IBM_QUANTUM_MAX_QUBITS", "156"))
-        print(f"Full-cover logical widths versus {limit} qubits")
-        for name in FULL_COVER_NAMES:
-            widths = {method: logical_width(name, method) for method in ("nct", "trie")}
-            fit = ",".join(method for method, width in widths.items() if width <= limit) or "none"
-            print(f"{name:8s} nct={widths['nct']:5d} trie={widths['trie']:5d} fits={fit}")
+        scopes = (args.scope,) if args.scope else ("two_product", "full")
+        print_capacity(limit, scopes)
         return
 
-    # Resolve legacy / default modes
-    scope = args.scope
+    scope = args.scope or "two_product"
     if args.circuit == "fig5":
         benchmark = "misex1"
         methods = ["fig5"]
@@ -355,18 +373,18 @@ def main():
         n_inputs = load_two_product(benchmark)["n"]
     input_bits = parse_input_bits(args.input_bits, n_inputs)
 
-    if scope == "full" and methods != ["fig5"]:
+    if methods != ["fig5"]:
         limit = int(os.environ.get("IBM_QUANTUM_MAX_QUBITS", "156"))
         kept = []
         for method in methods:
-            width = logical_width(benchmark, method)
+            width = scope_width(scope, benchmark, method)
             if width > limit:
                 print(f"Skip {benchmark}/{method}: {width} logical qubits > {limit}")
             else:
                 kept.append(method)
         if not kept:
             raise SystemExit(
-                f"No full-cover realization of {benchmark} fits {limit} qubits."
+                f"No {scope} realization of {benchmark} fits {limit} qubits."
             )
         methods = kept
 

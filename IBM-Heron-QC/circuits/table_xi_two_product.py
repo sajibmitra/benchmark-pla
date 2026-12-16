@@ -1,7 +1,10 @@
-"""Table XI two-product NCT vs UMG/UNG trie circuits for IBM Heron / Open Plan.
+"""Two-product NCT vs Prefix-Cube trie circuits for IBM Heron / Open Plan.
 
-Pair selection matches manuscript Table XI companion table
-(``table_rep20_heron_two.tex``) via ``two_product.reduce_cover``.
+Each cover keeps one product pair: the published ``misex1`` pair, otherwise
+the longest shared signed prefix under the full-cover order. Unused inputs
+and outputs are dropped. Pair selection is ``two_product.reduce_cover``.
+These circuits are the Table XII hardware realization. Full-cover circuits
+are built separately by ``full_cover.py``.
 """
 
 from __future__ import annotations
@@ -24,7 +27,9 @@ from heron import NAMES, check, compile_heron, load_cover, plan  # noqa: E402
 from two_product import reduce_cover  # noqa: E402
 
 TABLE_XI_NAMES = tuple(NAMES)
+TWO_PRODUCT_NAMES = TABLE_XI_NAMES
 METHODS = ("nct", "trie")
+HERON_QUBITS = 156
 
 
 @dataclass(frozen=True)
@@ -52,6 +57,7 @@ class TwoProductMeta:
     pattern_2: str
     shared_prefix: int
     manuscript_ref: str
+    fits_heron: bool
 
 
 def _cover_bytes(benchmark: str) -> bytes:
@@ -87,6 +93,15 @@ def load_two_product(benchmark: str) -> dict:
     }
 
 
+def logical_width(benchmark: str, method: str) -> int:
+    """Return the two-product logical qubit count without Heron compilation."""
+    if method not in METHODS:
+        raise ValueError(f"method must be one of {METHODS}, got {method!r}")
+    info = load_two_product(benchmark)
+    out, _ = plan(info["n"], info["m"], info["reduced"], range(info["n"]), method == "trie")
+    return out + info["m"]
+
+
 def expected_output(benchmark: str, input_bits: int) -> int:
     """Little-endian m-bit mask for the reduced two-product ESOP."""
     info = load_two_product(benchmark)
@@ -119,7 +134,7 @@ def build_two_product(
     *,
     optimization_level: int = 2,
 ) -> tuple[QuantumCircuit, TwoProductMeta]:
-    """Compile the two-product NCT or trie Heron circuit for one Table XI cover."""
+    """Compile the two-product NCT or trie Heron circuit for one cover."""
     if method not in METHODS:
         raise ValueError(f"method must be one of {METHODS}, got {method!r}")
     info = load_two_product(benchmark)
@@ -133,7 +148,7 @@ def build_two_product(
         benchmark=benchmark,
         method=method,
         description=(
-            f"Table XI two-product {method} for {benchmark}: "
+            f"Two-product {method} for {benchmark}: "
             f"ranks {info['rank_1']},{info['rank_2']}, shared_prefix={info['shared_prefix']}"
         ),
         n_inputs=n,
@@ -154,7 +169,8 @@ def build_two_product(
         pattern_1=info["pair"][0],
         pattern_2=info["pair"][1],
         shared_prefix=info["shared_prefix"],
-        manuscript_ref="Table XI two-product companion (table_rep20_heron_two)",
+        manuscript_ref="Table XII two-product Heron hardware realization",
+        fits_heron=circuit.num_qubits <= HERON_QUBITS,
     )
     circuit.metadata = asdict(meta)
     return circuit, meta
@@ -198,7 +214,7 @@ def meta_to_dict(meta: TwoProductMeta) -> dict:
 
 
 if __name__ == "__main__":
-    for name in ("misex1", "rd53", "dk17"):
+    for name in TWO_PRODUCT_NAMES:
         for method in METHODS:
-            _, meta = build_two_product(name, method)
-            print(name, method, meta.operations, meta.depth, meta.qubits, meta.gate_counts)
+            width = logical_width(name, method)
+            print(f"{name:8s} {method:4s} logical_q={width:5d} fits_heron={width <= HERON_QUBITS}")

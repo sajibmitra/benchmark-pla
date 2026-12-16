@@ -69,9 +69,13 @@ def rebuild_pairs(reports: list[dict]) -> list[dict]:
     return rows
 
 
-def write_markdown(path: Path, study_rows: list[dict], pair_rows: list[dict]) -> None:
+def report_scope(report: dict) -> str:
+    return "full" if report.get("scope") == "full" else "two_product"
+
+
+def write_markdown(path: Path, study_rows: list[dict], pair_rows: list[dict], title: str) -> None:
     lines = [
-        "# Table XI two-product study summary",
+        f"# {title}",
         "",
         f"Jobs: **{len(study_rows)}**  |  Paired NCT/trie comparisons: **{len(pair_rows)}**",
         "",
@@ -111,18 +115,30 @@ def main():
     args = parser.parse_args()
     paths = ensure_dirs(args.results)
     reports = load_jobs(paths["jobs"])
-    study_rows = [job_row_from_report(r) for r in reports]
-    pair_rows = rebuild_pairs(reports)
-
-    study_csv = paths["study"] / "table_xi_two_product_study.csv"
-    pairs_csv = paths["study"] / "table_xi_two_product_pairs.csv"
-    md = paths["study"] / "table_xi_two_product_summary.md"
-    write_csv(study_csv, STUDY_COLUMNS, study_rows)
-    write_csv(pairs_csv, PAIR_COLUMNS, pair_rows)
-    write_markdown(md, study_rows, pair_rows)
-    print(f"Rebuilt {study_csv} ({len(study_rows)} rows)")
-    print(f"Rebuilt {pairs_csv} ({len(pair_rows)} rows)")
-    print(f"Wrote {md}")
+    groups = {
+        "two_product": (
+            "table_xi_two_product",
+            "Table XII two-product study summary",
+            [r for r in reports if report_scope(r) == "two_product"],
+        ),
+        "full": (
+            "full_cover",
+            "Full-cover study summary",
+            [r for r in reports if report_scope(r) == "full"],
+        ),
+    }
+    for stem, title, scoped in groups.values():
+        study_rows = [job_row_from_report(r) for r in scoped]
+        pair_rows = rebuild_pairs(scoped)
+        study_csv = paths["study"] / f"{stem}_study.csv"
+        pairs_csv = paths["study"] / f"{stem}_pairs.csv"
+        md = paths["study"] / f"{stem}_summary.md"
+        write_csv(study_csv, STUDY_COLUMNS, study_rows)
+        write_csv(pairs_csv, PAIR_COLUMNS, pair_rows)
+        write_markdown(md, study_rows, pair_rows, title)
+        print(f"Rebuilt {study_csv} ({len(study_rows)} rows)")
+        print(f"Rebuilt {pairs_csv} ({len(pair_rows)} rows)")
+        print(f"Wrote {md}")
 
 
 if __name__ == "__main__":
