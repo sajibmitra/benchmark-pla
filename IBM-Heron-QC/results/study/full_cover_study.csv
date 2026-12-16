@@ -1,0 +1,2 @@
+timestamp_utc,benchmark,method,backend,job_id,shots,input_bits,input_bits_bin,expected_output_bits,expected_output_bin,mode_output_bin,match_expected,unrouted_g,unrouted_d,unrouted_q,isa_g,isa_d,isa_q,rz,sx,cz,x,shared_prefix,rank_1,rank_2,pattern_1,pattern_2,dry_run,transpile_only
+20261216T130952Z,misex1,trie,ibm_kingston,,256,0,00000000,20,0010100,,,2419,1148,51,6653,2257,156,916,922,507,74,,,,,,False,True

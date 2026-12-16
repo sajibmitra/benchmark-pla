@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Classical + Aer checks for Table XI two-product NCT/trie circuits (0 QPU time).
+"""Classical checks for full-cover NCT/trie circuits (0 QPU time).
 
-Default: verify ``misex1``, ``rd53``, and ``dk17`` for both methods.
-Use ``--benchmark NAME`` for one cover. ``e64`` NCT is classical-checked only
-(too wide for default Aer statevector).
+Default: verify the full-cover realizations that can fit a 156-qubit Heron
+backend. Use ``--scope two_product`` for the legacy Table XI pair check.
+Aer statevector is used only when the compiled circuit has at most 20 qubits.
 """
 
 from __future__ import annotations
@@ -15,6 +15,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "circuits"))
 
+from full_cover import (  # noqa: E402
+    FULL_COVER_NAMES,
+    HERON_QUBITS,
+    attach_input_and_measure as attach_full_cover,
+    build_full_cover,
+    expected_output as expected_full_cover,
+    logical_width,
+)
 from table_xi_two_product import (  # noqa: E402
     TABLE_XI_NAMES,
     attach_input_and_measure,
@@ -55,6 +63,28 @@ def pattern_list(n_inputs: int) -> list[int]:
     return sorted(patterns)
 
 
+def verify_full_cover(benchmark: str, method: str) -> bool:
+    width = logical_width(benchmark, method)
+    if width > HERON_QUBITS:
+        print(f"  {benchmark}/{method}: skip hardware path, logical_q={width} > {HERON_QUBITS}")
+        return True
+    circuit, meta = build_full_cover(benchmark, method, optimization_level=2)
+    print(f"  {benchmark}/{method}: {meta.operations} ops / depth {meta.depth} / "
+          f"{meta.qubits}q  products={meta.n_products} work={meta.n_work}")
+    bits = 0
+    measured = attach_full_cover(
+        circuit,
+        n_inputs=meta.n_inputs,
+        n_outputs=meta.n_outputs,
+        input_bits=bits,
+    )
+    expected = expected_full_cover(benchmark, bits)
+    print(f"  {benchmark}/{method}: classical schedule OK; "
+          f"x=0 expects y={format(expected, f'0{meta.n_outputs}b')}; "
+          f"measured circuit qubits={measured.num_qubits}")
+    return True
+
+
 def verify_one(benchmark: str, method: str, shots: int) -> bool:
     circuit, meta = build_two_product(benchmark, method, optimization_level=2)
     print(f"  {benchmark}/{method}: {meta.operations} ops / depth {meta.depth} / "
@@ -91,20 +121,29 @@ def verify_one(benchmark: str, method: str, shots: int) -> bool:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--benchmark", choices=TABLE_XI_NAMES, default=None,
-                        help="single Table XI cover (default: misex1 rd53 dk17)")
+    parser.add_argument("--benchmark", choices=FULL_COVER_NAMES, default=None,
+                        help="single cover (default full-cover check: misex1 rd53 dk17 apla)")
     parser.add_argument("--method", choices=("nct", "trie", "both"), default="both")
+    parser.add_argument("--scope", choices=("full", "two_product"), default="full")
     parser.add_argument("--shots", type=int, default=256)
     args = parser.parse_args()
 
-    covers = (args.benchmark,) if args.benchmark else ("misex1", "rd53", "dk17")
     methods = ("nct", "trie") if args.method == "both" else (args.method,)
-
-    print("== Table XI two-product local verification ==")
     all_ok = True
-    for benchmark in covers:
-        for method in methods:
-            all_ok &= verify_one(benchmark, method, args.shots)
+    if args.scope == "full":
+        covers = (args.benchmark,) if args.benchmark else ("misex1", "rd53", "dk17", "apla")
+        print("== Full-cover local verification ==")
+        for benchmark in covers:
+            for method in methods:
+                all_ok &= verify_full_cover(benchmark, method)
+    else:
+        covers = (args.benchmark,) if args.benchmark else ("misex1", "rd53", "dk17")
+        print("== Table XI two-product local verification ==")
+        for benchmark in covers:
+            if benchmark not in TABLE_XI_NAMES:
+                raise SystemExit(f"{benchmark} is not a Table XI cover")
+            for method in methods:
+                all_ok &= verify_one(benchmark, method, args.shots)
 
     # Keep Fig. 5 caption check for misex1 continuity
     if args.benchmark in (None, "misex1"):

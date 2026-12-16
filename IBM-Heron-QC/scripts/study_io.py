@@ -183,12 +183,16 @@ def pair_row_from_reports(nct: dict, trie: dict) -> dict:
     }
 
 
+def _study_stem(report: dict) -> str:
+    return "full_cover" if report.get("scope") == "full" else "table_xi_two_product"
+
+
 def save_job_report(results_root: Path, report: dict) -> Path:
     paths = ensure_dirs(results_root)
     job_id = report.get("job_id") or f"transpile_{report.get('benchmark')}_{report.get('method')}_{report.get('timestamp_utc')}"
     path = paths["jobs"] / f"job_{job_id}.json"
     path.write_text(json.dumps(report, indent=2) + "\n")
-    _append_csv(paths["study"] / "table_xi_two_product_study.csv", STUDY_COLUMNS, job_row_from_report(report))
+    _append_csv(paths["study"] / f"{_study_stem(report)}_study.csv", STUDY_COLUMNS, job_row_from_report(report))
     return path
 
 
@@ -209,7 +213,9 @@ def save_comparison(results_root: Path, nct: dict, trie: dict, stamp: str) -> Pa
             "isa_q": (trie.get("isa") or {}).get("qubits", 0) - (nct.get("isa") or {}).get("qubits", 0),
         },
     }
-    path = paths["comparisons"] / f"{benchmark}_{stamp}.json"
+    scope = nct.get("scope") or trie.get("scope") or "two_product"
+    stem = "full_cover" if scope == "full" else "table_xi_two_product"
+    path = paths["comparisons"] / f"{stem}_{benchmark}_{stamp}.json"
     path.write_text(json.dumps(payload, indent=2) + "\n")
-    _append_csv(paths["study"] / "table_xi_two_product_pairs.csv", PAIR_COLUMNS, pair_row_from_reports(nct, trie))
+    _append_csv(paths["study"] / f"{stem}_pairs.csv", PAIR_COLUMNS, pair_row_from_reports(nct, trie))
     return path
