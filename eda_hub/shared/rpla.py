@@ -6,6 +6,7 @@ from eda_hub.shared.benchmark_paths import (
     benchmarks_root,
     classic_esop_benchmark_dir,
     epfl_benchmark_root,
+    esop_pla_dir,
     mcnc_benchmark_root,
 )
 from eda_hub.shared.function import Function
@@ -35,10 +36,11 @@ class RPLA:
 
         if self.selectedMenu == 2:
             mcnc = mcnc_benchmark_root()
+            source_dirs = [esop_pla_dir()]
             if self.selectedBenchmarkSubdir:
-                source_dirs = [mcnc / self.selectedBenchmarkSubdir]
+                source_dirs.append(mcnc / self.selectedBenchmarkSubdir)
             else:
-                source_dirs = [mcnc]
+                source_dirs.append(mcnc)
         elif self.selectedMenu == 3:
             source_dirs = [epfl_benchmark_root()]
         else:

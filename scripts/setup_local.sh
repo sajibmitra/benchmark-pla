@@ -56,5 +56,5 @@ echo
 echo "Done. Activate and run analysis:"
 echo "  source $VENV_DIR/bin/activate"
 echo "  eda-qiskit-analysis --circuit 5xp1"
-echo "  eda-qiskit-analysis --file benchmarks/mcnc/Combinational/pla/All_PLAs/5xp1.esop"
+echo "  eda-qiskit-analysis --file benchmarks/esop-pla/5xp1.esop"
 echo "  eda-qiskit-analysis --all --csv /tmp/qiskit-all-plas.csv"

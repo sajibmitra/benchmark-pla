@@ -71,8 +71,7 @@ def main():
     rows = []
     for name in NAMES:
         path = COVERS / f"{name}.esop"
-        verified = Path(__file__).with_name("verified_covers") / path.name
-        data = (verified if verified.is_file() else path).read_bytes()
+        data = path.read_bytes()
         n, m, _, products = load_cover(data.decode())
         pair, ids, inputs, outputs, common, reduced = reduce_cover(name, n, m, products)
         row = dict(benchmark=name, qiskit=qiskit.__version__, esop_sha256=sha256(data).hexdigest(),

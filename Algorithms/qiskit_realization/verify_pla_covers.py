@@ -4,7 +4,7 @@ import argparse
 from functools import lru_cache
 from pathlib import Path
 
-from heron import COVERS
+from heron import COVERS, PLAS
 
 
 NAMES = ("chkn", "dk17", "f51m", "ibm", "misex3c", "ryy6")
@@ -104,10 +104,11 @@ def reconcile(source, candidate, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--out", type=Path, default=COVERS,
+                        help="directory for verified ESOP covers (default: benchmarks/esop-pla)")
     args = parser.parse_args()
     for name in NAMES:
-        reconcile(COVERS / f"{name}.pla", COVERS / f"{name}.esop", args.out / f"{name}.esop")
+        reconcile(PLAS / f"{name}.pla", COVERS / f"{name}.esop", args.out / f"{name}.esop")
 
 
 if __name__ == "__main__":

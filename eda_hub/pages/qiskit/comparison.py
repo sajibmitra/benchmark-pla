@@ -121,6 +121,10 @@ def compare_benchmark_circuit(
         if not circuits_map or circuit not in circuits_map:
             raise EsopCostError(f"No benchmark circuits found for {suite}/{category}/{circuit}")
         requested = preferred_benchmark_filename(circuits_map[circuit])
+        from eda_hub.shared.benchmark_paths import esop_pla_dir
+        esop_cover = esop_pla_dir() / f"{circuit}.esop"
+        if esop_cover.is_file():
+            requested = esop_cover.name
         if not requested:
             raise EsopCostError(f"No supported source file for {circuit}")
 

@@ -22,6 +22,7 @@ __all__ = [
     "classic_esop_benchmark_dir",
     "epfl_arithmetic_dir",
     "epfl_benchmark_root",
+    "esop_pla_dir",
     "mcnc_benchmark_root",
     "repo_root",
 ]
@@ -46,6 +47,11 @@ def mcnc_benchmark_root() -> Path:
 def classic_esop_benchmark_dir() -> Path:
     b = benchmarks_root()
     return _prefer_dir(b / "classic" / "classic", b / "eda" / "classic" / "classic")
+
+
+def esop_pla_dir() -> Path:
+    """Evaluated ESOP covers used by reversible-PLA and Qiskit realization."""
+    return benchmarks_root() / "esop-pla"
 
 
 def epfl_arithmetic_dir() -> Path:

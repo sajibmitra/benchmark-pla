@@ -3,21 +3,20 @@
 Run from the root of `benchmark-pla` (Python with `qiskit==2.6.2`):
 
 ```sh
-python3 Algorithms/qiskit_realization/verify_pla_covers.py \
-  --out Algorithms/qiskit_realization/verified_covers
+python3 Algorithms/qiskit_realization/verify_pla_covers.py
 python3 Algorithms/qiskit_realization/heron.py \
-  --overrides Algorithms/qiskit_realization/verified_covers \
   --csv Algorithms/qiskit_realization/heron_rep20.csv \
   --tex /path/to/Source/table_rep20_heron.tex
 ```
 
-This processes the 20 names in manuscript Table XI in order. The original
-14 use their existing `All_PLAs/*.esop` inputs. For `chkn`, `dk17`, `f51m`,
-`ibm`, `misex3c`, and `ryy6`, the added files match the source PLA ON-sets
-under OR but do not match them under XOR. The verifier compares canonical
-decision diagrams and writes separate disjoint ESOPs from the original ON-sets,
-preserving all supplied files and setting don't-cares outside the ON-set to zero.
-Pass `--overrides` as shown to use those verified covers.
+This processes the 20 names in manuscript Table XI in order. All evaluated
+covers live in `benchmarks/esop-pla`. The corresponding PLA ON-sets remain in
+`benchmarks/mcnc/Combinational/pla/All_PLAs`. For `chkn`, `dk17`, `f51m`,
+`ibm`, `misex3c`, and `ryy6`, the original archived files matched the source
+PLA ON-sets under OR but not under XOR. The verifier compares canonical
+decision diagrams and, when needed, replaces those six `esop-pla/*.esop`
+files with disjoint ESOPs derived from the original ON-sets, setting
+don't-cares outside the ON-set to zero.
 `--covers` selects another ESOP directory, `--benchmarks` selects a subset,
 and `--qpy-dir` optionally exports both compiled circuits per available cover.
 The CSV records input hashes, the Qiskit version, native gate counts,

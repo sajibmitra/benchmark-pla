@@ -8,7 +8,7 @@ Python package (`eda_hub`) that scores **benchmark PLA/ESOP circuits** with reve
 
 | Path | Role |
 |---|---|
-| `benchmarks/` | Circuit data (`mcnc`, `classic`, `epfl`) |
+| `benchmarks/` | Circuit data (`mcnc`, `classic`, `epfl`, `esop-pla`) |
 | `eda_hub/` | Algorithm code and tool lookup |
 | `Algorithms/` | Optional legacy import shims (same logic as `eda_hub`) |
 | `scripts/` | Setup and batch runners |
@@ -17,8 +17,8 @@ Python package (`eda_hub`) that scores **benchmark PLA/ESOP circuits** with reve
 Default MCNC PLA/ESOP files:
 
 ```text
-benchmarks/mcnc/Combinational/pla/All_PLAs/<name>.esop   # preferred when present
-benchmarks/mcnc/Combinational/pla/All_PLAs/<name>.pla
+benchmarks/esop-pla/<name>.esop                         # evaluated ESOP covers
+benchmarks/mcnc/Combinational/pla/All_PLAs/<name>.pla    # source PLA ON-sets
 ```
 
 ## System requirements
@@ -130,7 +130,7 @@ from eda_hub.pages.benchmarks.mitra2016_calculation import Mitra2016Calculation
 from eda_hub.pages.benchmarks.tara2016_calculation import Tara2016Calculation
 from eda_hub.pages.benchmarks.optimized_rpla_calculation import OptimizedRPLACalculation
 
-path = "benchmarks/mcnc/Combinational/pla/All_PLAs/misex1.esop"
+path = "benchmarks/esop-pla/misex1.esop"
 rpla = load_rpla_from_esop_file(path)
 
 ex = ExistingCalculation(rpla, quiet=True)
@@ -169,7 +169,7 @@ source .venv/bin/activate
 eda-qiskit-analysis --circuit misex1
 
 # any local file
-eda-qiskit-analysis --file benchmarks/mcnc/Combinational/pla/All_PLAs/rd53.esop
+eda-qiskit-analysis --file benchmarks/esop-pla/rd53.esop
 
 # whole category to CSV (resumable; 600 s timeout per circuit)
 eda-qiskit-analysis --all --csv /tmp/qiskit-all-plas.csv

@@ -19,6 +19,7 @@ from eda_hub.pages.benchmarks.optimized_rpla_calculation import OptimizedRPLACal
 from eda_hub.pages.benchmarks.tara2016_calculation import Tara2016Calculation
 from eda_hub.shared.rpla import RPLA
 ALL_PLAS = ROOT / "benchmarks/mcnc/Combinational/pla/All_PLAs"
+ESOP_PLA = ROOT / "benchmarks/esop-pla"
 CLASSIC = ROOT / "benchmarks/classic/classic"
 
 SKIP_PREFIX = (
@@ -52,9 +53,9 @@ EXTRA_MCNC = [
 
 
 def find_source(name: str) -> Path | None:
-    """Prefer classic .esop (Table 9 provenance), then All_PLAs .esop, then .pla."""
+    """Prefer classic .esop (Table 9 provenance), then esop-pla, then All_PLAs .pla."""
     lower = name.lower()
-    for folder, ext in ((CLASSIC, ".esop"), (ALL_PLAS, ".esop"), (ALL_PLAS, ".pla")):
+    for folder, ext in ((CLASSIC, ".esop"), (ESOP_PLA, ".esop"), (ALL_PLAS, ".pla")):
         if not folder.is_dir():
             continue
         exact = folder / f"{name}{ext}"
@@ -146,9 +147,9 @@ def candidate_names() -> list[str]:
         if key not in seen:
             seen.add(key)
             names.append(n)
-    # Remaining All_PLAs .esop stems not already listed.
-    if ALL_PLAS.is_dir():
-        for p in sorted(ALL_PLAS.glob("*.esop")):
+    # Remaining esop-pla stems not already listed.
+    if ESOP_PLA.is_dir():
+        for p in sorted(ESOP_PLA.glob("*.esop")):
             key = p.stem.lower()
             if key not in seen:
                 seen.add(key)

@@ -12,7 +12,8 @@ from qiskit import QuantumCircuit, qpy, transpile
 
 
 ROOT = Path(__file__).resolve().parents[2]
-COVERS = ROOT / "benchmarks/mcnc/Combinational/pla/All_PLAs"
+COVERS = ROOT / "benchmarks/esop-pla"
+PLAS = ROOT / "benchmarks/mcnc/Combinational/pla/All_PLAs"
 NAMES = ("alu4 apex1 apex3 apla b2 b3 chkn cordic dk17 duke2 e64 f51m ibm "
          "misex1 misex3c pdc rd53 ryy6 table3 table5").split()
 BASIS = ("rz", "sx", "cz", "x")
@@ -167,22 +168,16 @@ def latex_table(rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--covers", type=Path, default=COVERS)
-    parser.add_argument("--overrides", type=Path, help="directory of verified replacement ESOPs")
     parser.add_argument("--benchmarks", nargs="+", choices=NAMES, default=NAMES)
     parser.add_argument("--csv", type=Path)
     parser.add_argument("--tex", type=Path)
     parser.add_argument("--qpy-dir", type=Path)
     args = parser.parse_args()
-    overrides = args.overrides
-    if overrides is None and args.covers.resolve() == COVERS.resolve():
-        overrides = Path(__file__).with_name("verified_covers")
     if args.qpy_dir:
         args.qpy_dir.mkdir(parents=True, exist_ok=True)
     rows = []
     for name in dict.fromkeys(args.benchmarks):
         path = args.covers / f"{name}.esop"
-        if overrides and (overrides / path.name).is_file():
-            path = overrides / path.name
         row = dict(benchmark=name, status="missing ESOP", qiskit=qiskit.__version__)
         rows.append(row)
         if not path.is_file():

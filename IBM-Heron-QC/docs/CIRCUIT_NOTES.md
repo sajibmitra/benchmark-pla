@@ -12,7 +12,7 @@
 
 For each of the 20 Table XI names:
 
-1. Load ESOP (prefer `verified_covers/` overrides when present).
+1. Load ESOP from `benchmarks/esop-pla`.
 2. Select the product pair via `two_product.reduce_cover` (misex1 uses the published \(P_5,P_{11}\) pair; others use longest shared signed prefix).
 3. Keep only active inputs/outputs.
 4. Build **NCT** (`share=False`) and **trie** (`share=True`) with `heron.plan` + `compile_heron`.

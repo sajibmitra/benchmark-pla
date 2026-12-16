@@ -16,8 +16,7 @@ from qiskit import QuantumCircuit
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]  # benchmark-pla
 HERON_DIR = REPO / "Algorithms" / "qiskit_realization"
-VERIFIED = HERON_DIR / "verified_covers"
-COVERS = REPO / "benchmarks" / "mcnc" / "Combinational" / "pla" / "All_PLAs"
+COVERS = REPO / "benchmarks" / "esop-pla"
 BASIS = ("rz", "sx", "cz", "x")
 
 sys.path.insert(0, str(HERON_DIR))
@@ -58,8 +57,7 @@ class TwoProductMeta:
 def _cover_bytes(benchmark: str) -> bytes:
     if benchmark not in TABLE_XI_NAMES:
         raise ValueError(f"Unknown Table XI cover: {benchmark}; choose from {TABLE_XI_NAMES}")
-    verified = VERIFIED / f"{benchmark}.esop"
-    path = verified if verified.is_file() else COVERS / f"{benchmark}.esop"
+    path = COVERS / f"{benchmark}.esop"
     if not path.is_file():
         raise FileNotFoundError(f"ESOP cover not found: {path}")
     return path.read_bytes()

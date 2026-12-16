@@ -265,6 +265,15 @@ def _resolve_esop_file(suite: str, category: str, circuit: str, filename: str) -
     suite_key = suite.lower().strip()
     category_key = category.strip()
     requested = filename.strip()
+    from eda_hub.shared.benchmark_paths import esop_pla_dir
+
+    esop_cover = esop_pla_dir() / f"{circuit.strip()}.esop"
+    if requested.lower().endswith(".esop") or not requested:
+        named = esop_pla_dir() / Path(requested).name if requested else esop_cover
+        if named.is_file():
+            return named
+    if esop_cover.is_file() and not requested.lower().endswith(".pla"):
+        return esop_cover
     candidate = resolve_benchmark_file(suite_key, f"{category_key}/{requested}")
     if candidate is not None and candidate.suffix.lower() in {".esop", ".pla"}:
         return candidate

@@ -22,7 +22,7 @@ from qiskit.qasm2 import dumps as qasm2_dumps
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]  # benchmark-pla
 HERON_DIR = REPO / "Algorithms" / "qiskit_realization"
-COVER = REPO / "benchmarks" / "mcnc" / "Combinational" / "pla" / "All_PLAs" / "misex1.esop"
+COVER = REPO / "benchmarks" / "esop-pla" / "misex1.esop"
 ORDER = (1, 2, 0, 3, 5, 4, 6, 7)  # b,c,a,d,f,e,g,h  (Algorithm 1 / manuscript)
 BASIS = ("rz", "sx", "cz", "x")
 INPUT_NAMES = tuple("abcdefgh")
