@@ -22,6 +22,96 @@ from eda_hub.pages.cmos_ptl_tgl.reversible_ngspice import gate_waveform_nodes, g
 
 CitationId = Literal["stanford", "bsim_cmg"]
 
+_GATE_RISE_KEYS = ("t_plh", "td_plh", "td_same_r", "td_rise", "trise")
+_GATE_FALL_KEYS = ("t_phl", "td_phl", "td_same_f", "td_fall", "tfall")
+_INVERTER_RISE_KEYS = ("t_plh", "td_plh")
+_INVERTER_FALL_KEYS = ("t_phl", "td_phl")
+
+
+def _measure_ns(measures: dict[str, Any] | None, keys: tuple[str, ...]) -> float | None:
+    """ngspice .measure values are seconds. Reject zeros and non-time magnitudes."""
+    for key in keys:
+        raw = (measures or {}).get(key)
+        if raw is None:
+            continue
+        try:
+            seconds = abs(float(raw))
+        except (TypeError, ValueError):
+            continue
+        if 0 < seconds < 1e-6:
+            return seconds * 1e9
+    return None
+
+
+def resolve_cntfet_edges(
+    *,
+    gate_rise_ns: float | None,
+    gate_fall_ns: float | None,
+    inverter_measures: dict[str, Any] | None,
+) -> dict[str, float | str | None]:
+    """Prefer the sensitized gate edge. Otherwise keep the inverter edge and say so."""
+    inv_rise = _measure_ns(inverter_measures, _INVERTER_RISE_KEYS)
+    inv_fall = _measure_ns(inverter_measures, _INVERTER_FALL_KEYS)
+
+    def pick(gate_ns: float | None, inv_ns: float | None) -> tuple[float | None, str]:
+        if gate_ns is not None and gate_ns > 0:
+            return gate_ns, "gate transient"
+        if inv_ns is not None:
+            return inv_ns, "inverter fallback"
+        return None, "unavailable"
+
+    rise_ns, rise_source = pick(gate_rise_ns, inv_rise)
+    fall_ns, fall_source = pick(gate_fall_ns, inv_fall)
+    return {
+        "rising_time_ns": rise_ns,
+        "rising_time_source": rise_source,
+        "falling_time_ns": fall_ns,
+        "falling_time_source": fall_source,
+    }
+
+
+def cntfet_device_metrics(
+    *,
+    gate: str,
+    lch_nm: float,
+    dcnt_nm: float,
+    avg_power_uw: float | None,
+    avg_power_source: str,
+    rising_time_ns: float | None,
+    rising_time_source: str,
+    falling_time_ns: float | None,
+    falling_time_source: str,
+    custom_expression_count: int | None = None,
+) -> dict[str, Any]:
+    """Area and wire length from the channel layout; power and edges from ngspice."""
+    from eda_hub.pages.post_cmos.architecture_cost import _cntfet_layout
+
+    layout = _cntfet_layout(
+        gate,
+        lch_nm,
+        dcnt_nm,
+        custom_expression_count=custom_expression_count,
+    )
+    # The NOT deck is the inverter, so its edges are the gate measurement.
+    if gate.lower().strip() in {"not", "inv"}:
+        if avg_power_source == "inverter fallback":
+            avg_power_source = "gate transient"
+        if rising_time_source == "inverter fallback":
+            rising_time_source = "gate transient"
+        if falling_time_source == "inverter fallback":
+            falling_time_source = "gate transient"
+    return {
+        "area_um2": layout["total_area_um2"],
+        "wirelength_um": layout["interconnect_um"],
+        "avg_power_uw": round(avg_power_uw, 3) if avg_power_uw is not None else None,
+        "avg_power_source": avg_power_source,
+        "rising_time_ns": round(rising_time_ns, 4) if rising_time_ns is not None else None,
+        "rising_time_source": rising_time_source,
+        "falling_time_ns": round(falling_time_ns, 4) if falling_time_ns is not None else None,
+        "falling_time_source": falling_time_source,
+        "cntfet_channels": layout["cntfet_channels"],
+    }
+
 
 def _wave_columns(wf: dict[str, Any] | None) -> dict[str, list[float]]:
     if not wf:
@@ -101,6 +191,10 @@ def analyze_cntfet_characterization(
     param_overrides: dict[str, float | None] | None = None,
 ) -> dict[str, Any]:
     """Run VTC + transient for CNTFET inverter, selected gate circuit, and CMOS baseline."""
+    if citation == "stanford":
+        from eda_hub.pages.post_cmos.cntfet_vscnfet import characterize_stanford_vscnfet
+
+        return characterize_stanford_vscnfet(gate=gate, param_overrides=param_overrides)
     params = resolve_cntfet_params(param_overrides)
     vtc_net = build_cntfet_vtc_netlist(params)
     cntfet_tran = build_cntfet_transient_netlist(params)
@@ -327,8 +421,31 @@ def analyze_cntfet_characterization(
         {"item": "VTC curve", "done": vtc_ok},
         {"item": "Transient inverter response", "done": cf_ok and cm_ok},
         {"item": "Delay + power measurements", "done": bool(gate_meas or cf_meas or cm_meas)},
+        {"item": "Area, wire length, average power, rising time, falling time", "done": True},
         {"item": "Comparison vs CMOS (baseline)", "done": cm_ok},
     ]
+    if gate_puw is not None:
+        avg_power_uw, avg_power_source = gate_puw, "gate transient"
+    elif cf_puw is not None:
+        avg_power_uw, avg_power_source = cf_puw, "inverter fallback"
+    else:
+        avg_power_uw, avg_power_source = None, "unavailable"
+    edges = resolve_cntfet_edges(
+        gate_rise_ns=gate_timing.get("t_plh_ns"),
+        gate_fall_ns=gate_timing.get("t_phl_ns"),
+        inverter_measures=cf_meas,
+    )
+    device_metrics = cntfet_device_metrics(
+        gate=gate,
+        lch_nm=params.lch_nm,
+        dcnt_nm=params.dcnt_nm,
+        avg_power_uw=avg_power_uw,
+        avg_power_source=avg_power_source,
+        rising_time_ns=edges["rising_time_ns"],  # type: ignore[arg-type]
+        rising_time_source=str(edges["rising_time_source"]),
+        falling_time_ns=edges["falling_time_ns"],  # type: ignore[arg-type]
+        falling_time_source=str(edges["falling_time_source"]),
+    )
 
     return {
         "ok": ok,
@@ -341,6 +458,7 @@ def analyze_cntfet_characterization(
         "spice_netlist": spice_netlist,
         "outputs_checklist": outputs_checklist,
         "measurements": measurement_rows,
+        "device_metrics": device_metrics,
         "gate_timing": gate_timing,
         "plots": plots,
         "netlists": {
@@ -354,4 +472,9 @@ def analyze_cntfet_characterization(
     }
 
 
-__all__ = ["analyze_cntfet_characterization", "list_cntfet_presets_payload"]
+__all__ = [
+    "analyze_cntfet_characterization",
+    "cntfet_device_metrics",
+    "list_cntfet_presets_payload",
+    "resolve_cntfet_edges",
+]

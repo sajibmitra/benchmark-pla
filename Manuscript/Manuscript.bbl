@@ -7,8 +7,7 @@
 \providecommand{\BIBentrySTDinterwordspacing}{\spaceskip=0pt\relax}
 \providecommand{\BIBentryALTinterwordstretchfactor}{4}
 \providecommand{\BIBentryALTinterwordspacing}{\spaceskip=\fontdimen2\font plus
-\BIBentryALTinterwordstretchfactor\fontdimen3\font minus
-  \fontdimen4\font\relax}
+\BIBentryALTinterwordstretchfactor\fontdimen3\font minus \fontdimen4\font\relax}
 \providecommand{\BIBforeignlanguage}[2]{{%
 \expandafter\ifx\csname l@#1\endcsname\relax
 \typeout{** WARNING: IEEEtran.bst: No hyphenation pattern has been}%
@@ -22,253 +21,153 @@
 \BIBdecl
 
 \bibitem{shende2006}
-V.~V. Shende, S.~S. Bullock, and I.~L. Markov, ``Synthesis of quantum-logic
-  circuits,'' \emph{IEEE Transactions on Computer-Aided Design of Integrated
-  Circuits and Systems}, vol.~25, no.~6, pp. 1000--1010, 2006.
+V.~V. Shende, S.~S. Bullock, and I.~L. Markov, ``Synthesis of quantum-logic circuits,'' \emph{IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems}, vol.~25, no.~6, pp. 1000--1010, 2006.
 
 \bibitem{fazel2007esop}
-K.~Fazel, M.~A. Thornton, and J.~E. Rice, ``{ESOP}-based {Toffoli} gate cascade
-  generation,'' in \emph{Proc. IEEE Pacific Rim Conf. Communications, Computers
-  and Signal Processing}, 2007, pp. 206--209.
+K.~Fazel, M.~A. Thornton, and J.~E. Rice, ``{ESOP}-based {Toffoli} gate cascade generation,'' in \emph{Proc. IEEE Pacific Rim Conf. Communications, Computers and Signal Processing}, 2007, pp. 206--209.
 
 \bibitem{javadi2024quantum}
-A.~Javadi-Abhari, M.~Treinish, K.~Krsulich, C.~J. Wood, J.~Lishman, J.~Gacon,
-  S.~Martiel, P.~D. Nation, L.~S. Bishop, A.~W. Cross, B.~R. Johnson, and J.~M.
-  Gambetta, ``Quantum computing with {Qiskit},'' \emph{arXiv preprint
-  arXiv:2405.08810}, 2024.
+A.~Javadi-Abhari, M.~Treinish, K.~Krsulich, C.~J. Wood, J.~Lishman, J.~Gacon, S.~Martiel, P.~D. Nation, L.~S. Bishop, A.~W. Cross, B.~R. Johnson, and J.~M. Gambetta, ``Quantum computing with {Qiskit},'' \emph{arXiv preprint arXiv:2405.08810}, 2024.
 
 \bibitem{landauer01}
-R.~Landauer, ``Irreversibility and heat generation in the computing process,''
-  \emph{IBM J. of R\&D}, vol.~5, no.~3, pp. 183--191, 1961.
+R.~Landauer, ``Irreversibility and heat generation in the computing process,'' \emph{IBM J. of R\&D}, vol.~5, no.~3, pp. 183--191, 1961.
 
 \bibitem{bennett02}
-C.~H. Bennett, ``Logical reversibility of computation,'' \emph{IBM J. of
-  Research and Development}, vol.~17, no.~6, pp. 525--532, 1973.
+C.~H. Bennett, ``Logical reversibility of computation,'' \emph{IBM J. of Research and Development}, vol.~17, no.~6, pp. 525--532, 1973.
 
 \bibitem{gidney2018addition}
-C.~Gidney, ``Halving the cost of quantum addition,'' \emph{Quantum}, vol.~2,
-  p.~74, 2018.
+C.~Gidney, ``Halving the cost of quantum addition,'' \emph{Quantum}, vol.~2, p.~74, 2018.
 
 \bibitem{paradis2021unqomp}
-A.~Paradis, B.~Bichsel, S.~Steffen, and M.~Vechev, ``{Unqomp}: Synthesizing
-  uncomputation in quantum circuits,'' in \emph{Proceedings of the 42nd ACM
-  SIGPLAN International Conference on Programming Language Design and
-  Implementation}, 2021, pp. 222--240.
+A.~Paradis, B.~Bichsel, S.~Steffen, and M.~Vechev, ``{Unqomp}: Synthesizing uncomputation in quantum circuits,'' in \emph{Proceedings of the 42nd ACM SIGPLAN International Conference on Programming Language Design and Implementation}, 2021, pp. 222--240.
 
 \bibitem{mitra2016}
 \BIBentryALTinterwordspacing
-S.~K. Mitra and M.~R. Rahman, ``Reversible programmable logic arrays,'' in
-  \emph{Proceedings of the 2016 29th Int. Conf. on VLSI Design and 2016 15th
-  Int. Conf. on Embedded Systems (VLSID)}.\hskip 1em plus 0.5em minus
-  0.4em\relax New York, NY, USA: ACM, 2016, pp. 379--384. [Online]. Available:
-  \url{https://dl.acm.org/doi/abs/10.5555/2924725.2925251}
+S.~K. Mitra and M.~R. Rahman, ``Reversible programmable logic arrays,'' in \emph{Proceedings of the 2016 29th Int. Conf. on VLSI Design and 2016 15th Int. Conf. on Embedded Systems (VLSID)}.\hskip 1em plus 0.5em minus 0.4em\relax New York, NY, USA: ACM, 2016, pp. 379--384. [Online]. Available: \url{https://dl.acm.org/doi/abs/10.5555/2924725.2925251}
 \BIBentrySTDinterwordspacing
 
 \bibitem{nazma2016journal}
 \BIBentryALTinterwordspacing
-N.~Tara and H.~M.~H. Babu, ``Synthesis of reversible pla using products
-  sharing,'' \emph{Journal of Computational Electronics}, vol.~15, no.~2, pp.
-  420--428, 2016. [Online]. Available:
-  \url{https://doi.org/10.1007/s10825-015-0762-5}
+N.~Tara and H.~M.~H. Babu, ``Synthesis of reversible pla using products sharing,'' \emph{Journal of Computational Electronics}, vol.~15, no.~2, pp. 420--428, 2016. [Online]. Available: \url{https://doi.org/10.1007/s10825-015-0762-5}
 \BIBentrySTDinterwordspacing
 
 \bibitem{Zhou2026}
-Y.~Zhou, K.~Liu, H.~Luo, L.~Xiong, Y.~Zhu, E.~Casey, J.~Cheng, S.~Yen-Chi~Chen,
-  and Z.~Liang, ``Eddqc: Enhanced dynamical distributing quantum compilation,''
-  \emph{IEEE Transactions on Very Large Scale Integration (VLSI) Systems},
-  vol.~34, no.~1, pp. 93--103, 2026.
+Y.~Zhou, K.~Liu, H.~Luo, L.~Xiong, Y.~Zhu, E.~Casey, J.~Cheng, S.~Yen-Chi~Chen, and Z.~Liang, ``Eddqc: Enhanced dynamical distributing quantum compilation,'' \emph{IEEE Transactions on Very Large Scale Integration (VLSI) Systems}, vol.~34, no.~1, pp. 93--103, 2026.
 
 \bibitem{Gaur2024}
-B.~Gaur and H.~Thapliyal, ``Novel optimized designs of modulo 2n+1 adder for
-  quantum computing,'' \emph{IEEE Transactions on Very Large Scale Integration
-  (VLSI) Systems}, vol.~32, no.~9, pp. 1759--1763, 2024.
+B.~Gaur and H.~Thapliyal, ``Novel optimized designs of modulo 2n+1 adder for quantum computing,'' \emph{IEEE Transactions on Very Large Scale Integration (VLSI) Systems}, vol.~32, no.~9, pp. 1759--1763, 2024.
 
 \bibitem{tong2025spcim}
-Z.~Tong, S.~Sun, K.~Zhang, C.~Li, J.~Yao, Y.~Qiu, C.~Wang, Z.~Wang, K.~Zhang,
-  A.~Amara, X.~Lin, and W.~Zhao, ``A self-decryption pass transistor
-  logic-based {In-MRAM} computing macro using hybrid {VGSOT-MTJ/GAA-CNTFET},''
-  \emph{IEEE Transactions on Circuits and Systems I: Regular Papers}, vol.~72,
-  no.~11, pp. 6988--7001, Nov. 2025.
+Z.~Tong, S.~Sun, K.~Zhang, C.~Li, J.~Yao, Y.~Qiu, C.~Wang, Z.~Wang, K.~Zhang, A.~Amara, X.~Lin, and W.~Zhao, ``A self-decryption pass transistor logic-based {In-MRAM} computing macro using hybrid {VGSOT-MTJ/GAA-CNTFET},'' \emph{IEEE Transactions on Circuits and Systems I: Regular Papers}, vol.~72, no.~11, pp. 6988--7001, Nov. 2025.
 
 \bibitem{bende2026rram}
 \BIBentryALTinterwordspacing
-A.~Bende, S.~Singh, C.~K. Jha, D.~Storelli, D.~Nielinger, R.~Drechsler,
-  R.~Dittmann, S.~Menzel, F.~Merchant, and V.~Rana, ``Device-to-logic
-  variability propagation in {RRAM}-based logic-in-memory architectures,''
-  \emph{Neuromorphic Computing and Engineering}, vol.~6, no.~2, p. 024009,
-  2026. [Online]. Available: \url{https://doi.org/10.1088/2634-4386/ae65d5}
+A.~Bende, S.~Singh, C.~K. Jha, D.~Storelli, D.~Nielinger, R.~Drechsler, R.~Dittmann, S.~Menzel, F.~Merchant, and V.~Rana, ``Device-to-logic variability propagation in {RRAM}-based logic-in-memory architectures,'' \emph{Neuromorphic Computing and Engineering}, vol.~6, no.~2, p. 024009, 2026. [Online]. Available: \url{https://doi.org/10.1088/2634-4386/ae65d5}
 \BIBentrySTDinterwordspacing
 
 \bibitem{dias2025stateful}
-C.~d.~S. Dias, H.~S. de~Lima, R.~M. Brum, and P.~F. Butzen, ``Efficient
-  memristive stateful logic exploring {Boolean} expressions in the
-  sum-of-products form,'' \emph{IEEE Transactions on Circuits and Systems I:
-  Regular Papers}, vol.~72, no.~9, pp. 4686--4696, Sep. 2025.
+C.~d.~S. Dias, H.~S. de~Lima, R.~M. Brum, and P.~F. Butzen, ``Efficient memristive stateful logic exploring {Boolean} expressions in the sum-of-products form,'' \emph{IEEE Transactions on Circuits and Systems I: Regular Papers}, vol.~72, no.~9, pp. 4686--4696, Sep. 2025.
 
 \bibitem{fleisher03}
-H.~Fleisher and L.~Maissel, ``An introduction to array logic,'' \emph{IBM J. of
-  Res. and Development}, vol.~19, no.~2, pp. 98--109, 1975.
+H.~Fleisher and L.~Maissel, ``An introduction to array logic,'' \emph{IBM J. of Res. and Development}, vol.~19, no.~2, pp. 98--109, 1975.
 
 \bibitem{Rabaey2003digital}
-J.~M. Rabaey, A.~Chandrakasan, and B.~Nikolic, \emph{Digital Integrated
-  Circuits: A Design Perspective}, 2nd~ed.\hskip 1em plus 0.5em minus
-  0.4em\relax Prentice Hall, 2003.
+J.~M. Rabaey, A.~Chandrakasan, and B.~Nikolic, \emph{Digital Integrated Circuits: A Design Perspective}, 2nd~ed.\hskip 1em plus 0.5em minus 0.4em\relax Prentice Hall, 2003.
 
 \bibitem{yang1991mcnc}
-S.~Yang, ``Logic synthesis and optimization benchmarks user guide, version
-  3.0,'' Microelectronics Center of North Carolina (MCNC), Tech. Rep., 1991,
-  mCNC/EPFL benchmark circuits used under \texttt{EDA\_BENCHMARKS\_ROOT}.
+S.~Yang, ``Logic synthesis and optimization benchmarks user guide, version 3.0,'' Microelectronics Center of North Carolina (MCNC), Tech. Rep., 1991, mCNC/EPFL benchmark circuits used under \texttt{EDA\_BENCHMARKS\_ROOT}.
 
 \bibitem{feynman04}
-R.~Feynman, ``Quantum mechanical computers,'' \emph{Foundations of Physics},
-  vol.~16, no.~6, pp. 507--531, 1986.
+R.~Feynman, ``Quantum mechanical computers,'' \emph{Foundations of Physics}, vol.~16, no.~6, pp. 507--531, 1986.
 
 \bibitem{barenco1995}
-A.~Barenco, C.~H. Bennett, R.~Cleve, D.~P. DiVincenzo, N.~Margolus, P.~Shor,
-  T.~Sleator, J.~A. Smolin, and H.~Weinfurter, ``Elementary gates for quantum
-  computation,'' \emph{Physical Review A}, vol.~52, no.~5, pp. 3457--3467,
-  1995.
+A.~Barenco, C.~H. Bennett, R.~Cleve, D.~P. DiVincenzo, N.~Margolus, P.~Shor, T.~Sleator, J.~A. Smolin, and H.~Weinfurter, ``Elementary gates for quantum computation,'' \emph{Physical Review A}, vol.~52, no.~5, pp. 3457--3467, 1995.
 
 \bibitem{nielsen2010}
-M.~A. Nielsen and I.~L. Chuang, \emph{Quantum Computation and Quantum
-  Information}, 10th~ed.\hskip 1em plus 0.5em minus 0.4em\relax Cambridge,
-  U.K.: Cambridge University Press, 2010.
+M.~A. Nielsen and I.~L. Chuang, \emph{Quantum Computation and Quantum Information}, 10th~ed.\hskip 1em plus 0.5em minus 0.4em\relax Cambridge, U.K.: Cambridge University Press, 2010.
 
 \bibitem{babu2020qlogic}
-H.~M. {Hasan Babu}, \emph{Quantum Computing: A Pathway to Quantum Logic
-  Design}, 2nd~ed.\hskip 1em plus 0.5em minus 0.4em\relax Bristol, U.K.: IOP
-  Publishing, 2020.
+H.~M. {Hasan Babu}, \emph{Quantum Computing: A Pathway to Quantum Logic Design}, 2nd~ed.\hskip 1em plus 0.5em minus 0.4em\relax Bristol, U.K.: IOP Publishing, 2020.
 
 \bibitem{toffoli06}
-T.~Toffoli, ``Reversible computing,'' in \emph{Lecture Notes in Comp. Sci. on
-  Auto., Lang. and Prog.}, vol.~85, 1980, pp. 632--644.
+T.~Toffoli, ``Reversible computing,'' in \emph{Lecture Notes in Comp. Sci. on Auto., Lang. and Prog.}, vol.~85, 1980, pp. 632--644.
 
 \bibitem{fredkin05}
-E.~Fredkin and T.~Toffoli, ``Conservative logic,'' \emph{International Journal
-  Theoretical Physics}, vol.~21, pp. 219--253, 1982.
+E.~Fredkin and T.~Toffoli, ``Conservative logic,'' \emph{International Journal Theoretical Physics}, vol.~21, pp. 219--253, 1982.
 
 \bibitem{Peres1985Reversible}
-A.~Peres, ``Reversible logic and quantum computers,'' \emph{Physical Review A},
-  vol.~32, no.~6, pp. 3266--3276, Dec 1985.
+A.~Peres, ``Reversible logic and quantum computers,'' \emph{Physical Review A}, vol.~32, no.~6, pp. 3266--3276, Dec 1985.
 
 \bibitem{sayem09}
-A.~Sayem and et~al., ``Fault-tolerant reversible circuits,'' in
-  \emph{Proceedings of IEEE International Conference on Computer Science and
-  Automation Engineering (CSAE'11)}, Shanghai, China, 2011, pp. 251--255.
+A.~Sayem and et~al., ``Fault-tolerant reversible circuits,'' in \emph{Proceedings of IEEE International Conference on Computer Science and Automation Engineering (CSAE'11)}, Shanghai, China, 2011, pp. 251--255.
 
 \bibitem{miller2003tbs}
-D.~M. Miller, D.~Maslov, and G.~W. Dueck, ``A transformation based algorithm
-  for reversible logic synthesis,'' \emph{Proc. Design Automation Conf. (DAC)},
-  pp. 318--323, 2003.
+D.~M. Miller, D.~Maslov, and G.~W. Dueck, ``A transformation based algorithm for reversible logic synthesis,'' \emph{Proc. Design Automation Conf. (DAC)}, pp. 318--323, 2003.
 
 \bibitem{soeken2016hierarchical}
-M.~Soeken and et~al., ``Hierarchical reversible logic synthesis using {LUT}s,''
-  in \emph{Proc. Design Automation Conf. (DAC)}, 2017.
+M.~Soeken and et~al., ``Hierarchical reversible logic synthesis using {LUT}s,'' in \emph{Proc. Design Automation Conf. (DAC)}, 2017.
 
 \bibitem{soeken2016samos}
-M.~Soeken, R.~Wille, G.~W. Dueck, and R.~Drechsler, ``From reversible logic to
-  quantum circuits: Logic design for an emerging technology,'' in \emph{Proc.
-  Int. Conf. Embedded Computer Systems: Architectures, Modeling and Simulation
-  (SAMOS)}, 2016, pp. 268--274.
+M.~Soeken, R.~Wille, G.~W. Dueck, and R.~Drechsler, ``From reversible logic to quantum circuits: Logic design for an emerging technology,'' in \emph{Proc. Int. Conf. Embedded Computer Systems: Architectures, Modeling and Simulation (SAMOS)}, 2016, pp. 268--274.
 
 \bibitem{wille2008revlib}
-R.~Wille, D.~Gro{\ss}e, L.~Teuber, G.~W. Dueck, and R.~Drechsler, ``{RevLib}:
-  An online resource for reversible functions and reversible circuits,'' in
-  \emph{Proc. IEEE Int. Symp. Multiple-Valued Logic (ISMVL)}, 2008, pp.
-  220--225.
+R.~Wille, D.~Gro{\ss}e, L.~Teuber, G.~W. Dueck, and R.~Drechsler, ``{RevLib}: An online resource for reversible functions and reversible circuits,'' in \emph{Proc. IEEE Int. Symp. Multiple-Valued Logic (ISMVL)}, 2008, pp. 220--225.
 
 \bibitem{preskill2018nisq}
-J.~Preskill, ``Quantum computing in the {NISQ} era and beyond,''
-  \emph{Quantum}, vol.~2, p.~79, 2018.
+J.~Preskill, ``Quantum computing in the {NISQ} era and beyond,'' \emph{Quantum}, vol.~2, p.~79, 2018.
 
 \bibitem{fowler2012surface}
-A.~G. Fowler, M.~Mariantoni, J.~M. Martinis, and A.~N. Cleland, ``Surface
-  codes: Towards practical large-scale quantum computation,'' \emph{Physical
-  Review A}, vol.~86, no.~3, p. 032324, 2012.
+A.~G. Fowler, M.~Mariantoni, J.~M. Martinis, and A.~N. Cleland, ``Surface codes: Towards practical large-scale quantum computation,'' \emph{Physical Review A}, vol.~86, no.~3, p. 032324, 2012.
 
 \bibitem{zhou2011zs}
-R.~Zhou and et~al., ``Transistor realization of reversible ``{ZS}'' series
-  gates and reversible array multiplier,'' \emph{Microelectronics Journal},
-  vol.~42, no.~2, pp. 305--315, 2011.
+R.~Zhou and et~al., ``Transistor realization of reversible ``{ZS}'' series gates and reversible array multiplier,'' \emph{Microelectronics Journal}, vol.~42, no.~2, pp. 305--315, 2011.
 
 \bibitem{Lee2015PartII}
-C.-S. Lee and et~al., ``A compact virtual-source model for carbon nanotube fets
-  in the sub-10-nm regime---part ii: Extrinsic elements, performance
-  assessment, and design optimization,'' \emph{IEEE Transactions on Electron
-  Devices}, vol.~62, no.~9, pp. 3070--3078, 2015.
+C.-S. Lee and et~al., ``A compact virtual-source model for carbon nanotube fets in the sub-10-nm regime---part ii: Extrinsic elements, performance assessment, and design optimization,'' \emph{IEEE Transactions on Electron Devices}, vol.~62, no.~9, pp. 3070--3078, 2015.
 
 \bibitem{kvatinsky2015vteam}
-S.~Kvatinsky and et~al., ``Vteam: A general model for voltage-controlled
-  memristors,'' \emph{IEEE Transactions on Circuits and Systems II: Express
-  Briefs}, vol.~62, no.~8, pp. 786--790, 2015.
+S.~Kvatinsky and et~al., ``Vteam: A general model for voltage-controlled memristors,'' \emph{IEEE Transactions on Circuits and Systems II: Express Briefs}, vol.~62, no.~8, pp. 786--790, 2015.
 
 \bibitem{Strukov2008missing}
-D.~B. Strukov, G.~S. Snider, D.~R. Stewart, and R.~S. Williams, ``The missing
-  memristor found,'' \emph{Nature}, vol. 453, no. 7191, pp. 80--83, 2008.
-
-\bibitem{nangate45ocl}
-{Silicon Integration Initiative (Si2)}, ``Nangate 45nm open cell library
-  (freepdk45-based),'' \url{https://si2.org/open-cell-library/}, 2022,
-  nangate45 LEF/Lib used by OpenROAD metrics; VDD=1.8 V.
-
-\bibitem{isprasHdlBenchmarks}
-{ISP RAS}, ``{HDL} benchmarks,''
-  \url{https://github.com/ispras/hdl-benchmarks}, 2026, mCNC XOR-PLA sources.
-
-\bibitem{wolf2013yosys}
-C.~Wolf and J.~Glaser, ``Yosys---a free verilog synthesis suite,'' in
-  \emph{Proc. 21st Austrian Workshop on Microelectronics (Austrochip)}, 2013,
-  pp. 47--52.
-
-\bibitem{ajayi2019openroad}
-T.~Ajayi, V.~A. Chhabria, M.~Foga{\c{c}}a, S.~Hashemi, A.~Hosny, A.~B. Kahng,
-  M.~Kim, J.~Lee, U.~Mallappa, M.~Neseem, G.~Pradipta, S.~Reda, M.~Saligane,
-  S.~S. Sapatnekar, C.~Sechen, M.~Shalan, W.~Swartz, L.~Wang, Z.~Wang, M.~Woo,
-  and B.~Xu, ``Toward an open-source digital flow: First learnings from the
-  {OpenROAD} project,'' in \emph{Proc. 56th ACM/IEEE Design Automation
-  Conference (DAC)}, 2019, pp. 76:1--76:4.
-
-\bibitem{opensta}
-{The OpenROAD Project}, ``{OpenSTA},''
-  \url{https://github.com/The-OpenROAD-Project/OpenSTA}, 2026, accessed:
-  2026-12-15.
-
-\bibitem{ngspice}
-{The Ngspice Project}, ``ngspice, version 45.2,''
-  \url{https://github.com/ngspice/ngspice}, 2025, accessed: 2026-12-17.
-
-\bibitem{openvaf}
-P.~Kuthe, M.~M{\"{u}}ller, M.~Krattenmacher, and M.~Schr{\"{o}}ter,
-  ``{OpenVAF}: Verilog-a compiler for compact models,''
-  \url{https://openvaf.semimod.de/}, 2022, accessed: 2026-12-17.
+D.~B. Strukov, G.~S. Snider, D.~R. Stewart, and R.~S. Williams, ``The missing memristor found,'' \emph{Nature}, vol. 453, no. 7191, pp. 80--83, 2008.
 
 \bibitem{lee2015vscnfet}
-C.-S. Lee and H.-S.~P. Wong, ``Stanford virtual-source carbon nanotube
-  field-effect transistors model, version 1.0.1,'' nanoHUB, 2015, accessed:
-  2026-12-17.
+C.-S. Lee and H.-S.~P. Wong, ``Stanford virtual-source carbon nanotube field-effect transistors model, version 1.0.1,'' nanoHUB, 2015, accessed: 2026-12-17.
+
+\bibitem{nangate45ocl}
+{Silicon Integration Initiative (Si2)}, ``Nangate 45nm open cell library (freepdk45-based),'' \url{https://si2.org/open-cell-library/}, 2022, nangate45 LEF/Lib used by OpenROAD metrics; VDD=1.8 V.
+
+\bibitem{isprasHdlBenchmarks}
+{ISP RAS}, ``{HDL} benchmarks,'' \url{https://github.com/ispras/hdl-benchmarks}, 2026, mCNC XOR-PLA sources.
+
+\bibitem{wolf2013yosys}
+C.~Wolf and J.~Glaser, ``Yosys---a free verilog synthesis suite,'' in \emph{Proc. 21st Austrian Workshop on Microelectronics (Austrochip)}, 2013, pp. 47--52.
+
+\bibitem{ajayi2019openroad}
+T.~Ajayi, V.~A. Chhabria, M.~Foga{\c{c}}a, S.~Hashemi, A.~Hosny, A.~B. Kahng, M.~Kim, J.~Lee, U.~Mallappa, M.~Neseem, G.~Pradipta, S.~Reda, M.~Saligane, S.~S. Sapatnekar, C.~Sechen, M.~Shalan, W.~Swartz, L.~Wang, Z.~Wang, M.~Woo, and B.~Xu, ``Toward an open-source digital flow: First learnings from the {OpenROAD} project,'' in \emph{Proc. 56th ACM/IEEE Design Automation Conference (DAC)}, 2019, pp. 76:1--76:4.
+
+\bibitem{opensta}
+{The OpenROAD Project}, ``{OpenSTA},'' \url{https://github.com/The-OpenROAD-Project/OpenSTA}, 2026, accessed: 2026-12-15.
+
+\bibitem{ngspice}
+{The Ngspice Project}, ``ngspice, version 45.2,'' \url{https://github.com/ngspice/ngspice}, 2025, accessed: 2026-12-17.
+
+\bibitem{openvaf}
+P.~Kuthe, M.~M{\"{u}}ller, M.~Krattenmacher, and M.~Schr{\"{o}}ter, ``{OpenVAF}: Verilog-a compiler for compact models,'' \url{https://openvaf.semimod.de/}, 2022, accessed: 2026-12-17.
 
 \bibitem{brayton2010abc}
-R.~Brayton and A.~Mishchenko, ``{ABC}: An academic industrial-strength
-  verification tool,'' in \emph{Computer Aided Verification}, ser. Lecture
-  Notes in Computer Science, vol. 6174.\hskip 1em plus 0.5em minus 0.4em\relax
-  Springer, 2010, pp. 24--40.
+R.~Brayton and A.~Mishchenko, ``{ABC}: An academic industrial-strength verification tool,'' in \emph{Computer Aided Verification}, ser. Lecture Notes in Computer Science, vol. 6174.\hskip 1em plus 0.5em minus 0.4em\relax Springer, 2010, pp. 24--40.
 
 \bibitem{mishchenko2001exorcism}
-A.~Mishchenko and M.~Perkowski, ``Fast heuristic minimization of
-  exclusive-sums-of-products,'' in \emph{Proc. 5th Int. Workshop on
-  Applications of the Reed-Muller Expansion in Circuit Design}, 2001, pp.
-  242--251.
+A.~Mishchenko and M.~Perkowski, ``Fast heuristic minimization of exclusive-sums-of-products,'' in \emph{Proc. 5th Int. Workshop on Applications of the Reed-Muller Expansion in Circuit Design}, 2001, pp. 242--251.
 
 \bibitem{python312}
-{Python Software Foundation}, ``Python language reference, version 3.12.3,''
-  \url{https://www.python.org/}, 2024, accessed: 2026-12-15.
+{Python Software Foundation}, ``Python language reference, version 3.12.3,'' \url{https://www.python.org/}, 2024, accessed: 2026-12-15.
 
 \bibitem{ibm_quantum}
-{IBM Quantum}, ``{IBM Quantum Platform},'' \url{https://ibm.com}, 2026,
-  accessed: 2026-12-15.
+{IBM Quantum}, ``{IBM Quantum Platform},'' \url{https://ibm.com}, 2026, accessed: 2026-12-15.
 
 \bibitem{xschem}
-S.~Schippers, ``Xschem,'' \url{https://github.com/StefanSchippers/xschem},
-  2026, accessed: 2026-12-15.
+S.~Schippers, ``Xschem,'' \url{https://github.com/StefanSchippers/xschem}, 2026, accessed: 2026-12-15.
 
 \end{thebibliography}

@@ -640,7 +640,38 @@ The clean dedicated-work saving is then~\eqref{eq:prefix_saving} with this $\del
 
 \section{\rev{Proposed Design of Post-CMOS Circuit Realizations and Cost Comparisons}}
 \label{sec:same_netlist_real}
-\rev{The same logical netlist $\mathcal{N}$ is mapped onto CNFET pass-transistor sites in the spirit of Tong \emph{et al.}~\cite{tong2025spcim} and onto stateful 1T1R memristor cores in the spirit of Dias \emph{et al.}~\cite{dias2025stateful} and Bende \emph{et al.}~\cite{bende2026rram}. Table~\ref{tab:matric_proposed_gates} gives standalone Nangate45 PTL cell costs. Classical switching follows~\cite{kvatinsky2015vteam,Lee2015PartII,Strukov2008missing}:}
+\rev{Table~\ref{tab:ptl_cnfet_gates} compares the same reversible gates in Nangate45 pass-transistor logic and in Stanford VS-CNFET 1.0.1~\cite{lee2015vscnfet}. The gates are the columns. Each metric has a PTL row and a CNFET row. The CNFET row uses the standalone static-CMOS netlist of that gate with every MOSFET replaced by a VS-CNFET device. OpenVAF compiles the Verilog-A card, and ngspice simulates it through the OSDI interface. CNFET area and wirelength are the channel-layout estimate. CNFET delay and average power are the ngspice-osdi transient. The CNFET rows are not the Tong-class hybrid calibration of~\eqref{eq:cnfet_unit_cost}.}
+
+\begin{table*}[!t]
+  \caption{Nangate45 PTL and Stanford VS-CNFET 1.0.1 Comparison of Popular Reversible Gates}
+  \label{tab:ptl_cnfet_gates}
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3.6pt}
+  \begin{tabular}{@{}llrrrrrrrr@{}}
+  \toprule
+  Metric & & FG & TG & FRG & PG & MUX & NMG & UMG & UNG \\
+  \midrule
+  Area ($\mu$m$^2$) & PTL & 63 & 64 & 64 & 65 & 66 & 67 & 65 & 64 \\
+   & CNFET & 0.0861 & 0.1715 & 0.2580 & 0.1722 & 0.3007 & 0.3437 & 0.2153 & 0.1722 \\
+  \midrule
+  WL ($\mu$m) & PTL & 42 & 179 & 342 & 74 & 313 & 102 & 210 & 179 \\
+   & CNFET & 0.2737 & 0.5206 & 0.8077 & 0.5474 & 0.9311 & 1.0679 & 0.6842 & 0.5474 \\
+  \midrule
+  Avg.\ $P$ ($10^{-4}$W) & PTL & 1.076 & 1.355 & 1.877 & 2.272 & 3.300 & 2.713 & 2.426 & 1.645 \\
+   & CNFET & 0.00354 & 0.00577 & 0.00513 & 0.00584 & 0.00819 & 0.01073 & 0.00813 & 0.00364 \\
+  \midrule
+  $t_{pLH}$ (ps) & PTL & 7297 & 7664 & 6255 & 7664 & 7664 & 7708 & 7664 & 4571 \\
+   & CNFET & 95.63 & 115.13 & 77.76 & 115.13 & 78.27 & 67.35 & 78.27 & 92.05 \\
+  \midrule
+  $t_{pHL}$ (ps) & PTL & 19874 & 7695 & 8321 & 7695 & 43495 & 18365 & 43470 & 79339 \\
+   & CNFET & 21.26 & 31.42 & 68.57 & 31.42 & 65.57 & 73.94 & 65.57 & 22.66 \\
+  \bottomrule
+  \end{tabular}
+  \tablenote{FG: Feynman~\cite{feynman04}. TG: Toffoli~\cite{toffoli06}. FRG: Fredkin~\cite{fredkin05}. PG: Peres~\cite{Peres1985Reversible}. MUX~\cite{sayem09}. NMG~\cite{nazma2016journal}. UMG and UNG~\cite{mitra2016}. PTL rows: Yosys/OpenROAD/OpenSTA/ngspice on Nangate45~\cite{nangate45ocl} ($V_{\mathrm{DD}}=1.8\,\mathrm{V}$), standalone cells. CNFET rows: OpenVAF compile of Stanford VS-CNFET 1.0.1~\cite{lee2015vscnfet,Lee2015PartII}, simulated with ngspice-osdi. $L_{\mathrm{ch}}=10\,\mathrm{nm}$, $D_{\mathrm{CNT}}=1.2\,\mathrm{nm}$, three tubes at $20\,\mathrm{nm}$ pitch, $V_{\mathrm{DD}}=0.8\,\mathrm{V}$, $C_{\mathrm{L}}=2\,\mathrm{fF}$, $1\,\mathrm{ns}$ edges. $t_{pLH}$ is the $50\%$--$50\%$ delay from a rising input to the output edge it causes, and $t_{pHL}$ is the delay from a falling input. Average power is the supply integral from $4\,\mathrm{ns}$ to $40\,\mathrm{ns}$. Area and wirelength are the channel-layout estimate, not foundry GDS. The UMG layout area equals $0.2153\,\mu\mathrm{m}^{2}$ by that estimate; it is not $A_{\mathrm{UMG}}^{\ast}$ in~\eqref{eq:cnfet_unit_cost}.}
+\end{table*}
+
+\rev{The same logical netlist $\mathcal{N}$ is mapped onto CNFET pass-transistor sites in the spirit of Tong \emph{et al.}~\cite{tong2025spcim} and onto stateful 1T1R memristor cores in the spirit of Dias \emph{et al.}~\cite{dias2025stateful} and Bende \emph{et al.}~\cite{bende2026rram}. The PTL rows of Table~\ref{tab:ptl_cnfet_gates} are the standalone Nangate45 cell costs. Classical switching follows~\cite{kvatinsky2015vteam,Lee2015PartII,Strukov2008missing}:}
 \begin{equation}
   P_{\mathrm{dyn}}\propto N_{\mathrm{T}}C_{\mathrm{sw}}V_{\mathrm{DD}}^{2}f,\qquad
   P_{\mathrm{leak}}\propto I_{\mathrm{off}}V_{\mathrm{DD}}N_{\mathrm{T}}.
@@ -691,29 +722,6 @@ Feynman & 8T XOR & $3$ & $11$ \\
   \caption{\rev{Circuit units for \texttt{misex1}. (a)~CNFET UMG/UNG sites. (b)~Memristor AND/EXOR cores with private returns $G_P,G_X$. Not to scale.}}
   \label{fig:postcmos_units}
 \end{figure}
-
-\begin{table}[!tp]
-  \caption{Nangate45 PTL Realization of Popular Reversible Gates}
-  \label{tab:matric_proposed_gates}
-  \centering
-  \scriptsize
-  \setlength{\tabcolsep}{3.5pt}
-  \begin{tabular}{@{}lrrrrr@{}}
-  \toprule
-  Gate & Area ($\mu$m$^2$) & WL ($\mu$m) & Avg.\ $P$ ($10^{-4}$W) & $t_{pLH}$ (ps) & $t_{pHL}$ (ps) \\
-  \midrule
-  Feynman~\cite{feynman04} & 63 & 42 & 1.076 & 7297 & 19874 \\
-  Toffoli~\cite{toffoli06} & 64 & 179 & 1.355 & 7664 & 7695 \\
-  Fredkin~\cite{fredkin05} & 64 & 342 & 1.877 & 6255 & 8321 \\
-  Peres~\cite{Peres1985Reversible} & 65 & 74 & 2.272 & 7664 & 7695 \\
-  MUX~\cite{sayem09} & 66 & 313 & 3.300 & 7664 & 43495 \\
-  NMG~\cite{nazma2016journal} & 67 & 102 & 2.713 & 7708 & 18365 \\
-  UMG~\cite{mitra2016} & 65 & 210 & 2.426 & 7664 & 43470 \\
-  UNG~\cite{mitra2016} & 64 & 179 & 1.645 & 4571 & 79339 \\
-  \bottomrule
-  \end{tabular}
-  \tablenote{Yosys/OpenROAD/OpenSTA/ngspice on Nangate45~\cite{nangate45ocl} ($V_{\mathrm{DD}}=1.8\,\mathrm{V}$). Standalone cells.}
-\end{table}
 
 \subsection{\rev{Proposed Full \texttt{misex1} Circuit Mappings}}
 \rev{Algorithm~\ref{alg:cnfet_datapath} places one Fig.~\ref{fig:postcmos_units}(a) UMG/UNG cell per nontrivial trie edge, banks sites by depth, and reduces product--output incidences by EXOR trees under compute--EXOR--uncompute. It does not alter $\sigma$, $T(P,\sigma)$, or incidences.}
@@ -1152,7 +1160,7 @@ The MCNC XOR-PLA benchmarks used in this study are available from the collection
 \end{table}
 
 \paragraph{Host and toolchain.}
-Ubuntu~24.04.4~LTS (aarch64, 2~cores, 3.7~GiB), Python~3.12.3. Table~\ref{tab:eda-toolchain} lists the tools. Yosys, OpenROAD, OpenSTA, and ngspice~45.2 produce Table~\ref{tab:matric_proposed_gates}. OpenVAF compiles the Stanford VS-CNFET~1.0.1 Verilog-A card to OSDI for ngspice~45.2 CNFET transients. Qiskit measures $G$, $D$, and $Q$. IBM Quantum Platform~\cite{ibm_quantum} runs the \texttt{ibm\_kingston} jobs of Tables~\ref{tab:qiskit_two_product_hw} and~\ref{tab:qiskit_full_cover_hw}. Python computes the CNFET and memristor inventories.
+Ubuntu~24.04.4~LTS (aarch64, 2~cores, 3.7~GiB), Python~3.12.3. Table~\ref{tab:eda-toolchain} lists the tools. Yosys, OpenROAD, OpenSTA, and ngspice~45.2 produce the PTL rows of Table~\ref{tab:ptl_cnfet_gates}. OpenVAF compiles the Stanford VS-CNFET~1.0.1 Verilog-A card to OSDI for ngspice~45.2 CNFET transients. Qiskit measures $G$, $D$, and $Q$. IBM Quantum Platform~\cite{ibm_quantum} runs the \texttt{ibm\_kingston} jobs of Tables~\ref{tab:qiskit_two_product_hw} and~\ref{tab:qiskit_full_cover_hw}. Python computes the CNFET and memristor inventories.
 \paragraph{Technology and costs.}
 \rev{The Nangate45 PTL library uses $V_{\mathrm{DD}}=1.8\,\mathrm{V}$~\cite{nangate45ocl}. The macro budgets are UMG $17$T, UNG $23$T, and Feynman $11$T~\cite{zhou2011zs}, as listed in Table~\ref{tab:cmos_transistor_count}. CNFET inventories follow Algorithm~\ref{alg:cnfet_datapath}, with $88$ devices per UMG site and $40$ devices per UNG+X site, and are reported in Tables~\ref{tab:cnfet_prefix_tile} and~\ref{tab:cnfet_alg5_mcnc}. Memristor inventories follow Fig.~\ref{fig:postcmos_units}(b) for \texttt{misex1}~\cite{dias2025stateful,bende2026rram}.}
 

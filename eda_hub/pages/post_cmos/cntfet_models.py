@@ -17,7 +17,11 @@ CITATIONS: dict[CitationId, dict[str, str]] = {
             "bandgap and contact effects."
         ),
         "url": "https://nano.stanford.edu/",
-        "note": "This flow uses a calibrated behavioral inverter deck inspired by Stanford CNTFET parameters.",
+        "note": (
+            "Stanford citation runs the VS-CNFET 1.0.1 Verilog-A card (Lee / Wong) "
+            "compiled by OpenVAF and simulated with ngspice OSDI. "
+            "Lch and Dcnt set gate length and CNT diameter."
+        ),
     },
     "bsim_cmg": {
         "id": "bsim_cmg",

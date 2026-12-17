@@ -154,8 +154,8 @@ def _study_standard(qc0: Any, layout: dict[str, Any], *, opt: int) -> dict[str, 
             qc = _transpile_cx_ccx(qc0, optimization_level=opt)
             transpiled = True
             note = (
-                f"qiskit.transpile(basis_gates=[x,cx,ccx,swap], "
-                f"optimization_level={opt}, seed_transpiler=42)."
+                f"Transpiled to basis gates [x, cx, ccx, swap], "
+                f"optimization_level={opt}, seed=42."
             )
         except Exception as exc:  # noqa: BLE001
             note = f"Transpile failed ({exc}); reporting logical CX/CCX circuit."
@@ -165,7 +165,7 @@ def _study_standard(qc0: Any, layout: dict[str, Any], *, opt: int) -> dict[str, 
     ccx = int(ops.get("ccx", 0))
     return _base_entry(
         framework_id="standard_quantum",
-        label="CNOT/Toffoli mapping (Qiskit transpile)",
+        label="CNOT/Toffoli quantum mapping",
         qc=qc,
         layout_meta=layout,
         quantum_cost=cx + ccx,
@@ -175,7 +175,7 @@ def _study_standard(qc0: Any, layout: dict[str, Any], *, opt: int) -> dict[str, 
             "swap_gates": int(ops.get("swap", 0)),
             "circuit_depth": int(qc.depth()),
             "qubit_width": int(qc.num_qubits),
-            "note": "Quantum cost = CX + CCX on the optimized Qiskit circuit.",
+            "note": "Quantum cost = CX + CCX on the optimized quantum circuit.",
         },
         transpile_note=note,
         optimization_level=opt,
@@ -192,8 +192,8 @@ def _study_umg_ung(qc0: Any, layout: dict[str, Any], *, opt: int) -> dict[str, A
             qc = _transpile_umg_ung(qc0, optimization_level=opt)
             transpiled = True
             note = (
-                f"qiskit.transpile with Target basis [x,cx,umg,ung,swap], "
-                f"optimization_level={opt}, seed_transpiler=42."
+                f"Transpiled to basis gates [x, cx, umg, ung, swap], "
+                f"optimization_level={opt}, seed=42."
             )
         except Exception as exc:  # noqa: BLE001
             note = f"Template-preserving transpile failed ({exc}); reporting logical circuit."
@@ -204,7 +204,7 @@ def _study_umg_ung(qc0: Any, layout: dict[str, Any], *, opt: int) -> dict[str, A
     ung = int(ops.get("ung", 0))
     return _base_entry(
         framework_id="umg_ung_mapping",
-        label="UMG-UNG mapping (Qiskit transpile)",
+        label="UMG-UNG quantum mapping",
         qc=qc,
         layout_meta=layout,
         quantum_cost=cx + 5 * (umg + ung),
@@ -215,7 +215,7 @@ def _study_umg_ung(qc0: Any, layout: dict[str, Any], *, opt: int) -> dict[str, A
             "swap_gates": int(ops.get("swap", 0)),
             "circuit_depth": int(qc.depth()),
             "qubit_width": int(qc.num_qubits),
-            "note": "Quantum cost = CX×1 + (UMG+UNG)×5 on the optimized Qiskit circuit.",
+            "note": "Quantum cost = CX×1 + (UMG+UNG)×5 on the optimized quantum circuit.",
         },
         transpile_note=note,
         optimization_level=opt,
@@ -232,8 +232,8 @@ def _study_gaur(qc0: Any, layout: dict[str, Any], *, opt: int) -> dict[str, Any]
             qc = _transpile_cx_ccx(qc0, optimization_level=opt)
             transpiled = True
             note = (
-                f"qiskit.transpile(basis_gates=[x,cx,ccx,swap], "
-                f"optimization_level={opt}); Gaur Table I factors, "
+                f"Transpiled to basis gates [x, cx, ccx, swap], "
+                f"optimization_level={opt}; Gaur Table I factors, "
                 "FOM = width × Toffoli_depth."
             )
         except Exception as exc:  # noqa: BLE001
@@ -246,7 +246,7 @@ def _study_gaur(qc0: Any, layout: dict[str, Any], *, opt: int) -> dict[str, Any]
     fom = width * toffoli_depth
     return _base_entry(
         framework_id="gaur2024_qma",
-        label="Gaur2024 CNOT/Toffoli FOM (Qiskit transpile)",
+        label="Gaur2024 CNOT/Toffoli FOM",
         qc=qc,
         layout_meta=layout,
         quantum_cost=int(fom),
@@ -281,7 +281,7 @@ def _zhou_entry_from_account(
 ) -> dict[str, Any]:
     return _base_entry(
         framework_id="zhou2026_edqqc",
-        label="Zhou2026 EDDQC (Qiskit)",
+        label="Zhou2026 EDDQC LNN",
         qc=qc,
         layout_meta=layout,
         quantum_cost=int(round(account["C"])),
@@ -330,8 +330,8 @@ def _study_zhou(qc0: Any, layout: dict[str, Any], *, opt: int) -> dict[str, Any]
                 opt=opt,
                 transpiled=True,
                 note=(
-                    f"qiskit.transpile(coupling_map=LNN, basis_gates=[x,cx,ccx,swap], "
-                    f"optimization_level={level}, seed_transpiler=42); "
+                    f"Transpiled onto a linear nearest-neighbor coupling map, "
+                    f"basis gates [x, cx, ccx, swap], optimization_level={level}, seed=42; "
                     "Table I cost per gate, W_error=1, no error clamp."
                 ),
             )
@@ -371,7 +371,7 @@ def run_transpile_comparative_study(
     except QiskitRealizationError:
         raise
     except Exception as exc:  # noqa: BLE001
-        raise QiskitRealizationError(f"Failed to build ESOP Qiskit circuits: {exc}") from exc
+        raise QiskitRealizationError(f"Failed to build ESOP quantum circuits: {exc}") from exc
 
     standard = _study_standard(qc_cx, layout_cx, opt=opt)
     umg = _study_umg_ung(qc_umg, layout_umg, opt=opt)

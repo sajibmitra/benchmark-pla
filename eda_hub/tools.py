@@ -10,6 +10,8 @@ _ENV_YOSYS = ("EDA_YOSYS", "YOSYS_PATH", "YOSYS")
 _ENV_ABC = ("EDA_ABC", "ABC_PATH", "ABC")
 _ENV_OPENROAD = ("EDA_OPENROAD", "OPENROAD_PATH", "OPENROAD")
 _ENV_NGSPICE = ("EDA_NGSPICE", "NGSPICE_PATH", "NGSPICE")
+_ENV_NGSPICE_OSDI = ("EDA_NGSPICE_OSDI",)
+_ENV_OPENVAF = ("EDA_OPENVAF",)
 _ENV_STA = ("EDA_STA", "STA_PATH", "STA")
 _ENV_XSCHEM = ("EDA_XSCHEM", "XSCHEM_PATH", "XSCHEM")
 
@@ -127,6 +129,40 @@ def resolve_ngspice_executable() -> str:
     raise ToolNotFoundError(f"ngspice not found under EDA_ROOT={eda_root()}")
 
 
+def resolve_ngspice_osdi_executable() -> str:
+    """ngspice built with OSDI, used to load OpenVAF compact models."""
+    p = _from_env_under_eda(_ENV_NGSPICE_OSDI)
+    if p:
+        return p
+    root = eda_root()
+    found = _first_executable(
+        _bin_candidates(
+            "ngspice-osdi",
+            [root / "ngspice-osdi" / "bin" / "ngspice"],
+        )
+    )
+    if found:
+        return found
+    raise ToolNotFoundError(f"ngspice-osdi not found under EDA_ROOT={eda_root()}")
+
+
+def resolve_openvaf_executable() -> str:
+    """OpenVAF compiler (openvaf-r) that emits OSDI libraries."""
+    p = _from_env_under_eda(_ENV_OPENVAF)
+    if p:
+        return p
+    root = eda_root()
+    found = _first_executable(
+        _bin_candidates(
+            "openvaf-r",
+            [root / "bin" / "openvaf", root / "openvaf" / "openvaf-r"],
+        )
+    )
+    if found:
+        return found
+    raise ToolNotFoundError(f"openvaf not found under EDA_ROOT={eda_root()}")
+
+
 def resolve_sta_executable() -> str:
     p = _from_env_under_eda(_ENV_STA)
     if p:
@@ -167,7 +203,9 @@ __all__ = [
     "eda_root",
     "resolve_abc_executable",
     "resolve_ngspice_executable",
+    "resolve_ngspice_osdi_executable",
     "resolve_openroad_executable",
+    "resolve_openvaf_executable",
     "resolve_sta_executable",
     "resolve_xschem_executable",
     "resolve_yosys_executable",

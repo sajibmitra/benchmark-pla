@@ -95,7 +95,7 @@ def resolve_cntfet_device_model(model_type: str | None = None) -> dict[str, Any]
             }
         )
     else:
-        m["citation"] = CNTFET_CITATIONS["stanford"]["label"]
+        m["citation"] = "Stanford VS-CNFET 1.0.1 (OpenVAF / ngspice OSDI)"
     return m
 
 

@@ -1,0 +1,30 @@
+{
+  "benchmark": "misex1",
+  "scope": "shared trie, 36 stamped sites, one transition of b c' a' d' e'",
+  "sites": 36,
+  "stamped_vscnfet_devices": 1768,
+  "critical_literals": [
+    "b",
+    "c'",
+    "a'",
+    "d'",
+    "e'"
+  ],
+  "critical_output": "pre_b_1_c_0_a_0_d_0_e_0",
+  "pulsed_input": "b",
+  "t_plh_ps": 255.965,
+  "t_phl_ps": 186.01170000000002,
+  "pavg_w": 8.745376e-06,
+  "ok": true,
+  "ngspice_ok": true,
+  "error": null,
+  "deck": "/mnt/HC_Volume_105482360/Data/eda/calculate-rpla-cost/VS-CNFET/decks/misex1_trie.cir",
+  "full_parse": "/mnt/HC_Volume_105482360/Data/eda/calculate-rpla-cost/VS-CNFET/decks/misex1_full.json",
+  "log_tail": "xxq.p2                     1.71762e-05\nxsite35.xxq.xn2.mid                8.58805e-06\nxsite35.xxq.p3                        0.799996\nxsite35.xxq.xn3.mid                4.29258e-06\nxsite35.vq                            0.799996\nxsite35.xxq.xn4.mid                4.29523e-06\nxsite35.na                            0.799996\nxsite35.acn                           0.799994\nxsite35.xn_ac.mid                     0.767838\nxsite35.ac                         4.29419e-06\nxsite35.abn                           0.799996\nxsite35.xn_ab.mid                  4.29523e-06\nxsite35.ab                         4.29392e-06\nxsite35.xxr.p1                        0.799999\nxsite35.xxr.xn1.mid                   0.024546\nxsite35.xxr.p2                        0.799996\nxsite35.xxr.xn2.mid                4.29323e-06\nxsite35.xxr.p3                        0.799996\nxsite35.xxr.xn3.mid                4.29323e-06\npre_b_1_c_0_a_0_d_0_e_0            1.71756e-05\nxsite35.xxr.xn4.mid                8.58777e-06\npa_00                              8.89409e-07\nbpa_00#branch                     -8.89409e-19\nvsupply#branch                    -1.11176e-06\nvh#branch                                    0\nvg#branch                                    0\nvf#branch                                    0\nve#branch                                    0\nvd#branch                                    0\nvc#branch                                    0\nvb#branch                                    0\nva#branch                                    0\n\n\nNo. of Data Rows : 9020\n\n  Measurements for Transient Analysis\n\ntd_inv_r            =  1.618601e-08 targ=  2.168601e-08 trig=  5.500000e-09\ntd_inv_f            =  -1.574404e-08 targ=  5.755965e-09 trig=  2.150000e-08\ntd_same_r           =  2.559650e-10 targ=  5.755965e-09 trig=  5.500000e-09\ntd_same_f           =  1.860117e-10 targ=  2.168601e-08 trig=  2.150000e-08\npavg                =  8.745376e-06 from=  4.000000e-09 to=  4.000250e-08\n\nngspice-45.2 done\n\n******\n** ngspice-45.2 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2025, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n** Creation Date: Thu Dec 17 06:14:22 UTC 2026\n******\n\nBatch mode\n\nComments and warnings go to log-file: /tmp/mit_eda_osdi_ojl7gtbz/deck.log\n\n",
+  "area_um2": 12.7432,
+  "wirelength_um": 40.4532,
+  "core_area_um2": 0.3112,
+  "routing_area_um2": 12.432,
+  "io_width": 8,
+  "channels": 1768
+}

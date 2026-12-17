@@ -1,0 +1,140 @@
+{
+  "benchmark": "rd53",
+  "ok": true,
+  "ngspice_ok": true,
+  "mismatches": 0,
+  "patterns_checked": 8,
+  "pavg_w": 7.840945e-07,
+  "error": null,
+  "checks": [
+    {
+      "pattern": "000",
+      "time_ns": 15.0,
+      "expected": {
+        "pre_d_0_e_0": 1,
+        "pre_d_0_e_0_c_0": 1
+      },
+      "volts": {
+        "d": 0.0,
+        "e": 0.0,
+        "c": 0.0,
+        "pre_d_0_e_0": 0.8,
+        "pre_d_0_e_0_c_0": 0.8
+      },
+      "ok": true
+    },
+    {
+      "pattern": "001",
+      "time_ns": 35.0,
+      "expected": {
+        "pre_d_0_e_0": 1,
+        "pre_d_0_e_0_c_0": 0
+      },
+      "volts": {
+        "d": 0.0,
+        "e": 0.0,
+        "c": 0.8,
+        "pre_d_0_e_0": 0.8,
+        "pre_d_0_e_0_c_0": 0.0
+      },
+      "ok": true
+    },
+    {
+      "pattern": "010",
+      "time_ns": 55.0,
+      "expected": {
+        "pre_d_0_e_0": 0,
+        "pre_d_0_e_0_c_0": 0
+      },
+      "volts": {
+        "d": 0.0,
+        "e": 0.8,
+        "c": 0.0,
+        "pre_d_0_e_0": 0.0,
+        "pre_d_0_e_0_c_0": 0.0
+      },
+      "ok": true
+    },
+    {
+      "pattern": "011",
+      "time_ns": 75.0,
+      "expected": {
+        "pre_d_0_e_0": 0,
+        "pre_d_0_e_0_c_0": 0
+      },
+      "volts": {
+        "d": 0.0,
+        "e": 0.8,
+        "c": 0.8,
+        "pre_d_0_e_0": 0.0,
+        "pre_d_0_e_0_c_0": 0.0
+      },
+      "ok": true
+    },
+    {
+      "pattern": "100",
+      "time_ns": 95.0,
+      "expected": {
+        "pre_d_0_e_0": 0,
+        "pre_d_0_e_0_c_0": 0
+      },
+      "volts": {
+        "d": 0.8,
+        "e": 0.0,
+        "c": 0.0,
+        "pre_d_0_e_0": 0.0,
+        "pre_d_0_e_0_c_0": 0.0
+      },
+      "ok": true
+    },
+    {
+      "pattern": "101",
+      "time_ns": 115.0,
+      "expected": {
+        "pre_d_0_e_0": 0,
+        "pre_d_0_e_0_c_0": 0
+      },
+      "volts": {
+        "d": 0.8,
+        "e": 0.0,
+        "c": 0.8,
+        "pre_d_0_e_0": 0.0,
+        "pre_d_0_e_0_c_0": 0.0
+      },
+      "ok": true
+    },
+    {
+      "pattern": "110",
+      "time_ns": 135.0,
+      "expected": {
+        "pre_d_0_e_0": 0,
+        "pre_d_0_e_0_c_0": 0
+      },
+      "volts": {
+        "d": 0.8,
+        "e": 0.8,
+        "c": 0.0,
+        "pre_d_0_e_0": 0.0,
+        "pre_d_0_e_0_c_0": 0.0
+      },
+      "ok": true
+    },
+    {
+      "pattern": "111",
+      "time_ns": 155.0,
+      "expected": {
+        "pre_d_0_e_0": 0,
+        "pre_d_0_e_0_c_0": 0
+      },
+      "volts": {
+        "d": 0.8,
+        "e": 0.8,
+        "c": 0.8,
+        "pre_d_0_e_0": 0.0,
+        "pre_d_0_e_0_c_0": 0.0
+      },
+      "ok": true
+    }
+  ],
+  "log_tail": "     0.799996\nxung0.xxr.xn1.mid                  4.29258e-06\nxung0.xxr.p2                          0.799996\nxung0.xxr.xn2.mid                  4.29258e-06\nxung0.xxr.p3                       1.71756e-05\nxung0.xxr.xn3.mid                  8.58777e-06\npre_d_0_e_0                           0.799994\nxung0.xxr.xn4.mid                      0.76783\nxumg1.xvp.n1                       4.29419e-06\nxumg1.vp                              0.799996\nxumg1.xxq.p1                          0.799994\nxumg1.xxq.xn1.mid                     0.767838\nxumg1.xxq.p2                       1.71762e-05\nxumg1.xxq.xn2.mid                  8.58805e-06\nxumg1.xxq.p3                          0.799996\nxumg1.xxq.xn3.mid                  4.29258e-06\nxumg1.vq                              0.799996\nxumg1.xxq.xn4.mid                  4.29523e-06\nxumg1.na                           4.29419e-06\nxumg1.acn                             0.799999\nxumg1.xn_ac.mid                      0.0245483\nxumg1.ac                           4.29338e-06\nxumg1.abn                          1.71762e-05\nxumg1.xn_ab.mid                    8.58804e-06\nxumg1.ab                              0.799996\nxumg1.xxr.p1                          0.799996\nxumg1.xxr.xn1.mid                  4.29324e-06\nxumg1.xxr.p2                          0.799996\nxumg1.xxr.xn2.mid                  4.29324e-06\nxumg1.xxr.p3                       1.71756e-05\nxumg1.xxr.xn3.mid                  8.58777e-06\npre_d_0_e_0_c_0                       0.799994\nxumg1.xxr.xn4.mid                      0.76783\npa_00                               4.9527e-08\nbpa_00#branch                      -4.9527e-20\nvsupply#branch                    -6.19088e-08\nvc#branch                                    0\nve#branch                                    0\nvd#branch                                    0\n\n\nNo. of Data Rows : 32050\n\n  Measurements for Transient Analysis\n\npavg                =  7.840945e-07 from=  4.000000e-09 to=  1.550025e-07\n\nngspice-45.2 done\n\n******\n** ngspice-45.2 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2025, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n** Creation Date: Thu Dec 17 06:14:22 UTC 2026\n******\n\nBatch mode\n\nComments and warnings go to log-file: /tmp/mit_eda_osdi_vcwv1ggb/deck.log\n\n"
+}

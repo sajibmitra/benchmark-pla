@@ -1,0 +1,66 @@
+* e64 prefix chain x29 x15' -> x29 x15' x37'; full trie has 127 sites. Stanford VS-CNFET 1.0.1
+.title e64_prefix_chain
+.control
+pre_osdi /mnt/HC_Volume_105482360/Data/eda/models/cntfet/vscnfet.osdi
+.endc
+.model ncnt vscnfet_1_0_1 FETtype=1 Lg=1e-08 d=1.2e-09 W=6.000000000000001e-08 s=2e-08 tox=3e-9 kox=23 Geomod=1 Rcmod=0 Rs0=3300.0 Lc=12.9e-9 Lext=3.2e-9 Hg=20e-9 kspa=7.5 Efsd=0.258 Vfb=0 SDTmod=0 BTBTmod=0
+.model pcnt vscnfet_1_0_1 FETtype=-1 Lg=1e-08 d=1.2e-09 W=6.000000000000001e-08 s=2e-08 tox=3e-9 kox=23 Geomod=1 Rcmod=0 Rs0=3300.0 Lc=12.9e-9 Lext=3.2e-9 Hg=20e-9 kspa=7.5 Efsd=0.258 Vfb=0 SDTmod=0 BTBTmod=0
+
+.subckt inv a y vdd vss
+Nnd y a vss ncnt
+Npd y a vdd pcnt
+.ends
+.subckt nand2 a b y vdd vss
+Nnd1 y a mid ncnt
+Nnd2 mid b vss ncnt
+Rbleed mid 0 1G
+Npd1 y a vdd pcnt
+Npd2 y b vdd pcnt
+.ends
+.subckt buf2 a y vdd vss
+xi1 a n1 vdd vss inv
+xi2 n1 y vdd vss inv
+.ends
+.subckt xor2 a b y vdd vss
+xn1 a b p1 vdd vss nand2
+xn2 a p1 p2 vdd vss nand2
+xn3 b p1 p3 vdd vss nand2
+xn4 p2 p3 y vdd vss nand2
+.ends
+
+* UMG(a,b,0) from the static-CMOS cell: y = a AND b. The target pin is vss.
+.subckt umg_and a b y vdd vss
+xvp a vp vdd vss buf2
+xxq b vss vq vdd vss xor2
+xinv_a a na vdd vss inv
+xn_ac na vss acn vdd vss nand2
+xinv_ac acn ac vdd vss inv
+xn_ab a b abn vdd vss nand2
+xinv_ab abn ab vdd vss inv
+xxr ac ab y vdd vss xor2
+.ends
+* UNG cell with target vss. y = NOR(a,b), the length-2 double-negative prefix.
+.subckt ung_nor a b y vdd vss
+xvp a vp vdd vss buf2
+xvq b vq vdd vss buf2
+xina a na vdd vss inv
+xinb b nb vdd vss inv
+xn_or na nb orn vdd vss nand2
+xinv_or orn vor vdd vss inv
+xxr vss vor y vdd vss xor2
+.ends
+Vsupply vdd 0 DC 0.8
+Vx29 x29 0 PWL(0n 0 20n 0 21n 0 40n 0 41n 0 60n 0 61n 0 80n 0 81n 0.8 100n 0.8 101n 0.8 120n 0.8 121n 0.8 140n 0.8 141n 0.8 160n 0.8)
+Vx15 x15 0 PWL(0n 0 20n 0 21n 0 40n 0 41n 0.8 60n 0.8 61n 0.8 80n 0.8 81n 0 100n 0 101n 0 120n 0 121n 0.8 140n 0.8 141n 0.8 160n 0.8)
+Vx37 x37 0 PWL(0n 0 20n 0 21n 0.8 40n 0.8 41n 0 60n 0 61n 0.8 80n 0.8 81n 0 100n 0 101n 0.8 120n 0.8 121n 0 140n 0 141n 0.8 160n 0.8)
+xinv_x15 x15 x15_n vdd 0 inv
+xinv_x37 x37 x37_n vdd 0 inv
+xumg0 x29 x15_n pre_x29_1_x15_0 vdd 0 umg_and
+Cpre_x29_1_x15_0 pre_x29_1_x15_0 0 2.0f
+xumg1 pre_x29_1_x15_0 x37_n pre_x29_1_x15_0_x37_0 vdd 0 umg_and
+Cpre_x29_1_x15_0_x37_0 pre_x29_1_x15_0_x37_0 0 2.0f
+.tran 5p 160n 0 5p
+.option reltol=1e-3 method=gear maxord=2 gmin=1e-12 cshunt=1e-15 rshunt=1e12 itl4=200
+.measure tran pavg AVG PAR('v(vdd)*abs(i(Vsupply))') FROM=4n TO=155n
+.end
+

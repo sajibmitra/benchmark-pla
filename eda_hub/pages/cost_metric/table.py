@@ -42,7 +42,7 @@ COST_METRIC_GATES: tuple[tuple[str, str, str], ...] = (
 
 TECHNOLOGY_LABELS: dict[str, str] = {
     "vteam_memristor": "VTEAM memristor model",
-    "stanford_cntfet": "Stanford CNFET model",
+    "stanford_cntfet": "Stanford VS-CNFET 1.0.1 (OpenVAF)",
     "pass_transistor": "Pass transistor style",
     "static_cmos": "Static CMOS",
     "transmission_gate_logic": "Transmission gate logic (TGL)",
@@ -181,6 +181,9 @@ def _row_stanford_cntfet(gate_key: str, gate_id: str, gate_label: str) -> dict[s
         power = result.get("power") or {}
         timing = result.get("timing") or {}
         tplh, tphl = _timing_ps_from_architecture(timing)
+        note = None if result.get("ngspice_ok") else result.get("ngspice_error")
+        if result.get("ngspice_ok") and timing.get("delay_source") == "inverter fallback":
+            note = "Gate transient did not converge; delay is the VS-CNFET inverter"
         return _row(
             gate_key=gate_key,
             gate_id=gate_id,
@@ -191,7 +194,7 @@ def _row_stanford_cntfet(gate_key: str, gate_id: str, gate_label: str) -> dict[s
             hpwl_um=None,
             t_plh_ps=tplh,
             t_phl_ps=tphl,
-            error=None if result.get("ngspice_ok") else result.get("ngspice_error"),
+            error=note,
         )
     except Exception as exc:
         return _row(
@@ -323,7 +326,8 @@ def build_cost_metrics_table(technology: str) -> dict[str, Any]:
         },
         "methodology": (
             "Post-CMOS rows: architecture-native layout (structural switch-element counts from "
-            "static_cmos gate netlists) + ngspice transient on memristor/CNFET subcircuit decks. "
+            "static_cmos gate netlists) + ngspice transient. Stanford CNFET uses the VS-CNFET "
+            "1.0.1 Verilog-A card compiled by OpenVAF. "
             "Static CMOS / pass-transistor / TGL rows: Nangate45 OpenROAD + ngspice reversible gate "
             "simulation (Vdd=1.8 V); tPLH/tPHL from the same Step 4 extraction as CMOS / PTL / TGL page."
         ),

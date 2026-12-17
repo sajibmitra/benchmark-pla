@@ -1,0 +1,2389 @@
+{
+  "cover": "/mnt/HC_Volume_105482360/Data/eda/calculate-rpla-cost/benchmarks/esop-pla/rd53.esop",
+  "benchmark": "rd53",
+  "inputs": 5,
+  "outputs": 3,
+  "raw_rows": 35,
+  "products_merged": 35,
+  "input_labels": [
+    "pi0",
+    "pi1",
+    "pi2",
+    "pi3",
+    "pi4"
+  ],
+  "spice_names": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e"
+  ],
+  "literal_order": [
+    "d",
+    "e",
+    "c",
+    "a",
+    "b"
+  ],
+  "order_rule": "occurrence frequency, ties broken by input index",
+  "shared": {
+    "n_umg": 62,
+    "n_ung": 1,
+    "sites": 63,
+    "and_depth": 4
+  },
+  "independent": {
+    "n_umg": 114,
+    "n_ung": 7,
+    "sites": 121,
+    "and_depth": 4
+  },
+  "rails": [
+    {
+      "literal": "d'",
+      "source": "d",
+      "node": "d_n"
+    },
+    {
+      "literal": "d",
+      "source": "d",
+      "node": "d"
+    },
+    {
+      "literal": "e",
+      "source": "e",
+      "node": "e"
+    }
+  ],
+  "sites": [
+    {
+      "prefix": "d' e'",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "kind": "ung",
+      "left": "d",
+      "right": "e",
+      "out": "pre_d_0_e_0",
+      "boolean": "d' AND e'",
+      "children": [
+        "a",
+        "c'",
+        "c"
+      ]
+    },
+    {
+      "prefix": "d' e",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "d_n",
+      "right": "e",
+      "out": "pre_d_0_e_1",
+      "boolean": "d' AND e",
+      "children": [
+        "c'",
+        "c"
+      ]
+    },
+    {
+      "prefix": "d e'",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "kind": "umg",
+      "left": "d",
+      "right": "e_n",
+      "out": "pre_d_1_e_0",
+      "boolean": "d AND e'",
+      "children": [
+        "c'",
+        "c"
+      ]
+    },
+    {
+      "prefix": "d e",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "d",
+      "right": "e",
+      "out": "pre_d_1_e_1",
+      "boolean": "d AND e",
+      "children": [
+        "a'",
+        "a",
+        "c'",
+        "c"
+      ]
+    },
+    {
+      "prefix": "d c",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "d",
+      "right": "c",
+      "out": "pre_d_1_c_1",
+      "boolean": "d AND c",
+      "children": [
+        "a"
+      ]
+    },
+    {
+      "prefix": "e c",
+      "literals": [
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "e",
+      "right": "c",
+      "out": "pre_e_1_c_1",
+      "boolean": "e AND c",
+      "children": [
+        "a"
+      ]
+    },
+    {
+      "prefix": "d' e' c'",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_0_e_0",
+      "right": "c_n",
+      "out": "pre_d_0_e_0_c_0",
+      "boolean": "d' AND e' AND c'",
+      "children": [
+        "a'",
+        "a"
+      ]
+    },
+    {
+      "prefix": "d' e' c",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_0_e_0",
+      "right": "c",
+      "out": "pre_d_0_e_0_c_1",
+      "boolean": "d' AND e' AND c",
+      "children": [
+        "a'",
+        "a",
+        "b"
+      ]
+    },
+    {
+      "prefix": "d' e' a",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_0_e_0",
+      "right": "a",
+      "out": "pre_d_0_e_0_a_1",
+      "boolean": "d' AND e' AND a",
+      "children": [
+        "b"
+      ]
+    },
+    {
+      "prefix": "d' e c'",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_0_e_1",
+      "right": "c_n",
+      "out": "pre_d_0_e_1_c_0",
+      "boolean": "d' AND e AND c'",
+      "children": [
+        "a'",
+        "a",
+        "b"
+      ]
+    },
+    {
+      "prefix": "d' e c",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_0_e_1",
+      "right": "c",
+      "out": "pre_d_0_e_1_c_1",
+      "boolean": "d' AND e AND c",
+      "children": [
+        "a'",
+        "a",
+        "b'"
+      ]
+    },
+    {
+      "prefix": "d e' c'",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_e_0",
+      "right": "c_n",
+      "out": "pre_d_1_e_0_c_0",
+      "boolean": "d AND e' AND c'",
+      "children": [
+        "a'",
+        "a",
+        "b"
+      ]
+    },
+    {
+      "prefix": "d e' c",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_e_0",
+      "right": "c",
+      "out": "pre_d_1_e_0_c_1",
+      "boolean": "d AND e' AND c",
+      "children": [
+        "a'",
+        "a",
+        "b'"
+      ]
+    },
+    {
+      "prefix": "d e c'",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_e_1",
+      "right": "c_n",
+      "out": "pre_d_1_e_1_c_0",
+      "boolean": "d AND e AND c'",
+      "children": [
+        "a'",
+        "a",
+        "b'"
+      ]
+    },
+    {
+      "prefix": "d e c",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_e_1",
+      "right": "c",
+      "out": "pre_d_1_e_1_c_1",
+      "boolean": "d AND e AND c",
+      "children": [
+        "a'",
+        "a",
+        "b"
+      ]
+    },
+    {
+      "prefix": "d e a'",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_e_1",
+      "right": "a_n",
+      "out": "pre_d_1_e_1_a_0",
+      "boolean": "d AND e AND a'",
+      "children": [
+        "b'"
+      ]
+    },
+    {
+      "prefix": "d e a",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_e_1",
+      "right": "a",
+      "out": "pre_d_1_e_1_a_1",
+      "boolean": "d AND e AND a",
+      "children": [
+        "b"
+      ]
+    },
+    {
+      "prefix": "d c a",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_c_1",
+      "right": "a",
+      "out": "pre_d_1_c_1_a_1",
+      "boolean": "d AND c AND a",
+      "children": [
+        "b"
+      ]
+    },
+    {
+      "prefix": "e c a",
+      "literals": [
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_e_1_c_1",
+      "right": "a",
+      "out": "pre_e_1_c_1_a_1",
+      "boolean": "e AND c AND a",
+      "children": [
+        "b"
+      ]
+    },
+    {
+      "prefix": "d' e' c' a'",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_0_e_0_c_0",
+      "right": "a_n",
+      "out": "pre_d_0_e_0_c_0_a_0",
+      "boolean": "d' AND e' AND c' AND a'",
+      "children": [
+        "b"
+      ]
+    },
+    {
+      "prefix": "d' e' c' a",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_0_e_0_c_0",
+      "right": "a",
+      "out": "pre_d_0_e_0_c_0_a_1",
+      "boolean": "d' AND e' AND c' AND a",
+      "children": [
+        "b'"
+      ]
+    },
+    {
+      "prefix": "d' e' c a'",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_0_e_0_c_1",
+      "right": "a_n",
+      "out": "pre_d_0_e_0_c_1_a_0",
+      "boolean": "d' AND e' AND c AND a'",
+      "children": [
+        "b'"
+      ]
+    },
+    {
+      "prefix": "d' e' c a",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_0_e_0_c_1",
+      "right": "a",
+      "out": "pre_d_0_e_0_c_1_a_1",
+      "boolean": "d' AND e' AND c AND a",
+      "children": [
+        "b"
+      ]
+    },
+    {
+      "prefix": "d' e' c b",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_0_e_0_c_1",
+      "right": "b",
+      "out": "pre_d_0_e_0_c_1_b_1",
+      "boolean": "d' AND e' AND c AND b",
+      "children": []
+    },
+    {
+      "prefix": "d' e' a b",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_0_e_0_a_1",
+      "right": "b",
+      "out": "pre_d_0_e_0_a_1_b_1",
+      "boolean": "d' AND e' AND a AND b",
+      "children": []
+    },
+    {
+      "prefix": "d' e c' a'",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_0_e_1_c_0",
+      "right": "a_n",
+      "out": "pre_d_0_e_1_c_0_a_0",
+      "boolean": "d' AND e AND c' AND a'",
+      "children": [
+        "b'"
+      ]
+    },
+    {
+      "prefix": "d' e c' a",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_0_e_1_c_0",
+      "right": "a",
+      "out": "pre_d_0_e_1_c_0_a_1",
+      "boolean": "d' AND e AND c' AND a",
+      "children": [
+        "b"
+      ]
+    },
+    {
+      "prefix": "d' e c' b",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_0_e_1_c_0",
+      "right": "b",
+      "out": "pre_d_0_e_1_c_0_b_1",
+      "boolean": "d' AND e AND c' AND b",
+      "children": []
+    },
+    {
+      "prefix": "d' e c a'",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_0_e_1_c_1",
+      "right": "a_n",
+      "out": "pre_d_0_e_1_c_1_a_0",
+      "boolean": "d' AND e AND c AND a'",
+      "children": [
+        "b"
+      ]
+    },
+    {
+      "prefix": "d' e c a",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_0_e_1_c_1",
+      "right": "a",
+      "out": "pre_d_0_e_1_c_1_a_1",
+      "boolean": "d' AND e AND c AND a",
+      "children": [
+        "b'"
+      ]
+    },
+    {
+      "prefix": "d' e c b'",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_0_e_1_c_1",
+      "right": "b_n",
+      "out": "pre_d_0_e_1_c_1_b_0",
+      "boolean": "d' AND e AND c AND b'",
+      "children": []
+    },
+    {
+      "prefix": "d e' c' a'",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_e_0_c_0",
+      "right": "a_n",
+      "out": "pre_d_1_e_0_c_0_a_0",
+      "boolean": "d AND e' AND c' AND a'",
+      "children": [
+        "b'"
+      ]
+    },
+    {
+      "prefix": "d e' c' a",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_e_0_c_0",
+      "right": "a",
+      "out": "pre_d_1_e_0_c_0_a_1",
+      "boolean": "d AND e' AND c' AND a",
+      "children": [
+        "b"
+      ]
+    },
+    {
+      "prefix": "d e' c' b",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_e_0_c_0",
+      "right": "b",
+      "out": "pre_d_1_e_0_c_0_b_1",
+      "boolean": "d AND e' AND c' AND b",
+      "children": []
+    },
+    {
+      "prefix": "d e' c a'",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_e_0_c_1",
+      "right": "a_n",
+      "out": "pre_d_1_e_0_c_1_a_0",
+      "boolean": "d AND e' AND c AND a'",
+      "children": [
+        "b"
+      ]
+    },
+    {
+      "prefix": "d e' c a",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_e_0_c_1",
+      "right": "a",
+      "out": "pre_d_1_e_0_c_1_a_1",
+      "boolean": "d AND e' AND c AND a",
+      "children": [
+        "b'"
+      ]
+    },
+    {
+      "prefix": "d e' c b'",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_e_0_c_1",
+      "right": "b_n",
+      "out": "pre_d_1_e_0_c_1_b_0",
+      "boolean": "d AND e' AND c AND b'",
+      "children": []
+    },
+    {
+      "prefix": "d e c' a'",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_e_1_c_0",
+      "right": "a_n",
+      "out": "pre_d_1_e_1_c_0_a_0",
+      "boolean": "d AND e AND c' AND a'",
+      "children": [
+        "b"
+      ]
+    },
+    {
+      "prefix": "d e c' a",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_e_1_c_0",
+      "right": "a",
+      "out": "pre_d_1_e_1_c_0_a_1",
+      "boolean": "d AND e AND c' AND a",
+      "children": [
+        "b'"
+      ]
+    },
+    {
+      "prefix": "d e c' b'",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_e_1_c_0",
+      "right": "b_n",
+      "out": "pre_d_1_e_1_c_0_b_0",
+      "boolean": "d AND e AND c' AND b'",
+      "children": []
+    },
+    {
+      "prefix": "d e c a'",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_e_1_c_1",
+      "right": "a_n",
+      "out": "pre_d_1_e_1_c_1_a_0",
+      "boolean": "d AND e AND c AND a'",
+      "children": [
+        "b'"
+      ]
+    },
+    {
+      "prefix": "d e c a",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_e_1_c_1",
+      "right": "a",
+      "out": "pre_d_1_e_1_c_1_a_1",
+      "boolean": "d AND e AND c AND a",
+      "children": [
+        "b"
+      ]
+    },
+    {
+      "prefix": "d e c b",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_e_1_c_1",
+      "right": "b",
+      "out": "pre_d_1_e_1_c_1_b_1",
+      "boolean": "d AND e AND c AND b",
+      "children": []
+    },
+    {
+      "prefix": "d e a' b'",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_e_1_a_0",
+      "right": "b_n",
+      "out": "pre_d_1_e_1_a_0_b_0",
+      "boolean": "d AND e AND a' AND b'",
+      "children": []
+    },
+    {
+      "prefix": "d e a b",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_e_1_a_1",
+      "right": "b",
+      "out": "pre_d_1_e_1_a_1_b_1",
+      "boolean": "d AND e AND a AND b",
+      "children": []
+    },
+    {
+      "prefix": "d c a b",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_c_1_a_1",
+      "right": "b",
+      "out": "pre_d_1_c_1_a_1_b_1",
+      "boolean": "d AND c AND a AND b",
+      "children": []
+    },
+    {
+      "prefix": "e c a b",
+      "literals": [
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_e_1_c_1_a_1",
+      "right": "b",
+      "out": "pre_e_1_c_1_a_1_b_1",
+      "boolean": "e AND c AND a AND b",
+      "children": []
+    },
+    {
+      "prefix": "d' e' c' a' b",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_0_e_0_c_0_a_0",
+      "right": "b",
+      "out": "pre_d_0_e_0_c_0_a_0_b_1",
+      "boolean": "d' AND e' AND c' AND a' AND b",
+      "children": []
+    },
+    {
+      "prefix": "d' e' c' a b'",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_0_e_0_c_0_a_1",
+      "right": "b_n",
+      "out": "pre_d_0_e_0_c_0_a_1_b_0",
+      "boolean": "d' AND e' AND c' AND a AND b'",
+      "children": []
+    },
+    {
+      "prefix": "d' e' c a' b'",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_0_e_0_c_1_a_0",
+      "right": "b_n",
+      "out": "pre_d_0_e_0_c_1_a_0_b_0",
+      "boolean": "d' AND e' AND c AND a' AND b'",
+      "children": []
+    },
+    {
+      "prefix": "d' e' c a b",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_0_e_0_c_1_a_1",
+      "right": "b",
+      "out": "pre_d_0_e_0_c_1_a_1_b_1",
+      "boolean": "d' AND e' AND c AND a AND b",
+      "children": []
+    },
+    {
+      "prefix": "d' e c' a' b'",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_0_e_1_c_0_a_0",
+      "right": "b_n",
+      "out": "pre_d_0_e_1_c_0_a_0_b_0",
+      "boolean": "d' AND e AND c' AND a' AND b'",
+      "children": []
+    },
+    {
+      "prefix": "d' e c' a b",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_0_e_1_c_0_a_1",
+      "right": "b",
+      "out": "pre_d_0_e_1_c_0_a_1_b_1",
+      "boolean": "d' AND e AND c' AND a AND b",
+      "children": []
+    },
+    {
+      "prefix": "d' e c a' b",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_0_e_1_c_1_a_0",
+      "right": "b",
+      "out": "pre_d_0_e_1_c_1_a_0_b_1",
+      "boolean": "d' AND e AND c AND a' AND b",
+      "children": []
+    },
+    {
+      "prefix": "d' e c a b'",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_0_e_1_c_1_a_1",
+      "right": "b_n",
+      "out": "pre_d_0_e_1_c_1_a_1_b_0",
+      "boolean": "d' AND e AND c AND a AND b'",
+      "children": []
+    },
+    {
+      "prefix": "d e' c' a' b'",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_e_0_c_0_a_0",
+      "right": "b_n",
+      "out": "pre_d_1_e_0_c_0_a_0_b_0",
+      "boolean": "d AND e' AND c' AND a' AND b'",
+      "children": []
+    },
+    {
+      "prefix": "d e' c' a b",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_e_0_c_0_a_1",
+      "right": "b",
+      "out": "pre_d_1_e_0_c_0_a_1_b_1",
+      "boolean": "d AND e' AND c' AND a AND b",
+      "children": []
+    },
+    {
+      "prefix": "d e' c a' b",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_e_0_c_1_a_0",
+      "right": "b",
+      "out": "pre_d_1_e_0_c_1_a_0_b_1",
+      "boolean": "d AND e' AND c AND a' AND b",
+      "children": []
+    },
+    {
+      "prefix": "d e' c a b'",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_e_0_c_1_a_1",
+      "right": "b_n",
+      "out": "pre_d_1_e_0_c_1_a_1_b_0",
+      "boolean": "d AND e' AND c AND a AND b'",
+      "children": []
+    },
+    {
+      "prefix": "d e c' a' b",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_e_1_c_0_a_0",
+      "right": "b",
+      "out": "pre_d_1_e_1_c_0_a_0_b_1",
+      "boolean": "d AND e AND c' AND a' AND b",
+      "children": []
+    },
+    {
+      "prefix": "d e c' a b'",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_e_1_c_0_a_1",
+      "right": "b_n",
+      "out": "pre_d_1_e_1_c_0_a_1_b_0",
+      "boolean": "d AND e AND c' AND a AND b'",
+      "children": []
+    },
+    {
+      "prefix": "d e c a' b'",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_e_1_c_1_a_0",
+      "right": "b_n",
+      "out": "pre_d_1_e_1_c_1_a_0_b_0",
+      "boolean": "d AND e AND c AND a' AND b'",
+      "children": []
+    },
+    {
+      "prefix": "d e c a b",
+      "literals": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_1_e_1_c_1_a_1",
+      "right": "b",
+      "out": "pre_d_1_e_1_c_1_a_1_b_1",
+      "boolean": "d AND e AND c AND a AND b",
+      "children": []
+    }
+  ],
+  "products": [
+    {
+      "cube": "-0011",
+      "outputs": "001",
+      "literals": [
+        "d",
+        "e",
+        "c'",
+        "b'"
+      ],
+      "terminal": "pre_d_1_e_1_c_0_b_0",
+      "incidences": [
+        2
+      ]
+    },
+    {
+      "cube": "-0101",
+      "outputs": "001",
+      "literals": [
+        "d'",
+        "e",
+        "c",
+        "b'"
+      ],
+      "terminal": "pre_d_0_e_1_c_1_b_0",
+      "incidences": [
+        2
+      ]
+    },
+    {
+      "cube": "-0110",
+      "outputs": "001",
+      "literals": [
+        "d",
+        "e'",
+        "c",
+        "b'"
+      ],
+      "terminal": "pre_d_1_e_0_c_1_b_0",
+      "incidences": [
+        2
+      ]
+    },
+    {
+      "cube": "-1001",
+      "outputs": "001",
+      "literals": [
+        "d'",
+        "e",
+        "c'",
+        "b"
+      ],
+      "terminal": "pre_d_0_e_1_c_0_b_1",
+      "incidences": [
+        2
+      ]
+    },
+    {
+      "cube": "-1010",
+      "outputs": "001",
+      "literals": [
+        "d",
+        "e'",
+        "c'",
+        "b"
+      ],
+      "terminal": "pre_d_1_e_0_c_0_b_1",
+      "incidences": [
+        2
+      ]
+    },
+    {
+      "cube": "-1100",
+      "outputs": "001",
+      "literals": [
+        "d'",
+        "e'",
+        "c",
+        "b"
+      ],
+      "terminal": "pre_d_0_e_0_c_1_b_1",
+      "incidences": [
+        2
+      ]
+    },
+    {
+      "cube": "-1111",
+      "outputs": "100",
+      "literals": [
+        "d",
+        "e",
+        "c",
+        "b"
+      ],
+      "terminal": "pre_d_1_e_1_c_1_b_1",
+      "incidences": [
+        0
+      ]
+    },
+    {
+      "cube": "0-011",
+      "outputs": "001",
+      "literals": [
+        "d",
+        "e",
+        "c'",
+        "a'"
+      ],
+      "terminal": "pre_d_1_e_1_c_0_a_0",
+      "incidences": [
+        2
+      ]
+    },
+    {
+      "cube": "0-101",
+      "outputs": "001",
+      "literals": [
+        "d'",
+        "e",
+        "c",
+        "a'"
+      ],
+      "terminal": "pre_d_0_e_1_c_1_a_0",
+      "incidences": [
+        2
+      ]
+    },
+    {
+      "cube": "0-110",
+      "outputs": "001",
+      "literals": [
+        "d",
+        "e'",
+        "c",
+        "a'"
+      ],
+      "terminal": "pre_d_1_e_0_c_1_a_0",
+      "incidences": [
+        2
+      ]
+    },
+    {
+      "cube": "00-11",
+      "outputs": "001",
+      "literals": [
+        "d",
+        "e",
+        "a'",
+        "b'"
+      ],
+      "terminal": "pre_d_1_e_1_a_0_b_0",
+      "incidences": [
+        2
+      ]
+    },
+    {
+      "cube": "00001",
+      "outputs": "010",
+      "literals": [
+        "d'",
+        "e",
+        "c'",
+        "a'",
+        "b'"
+      ],
+      "terminal": "pre_d_0_e_1_c_0_a_0_b_0",
+      "incidences": [
+        1
+      ]
+    },
+    {
+      "cube": "00010",
+      "outputs": "010",
+      "literals": [
+        "d",
+        "e'",
+        "c'",
+        "a'",
+        "b'"
+      ],
+      "terminal": "pre_d_1_e_0_c_0_a_0_b_0",
+      "incidences": [
+        1
+      ]
+    },
+    {
+      "cube": "00100",
+      "outputs": "010",
+      "literals": [
+        "d'",
+        "e'",
+        "c",
+        "a'",
+        "b'"
+      ],
+      "terminal": "pre_d_0_e_0_c_1_a_0_b_0",
+      "incidences": [
+        1
+      ]
+    },
+    {
+      "cube": "00111",
+      "outputs": "010",
+      "literals": [
+        "d",
+        "e",
+        "c",
+        "a'",
+        "b'"
+      ],
+      "terminal": "pre_d_1_e_1_c_1_a_0_b_0",
+      "incidences": [
+        1
+      ]
+    },
+    {
+      "cube": "01000",
+      "outputs": "010",
+      "literals": [
+        "d'",
+        "e'",
+        "c'",
+        "a'",
+        "b"
+      ],
+      "terminal": "pre_d_0_e_0_c_0_a_0_b_1",
+      "incidences": [
+        1
+      ]
+    },
+    {
+      "cube": "01011",
+      "outputs": "010",
+      "literals": [
+        "d",
+        "e",
+        "c'",
+        "a'",
+        "b"
+      ],
+      "terminal": "pre_d_1_e_1_c_0_a_0_b_1",
+      "incidences": [
+        1
+      ]
+    },
+    {
+      "cube": "01101",
+      "outputs": "010",
+      "literals": [
+        "d'",
+        "e",
+        "c",
+        "a'",
+        "b"
+      ],
+      "terminal": "pre_d_0_e_1_c_1_a_0_b_1",
+      "incidences": [
+        1
+      ]
+    },
+    {
+      "cube": "01110",
+      "outputs": "010",
+      "literals": [
+        "d",
+        "e'",
+        "c",
+        "a'",
+        "b"
+      ],
+      "terminal": "pre_d_1_e_0_c_1_a_0_b_1",
+      "incidences": [
+        1
+      ]
+    },
+    {
+      "cube": "1-001",
+      "outputs": "001",
+      "literals": [
+        "d'",
+        "e",
+        "c'",
+        "a"
+      ],
+      "terminal": "pre_d_0_e_1_c_0_a_1",
+      "incidences": [
+        2
+      ]
+    },
+    {
+      "cube": "1-010",
+      "outputs": "001",
+      "literals": [
+        "d",
+        "e'",
+        "c'",
+        "a"
+      ],
+      "terminal": "pre_d_1_e_0_c_0_a_1",
+      "incidences": [
+        2
+      ]
+    },
+    {
+      "cube": "1-100",
+      "outputs": "001",
+      "literals": [
+        "d'",
+        "e'",
+        "c",
+        "a"
+      ],
+      "terminal": "pre_d_0_e_0_c_1_a_1",
+      "incidences": [
+        2
+      ]
+    },
+    {
+      "cube": "1-111",
+      "outputs": "100",
+      "literals": [
+        "d",
+        "e",
+        "c",
+        "a"
+      ],
+      "terminal": "pre_d_1_e_1_c_1_a_1",
+      "incidences": [
+        0
+      ]
+    },
+    {
+      "cube": "10000",
+      "outputs": "010",
+      "literals": [
+        "d'",
+        "e'",
+        "c'",
+        "a",
+        "b'"
+      ],
+      "terminal": "pre_d_0_e_0_c_0_a_1_b_0",
+      "incidences": [
+        1
+      ]
+    },
+    {
+      "cube": "10011",
+      "outputs": "010",
+      "literals": [
+        "d",
+        "e",
+        "c'",
+        "a",
+        "b'"
+      ],
+      "terminal": "pre_d_1_e_1_c_0_a_1_b_0",
+      "incidences": [
+        1
+      ]
+    },
+    {
+      "cube": "10101",
+      "outputs": "010",
+      "literals": [
+        "d'",
+        "e",
+        "c",
+        "a",
+        "b'"
+      ],
+      "terminal": "pre_d_0_e_1_c_1_a_1_b_0",
+      "incidences": [
+        1
+      ]
+    },
+    {
+      "cube": "10110",
+      "outputs": "010",
+      "literals": [
+        "d",
+        "e'",
+        "c",
+        "a",
+        "b'"
+      ],
+      "terminal": "pre_d_1_e_0_c_1_a_1_b_0",
+      "incidences": [
+        1
+      ]
+    },
+    {
+      "cube": "11-00",
+      "outputs": "001",
+      "literals": [
+        "d'",
+        "e'",
+        "a",
+        "b"
+      ],
+      "terminal": "pre_d_0_e_0_a_1_b_1",
+      "incidences": [
+        2
+      ]
+    },
+    {
+      "cube": "11-11",
+      "outputs": "100",
+      "literals": [
+        "d",
+        "e",
+        "a",
+        "b"
+      ],
+      "terminal": "pre_d_1_e_1_a_1_b_1",
+      "incidences": [
+        0
+      ]
+    },
+    {
+      "cube": "11001",
+      "outputs": "010",
+      "literals": [
+        "d'",
+        "e",
+        "c'",
+        "a",
+        "b"
+      ],
+      "terminal": "pre_d_0_e_1_c_0_a_1_b_1",
+      "incidences": [
+        1
+      ]
+    },
+    {
+      "cube": "11010",
+      "outputs": "010",
+      "literals": [
+        "d",
+        "e'",
+        "c'",
+        "a",
+        "b"
+      ],
+      "terminal": "pre_d_1_e_0_c_0_a_1_b_1",
+      "incidences": [
+        1
+      ]
+    },
+    {
+      "cube": "111-1",
+      "outputs": "100",
+      "literals": [
+        "e",
+        "c",
+        "a",
+        "b"
+      ],
+      "terminal": "pre_e_1_c_1_a_1_b_1",
+      "incidences": [
+        0
+      ]
+    },
+    {
+      "cube": "11100",
+      "outputs": "010",
+      "literals": [
+        "d'",
+        "e'",
+        "c",
+        "a",
+        "b"
+      ],
+      "terminal": "pre_d_0_e_0_c_1_a_1_b_1",
+      "incidences": [
+        1
+      ]
+    },
+    {
+      "cube": "1111-",
+      "outputs": "100",
+      "literals": [
+        "d",
+        "c",
+        "a",
+        "b"
+      ],
+      "terminal": "pre_d_1_c_1_a_1_b_1",
+      "incidences": [
+        0
+      ]
+    },
+    {
+      "cube": "11111",
+      "outputs": "010",
+      "literals": [
+        "d",
+        "e",
+        "c",
+        "a",
+        "b"
+      ],
+      "terminal": "pre_d_1_e_1_c_1_a_1_b_1",
+      "incidences": [
+        1
+      ]
+    }
+  ],
+  "chain": [
+    {
+      "prefix": "d' e'",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "kind": "ung",
+      "left": "d",
+      "right": "e",
+      "out": "pre_d_0_e_0",
+      "boolean": "d' AND e'",
+      "children": [
+        "a",
+        "c'",
+        "c"
+      ]
+    },
+    {
+      "prefix": "d' e' c'",
+      "literals": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "kind": "umg",
+      "left": "pre_d_0_e_0",
+      "right": "c_n",
+      "out": "pre_d_0_e_0_c_0",
+      "boolean": "d' AND e' AND c'",
+      "children": [
+        "a'",
+        "a"
+      ]
+    }
+  ],
+  "deck_scope": "one prefix chain chosen from the full trie",
+  "deck": "/mnt/HC_Volume_105482360/Data/eda/calculate-rpla-cost/VS-CNFET/decks/rd53_prefix_chain.cir",
+  "full_parse": "/mnt/HC_Volume_105482360/Data/eda/calculate-rpla-cost/VS-CNFET/decks/rd53_full.json",
+  "osdi": "/mnt/HC_Volume_105482360/Data/eda/models/cntfet/vscnfet.osdi",
+  "stimuli": [
+    "d",
+    "e",
+    "c"
+  ],
+  "patterns": 8,
+  "dwell_ns": 20.0,
+  "edge_ns": 1.0
+}

@@ -244,7 +244,7 @@ def _result_from_account(
 ) -> dict[str, Any]:
     return {
         "framework_id": "zhou2026_edqqc",
-        "label": "Zhou2026 EDDQC (Qiskit)",
+        "label": "Zhou2026 EDDQC LNN",
         "gates": int(account["gates"]),
         "garbages": int(layout_meta.get("garbages", 0)),
         "ancilla_inputs": int(layout_meta.get("ancilla_inputs", 0)),

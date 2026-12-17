@@ -153,15 +153,28 @@ def build_cntfet_calculation_report(
             f"  Interconnect (µm) = n_rows×pitch×io_w×1.2 + channels×pitch×0.25 = {_fmt(layout.get('interconnect_um'))}",
             f"    (n_rows={n_rows}, devices_per_row={devices_per_row}, io_w={io_w})",
             "",
-            "ELECTRICAL (ngspice — behavioral CNTFET deck + gate transient)",
+            (
+                "ELECTRICAL (ngspice OSDI — Stanford VS-CNFET 1.0.1 via OpenVAF)"
+                if citation == "stanford"
+                else "ELECTRICAL (ngspice — behavioral CNTFET deck + gate transient)"
+            ),
             "-" * 40,
-            f"  Gate propagation delay (ns): {_fmt(timing.get('propagation_delay_ns'), 3)}",
+            f"  Gate propagation delay (ns): {_fmt(timing.get('propagation_delay_ns'), 3)}"
+            + (
+                f" [{timing.get('delay_source')}]"
+                if citation == "stanford" and timing.get("delay_source")
+                else ""
+            ),
             f"  tPLH / tPHL 50%–50% (ns): {_fmt(timing.get('t_plh_ns'), 3)} / {_fmt(timing.get('t_phl_ns'), 3)}",
             f"  Avg / static / dynamic power (µW): {_fmt(power.get('avg_uw'), 3)} / "
             f"{_fmt(power.get('static_uw'), 3)} / {_fmt(power.get('dynamic_uw'), 3)}",
             f"  Switching energy single transition (fJ): {_fmt(energy.get('switching_fj'), 2)}",
             "",
-            "LIMIT: behavioral Stanford/BSIM-CMG proxy — not foundry GDS/LEF signoff.",
+            (
+                "LIMIT: Stanford VS-CNFET 1.0.1 compact model (3 tubes, 20 nm pitch). Not foundry GDS/LEF signoff."
+                if citation == "stanford"
+                else "LIMIT: behavioral BSIM-CMG proxy — not foundry GDS/LEF signoff."
+            ),
         ]
     )
     return "\n".join(lines)

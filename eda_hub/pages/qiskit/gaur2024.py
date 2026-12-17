@@ -34,7 +34,7 @@ def calculate_gaur2024_cost(rpla: Any) -> dict[str, Any]:
 
     return {
         "framework_id": "gaur2024_qma",
-        "label": "Gaur2024 CNOT/Toffoli FOM (Qiskit)",
+        "label": "Gaur2024 CNOT/Toffoli FOM",
         "gates": total_gates(ops),
         "garbages": int(layout_meta.get("garbages", 0)),
         "ancilla_inputs": int(layout_meta.get("ancilla_inputs", 0)),
@@ -48,7 +48,7 @@ def calculate_gaur2024_cost(rpla: Any) -> dict[str, Any]:
             "fom": fom,
             "circuit_depth": int(qc.depth()),
             "note": (
-                "Gaur Table I factors on the Qiskit X/CX/CCX ESOP circuit: "
+                "Gaur Table I factors on the X/CX/CCX ESOP quantum circuit: "
                 "CNOT count, CNOT depth, Toffoli count, Toffoli depth, and width. "
                 "FOM = width × Toffoli_depth (Fig. 5). NMED is not measured."
             ),

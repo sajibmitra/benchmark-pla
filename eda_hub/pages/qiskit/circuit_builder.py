@@ -34,7 +34,7 @@ def _layout_sizes(rpla: Any) -> tuple[int, int, int, int, int]:
     n_prod = len(products)
     n_out = len(functions)
     if n_in <= 0 or n_prod <= 0 or n_out <= 0:
-        raise QiskitRealizationError("ESOP plane is empty; cannot build Qiskit circuit")
+        raise QiskitRealizationError("ESOP plane is empty; cannot build a quantum circuit")
     max_and_temps = 0
     for product in products:
         size = len(_product_literal_controls(product))

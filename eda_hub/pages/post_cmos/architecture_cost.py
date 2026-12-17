@@ -321,12 +321,17 @@ def compute_cntfet_architecture_cost(
     dynamic_power_uw = _pick_measurement_contains(measurements, "Circuit dynamic power")
     switching_energy_fj = _pick_measurement(measurements, "Switching energy (single transition)")
 
-    cite_label = "BSIM-CMG (UC Berkeley)" if cite == "bsim_cmg" else "Stanford CNTFET compact model"
+    cite_detail = char.get("citation_detail") or {}
+    if cite == "bsim_cmg":
+        cite_label = "BSIM-CMG (UC Berkeley)"
+    else:
+        cite_label = str(cite_detail.get("label") or "Stanford VS-CNFET 1.0.1")
 
     timing = {
         "propagation_delay_ns": delay_ns,
         "t_plh_ns": t_plh_ns,
         "t_phl_ns": t_phl_ns,
+        "delay_source": gate_timing.get("delay_source"),
     }
     power_out = {
         "avg_uw": avg_power_uw,
@@ -341,7 +346,13 @@ def compute_cntfet_architecture_cost(
         "citation": cite,
         "model_citation": cite_label,
         "methodology": (
-            "Physical cost from CNTFET ngspice gate simulation with 50%–50% propagation delay, "
+            "Physical cost from "
+            + (
+                "Stanford VS-CNFET 1.0.1 (OpenVAF OSDI, ngspice) "
+                if char.get("model_engine") == "stanford-vs-cnfet-1.0.1"
+                else "CNTFET ngspice "
+            )
+            + "gate simulation with 50%–50% propagation delay, "
             "supply-integrated power, single-transition switching energy, and channel-area layout "
             "(Lch × 2×Dcnt per switch element). No Nangate45 proxy scaling. "
             "Option 1: model-based metrics with automated validation checks."
