@@ -27,7 +27,7 @@ sys.path.insert(0, str(ROOT / "circuits"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from load_env import load_dotenv  # noqa: E402
-from study_io import save_comparison, save_job_report  # noqa: E402
+from study_io import isa_metrics, save_comparison, save_job_report  # noqa: E402
 from full_cover import (  # noqa: E402
     FULL_COVER_NAMES,
     attach_input_and_measure as attach_full_cover,
@@ -211,13 +211,18 @@ def run_one(
         )
 
     print(f"circuit={getattr(meta, 'name', report_method)}  "
-          f"qubits={meta.qubits}  ops={meta.operations}  depth={meta.depth}")
+          f"logical_qubits={meta.qubits}  ops={meta.operations}  depth={meta.depth}")
     print(f"backend={backend.name}  scope={scope}  method={report_method}  "
           f"input={format(input_bits, f'0{n_in}b')}  "
           f"expected_y={format(expected, f'0{n_out}b')}  shots={shots}")
 
     isa = pm.run(measured)
-    print(f"ISA after routing: ops={isa.size()}  depth={isa.depth()}  qubits={isa.num_qubits}")
+    routed = isa_metrics(isa)
+    print(
+        f"ISA after routing: ops={routed['ops']}  depth={routed['depth']}  "
+        f"qubits={routed['qubits']}  max_physical_qubit={routed['max_physical_index']}  "
+        f"backend_qubits={routed['backend_qubits']}"
+    )
 
     report = {
         "timestamp_utc": stamp,
@@ -233,7 +238,7 @@ def run_one(
         "shots": shots,
         "gate_counts": gate_counts,
         "unrouted": {"ops": meta.operations, "depth": meta.depth, "qubits": meta.qubits},
-        "isa": {"ops": isa.size(), "depth": isa.depth(), "qubits": isa.num_qubits},
+        "isa": routed,
         "scope": scope,
         "shared_prefix": shared_prefix,
         "rank_1": rank_1,

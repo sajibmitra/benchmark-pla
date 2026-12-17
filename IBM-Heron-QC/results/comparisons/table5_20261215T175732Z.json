@@ -27,7 +27,9 @@
     "isa": {
       "ops": 3410,
       "depth": 1146,
-      "qubits": 156
+      "qubits": 48,
+      "max_physical_index": 89,
+      "backend_qubits": 156
     },
     "shared_prefix": 14,
     "rank_1": 90,
@@ -75,7 +77,9 @@
     "isa": {
       "ops": 1811,
       "depth": 1120,
-      "qubits": 156
+      "qubits": 35,
+      "max_physical_index": 98,
+      "backend_qubits": 156
     },
     "shared_prefix": 14,
     "rank_1": 90,
@@ -105,6 +109,6 @@
     "unrouted_q": -13,
     "isa_g": -1599,
     "isa_d": -26,
-    "isa_q": 0
+    "isa_q": -13
   }
 }

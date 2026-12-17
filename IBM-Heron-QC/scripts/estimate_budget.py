@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "circuits"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from load_env import load_dotenv  # noqa: E402
+from study_io import isa_metrics  # noqa: E402
 from full_cover import (  # noqa: E402
     FULL_COVER_NAMES,
     attach_input_and_measure as attach_full_cover,
@@ -136,10 +137,17 @@ def main():
             )
             for measured, row in measured_list:
                 isa = pm.run(measured)
+                routed = isa_metrics(isa)
                 row["backend"] = backend.name
-                row["isa_ops"] = isa.size()
-                row["isa_depth"] = isa.depth()
-                print(f"  {row['method']}: ISA {isa.size()} ops / depth {isa.depth()}")
+                row["isa_ops"] = routed["ops"]
+                row["isa_depth"] = routed["depth"]
+                row["isa_qubits"] = routed["qubits"]
+                row["isa_max_physical_index"] = routed["max_physical_index"]
+                row["backend_qubits"] = routed["backend_qubits"]
+                print(
+                    f"  {row['method']}: ISA {routed['ops']} ops / depth {routed['depth']} / "
+                    f"{routed['qubits']} qubits / max physical qubit {routed['max_physical_index']}"
+                )
         except Exception as exc:
             print(f"\nCould not reach IBM Quantum for routed estimate: {exc}")
 

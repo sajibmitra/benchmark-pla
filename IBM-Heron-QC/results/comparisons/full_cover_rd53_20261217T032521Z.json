@@ -1,0 +1,118 @@
+{
+  "timestamp_utc": "20261217T032521Z",
+  "benchmark": "rd53",
+  "nct": {
+    "timestamp_utc": "20261217T032521Z",
+    "benchmark": "rd53",
+    "method": "nct",
+    "circuit": "rd53_full_cover_nct_level2",
+    "manuscript_ref": "Full-cover Prefix-Cube / NCT Heron circuit",
+    "backend": "ibm_kingston",
+    "input_bits": 0,
+    "input_bits_bin": "00000",
+    "expected_output_bits": 0,
+    "expected_output_bin": "000",
+    "shots": 256,
+    "gate_counts": {
+      "rz": 3168,
+      "sx": 2910,
+      "cz": 1487,
+      "x": 454
+    },
+    "unrouted": {
+      "ops": 8019,
+      "depth": 3166,
+      "qubits": 129
+    },
+    "isa": {
+      "ops": 24921,
+      "depth": 6267,
+      "qubits": 136,
+      "max_physical_index": 151,
+      "backend_qubits": 156
+    },
+    "scope": "full",
+    "shared_prefix": "",
+    "rank_1": "",
+    "rank_2": "",
+    "pattern_1": "",
+    "pattern_2": "",
+    "dry_run": false,
+    "transpile_only": false,
+    "job_id": "dchlc94f4m3s73cc39cg",
+    "usage": "0",
+    "counts": {
+      "000": 107,
+      "101": 18,
+      "001": 41,
+      "100": 43,
+      "110": 11,
+      "010": 20,
+      "011": 9,
+      "111": 7
+    },
+    "mode_output_bin": "000",
+    "match_expected": true
+  },
+  "trie": {
+    "timestamp_utc": "20261217T032521Z",
+    "benchmark": "rd53",
+    "method": "trie",
+    "circuit": "rd53_full_cover_trie_level2",
+    "manuscript_ref": "Full-cover Prefix-Cube / NCT Heron circuit",
+    "backend": "ibm_kingston",
+    "input_bits": 0,
+    "input_bits_bin": "00000",
+    "expected_output_bits": 0,
+    "expected_output_bin": "000",
+    "shots": 256,
+    "gate_counts": {
+      "rz": 1568,
+      "sx": 1585,
+      "cz": 856,
+      "x": 121
+    },
+    "unrouted": {
+      "ops": 4130,
+      "depth": 1973,
+      "qubits": 71
+    },
+    "isa": {
+      "ops": 13325,
+      "depth": 4150,
+      "qubits": 77,
+      "max_physical_index": 107,
+      "backend_qubits": 156
+    },
+    "scope": "full",
+    "shared_prefix": "",
+    "rank_1": "",
+    "rank_2": "",
+    "pattern_1": "",
+    "pattern_2": "",
+    "dry_run": false,
+    "transpile_only": false,
+    "job_id": "dchlcd1kg2os73eia890",
+    "usage": "0",
+    "counts": {
+      "001": 34,
+      "010": 40,
+      "000": 64,
+      "011": 18,
+      "111": 17,
+      "110": 28,
+      "100": 38,
+      "101": 17
+    },
+    "mode_output_bin": "000",
+    "match_expected": true
+  },
+  "deltas": {
+    "unrouted_g": -3889,
+    "unrouted_d": -1193,
+    "unrouted_q": -58,
+    "isa_g": -11596,
+    "isa_d": -2117,
+    "isa_q": -59
+  }
+}

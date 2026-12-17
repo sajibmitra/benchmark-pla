@@ -56,6 +56,8 @@ covers. Matched full-cover pairs fit only `misex1` and `rd53`.
 
 `run_ibm_hardware.py` refuses any realization wider than `IBM_QUANTUM_MAX_QUBITS` (default 156).
 
+Unrouted `ops`, `depth`, and `qubits` are the logical circuit. Routed `ops` and `depth` are the submitted ISA circuit. Routed `qubits` counts physical wires with operations. The mapped circuit keeps the 156-wire backend register, so `circuit.num_qubits` is 156 even when the IBM circuit view ends at a lower wire label.
+
 ## Sources
 
 - [`Algorithms/qiskit_realization/heron.py`](../../Algorithms/qiskit_realization/heron.py)

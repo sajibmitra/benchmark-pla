@@ -99,6 +99,28 @@ def _append_csv(path: Path, fieldnames: tuple[str, ...], row: dict) -> None:
         writer.writerow({key: row.get(key, "") for key in fieldnames})
 
 
+def isa_metrics(circuit) -> dict:
+    """Routed metrics of the circuit that is actually submitted.
+
+    ``circuit.num_qubits`` after a backend pass manager is the processor
+    register width, 156 on Heron. IBM Quantum draws the mapped circuit on the
+    physical wires that carry operations, so the reported width is the number
+    of those active wires. ``max_physical_index`` is the highest wire label.
+    """
+    used = set()
+    for instruction in circuit.data:
+        for qubit in instruction.qubits:
+            used.add(circuit.find_bit(qubit).index)
+    ordered = sorted(used)
+    return {
+        "ops": circuit.size(),
+        "depth": circuit.depth(),
+        "qubits": len(ordered),
+        "max_physical_index": ordered[-1] if ordered else -1,
+        "backend_qubits": circuit.num_qubits,
+    }
+
+
 def job_row_from_report(report: dict) -> dict:
     gates = report.get("gate_counts") or {}
     unrouted = report.get("unrouted") or {}

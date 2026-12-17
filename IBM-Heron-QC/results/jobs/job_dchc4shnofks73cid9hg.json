@@ -24,7 +24,9 @@
   "isa": {
     "ops": 6653,
     "depth": 2257,
-    "qubits": 156
+    "qubits": 55,
+    "max_physical_index": 93,
+    "backend_qubits": 156
   },
   "scope": "full",
   "shared_prefix": "",

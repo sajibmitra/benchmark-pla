@@ -76,6 +76,8 @@ python scripts/run_ibm_hardware.py \
 | `--list-capacity` | Print two-product and full-cover logical widths and exit |
 | `--shots` | Default 256 |
 | `--transpile-only` | Route + metrics only (no QPU charge) |
+
+Logical `Q` is the unrouted circuit width. After routing, `qubits` is the number of physical wires that carry operations. `max_physical_qubit` is the highest wire label on that mapped circuit. The backend register width, 156 on Heron, is not the circuit width.
 | `--dry-run` | Sampler dry_run when supported |
 
 ## Result files
