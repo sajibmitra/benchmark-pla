@@ -1,0 +1,83 @@
+% Compiled with the manuscript so citation labels cannot drift.
+\begingroup
+\makeatletter
+% Count Fig.~1 citations in IEEE first-use reference order.
+\newcommand{\frameworkcite}[1]{\cite{#1}}
+\makeatother
+% Use IEEEtran's serif lettering with the square outlines and palette of Fig. 3.
+\definecolor{flowgray}{HTML}{4C4D4C}
+\definecolor{flowlogic}{HTML}{004D4D}
+\definecolor{flowquantum}{HTML}{B35900}
+\definecolor{flowphysical}{HTML}{008000}
+\definecolor{logicfill}{HTML}{E6F2F2}
+\definecolor{quantumfill}{HTML}{FFF0E0}
+\definecolor{physicalfill}{HTML}{E6FFE6}
+\begin{tikzpicture}[
+  x=1mm, y=1mm, font=\footnotesize\rmfamily, text=black,
+  panel/.style={line width=.35pt, align=left,
+    inner xsep=4pt, inner ysep=4pt},
+  inputbox/.style={panel, draw=flowgray, fill=white, text width=36mm},
+  track/.style={panel, anchor=north west, text width=70mm},
+  connection/.style={-{Stealth[length=1.4mm]}, line width=.45pt, draw=flowgray},
+  lane/.style={draw, line width=.35pt, text=black, font=\scriptsize\rmfamily,
+    inner sep=0pt, minimum size=4.2mm}
+]
+  \node[inputbox, anchor=north west] (coverprep) at (0,0) {%
+    \textbf{Cover preparation}\\[-1pt]
+    \scriptsize MCNC PLA; ABC/EXORCISM-4\\[-1pt]
+    \scriptsize conversion when needed};
+  \node[inputbox, anchor=north east] (frozen) at (82,0) {%
+    \textbf{Fixed ESOP cover}\\[-1pt]
+    \scriptsize Common input to the proposed\\[-1pt]
+    \scriptsize mapper and NCT baseline};
+  \draw[connection] (coverprep) -- (frozen);
+
+  \path (frozen.south) ++(0,-4) coordinate (coreedge);
+  \node[panel, anchor=north west, draw=flowlogic, fill=logicfill,
+        text width=79mm] (synthesis) at (coverprep.north west |- coreedge) {%
+    \hspace*{15mm}\textcolor{flowlogic}{\textbf{Proposed: Prefix-Cube Sharing}}\\[-1pt]
+    \hspace*{15mm}\scriptsize Ordered UMG/UNG trie $\rightarrow$ compute--XOR--uncompute};
+  \draw[connection] (frozen.south) -- (frozen.south |- synthesis.north);
+  % The fan-out glyph denotes a computed prefix reused by two product paths.
+  \begin{scope}[shift={(synthesis.west)}, x=1mm, y=1mm]
+    \draw[flowlogic, line width=.45pt] (3,0)--(6,0)--(9,2.1)--(13,2.1)
+                                         (6,0)--(9,-2.1)--(13,-2.1);
+    \foreach \x/\y in {3/0,6/0,13/2.1,13/-2.1}{
+      \draw[flowlogic, fill=white, line width=.35pt]
+        (\x-.55,\y-.55) rectangle (\x+.55,\y+.55);
+    }
+  \end{scope}
+
+  \node[track, draw=flowlogic, fill=logicfill] (logic)
+    at ([xshift=9mm,yshift=-5mm]synthesis.south west) {%
+    \textcolor{flowlogic}{\textbf{Reversible logic optimization}}\\[-1pt]
+    Evaluate: shared prefixes and logical gate/ancilla counts.\\[-1pt]
+    Existing: UMG/UNG grid \frameworkcite{mitra2016};
+    NMG sub-products \frameworkcite{nazma2016journal}.};
+  \node[track, draw=flowquantum, fill=quantumfill] (quantum)
+    at ([yshift=-2mm]logic.south west) {%
+    \textcolor{flowquantum}{\textbf{Quantum circuit realization}}\\[-1pt]
+    Evaluate: operations, depth and qubits in the Heron basis.\\[-1pt]
+    Baseline: independent-product NCT \frameworkcite{fazel2007esop,shende2006}.\\[-1pt]
+    Cost context: interconnect and reset
+    \frameworkcite{Zhou2026,Gaur2024}.};
+  \node[track, draw=flowphysical, fill=physicalfill] (physical)
+    at ([yshift=-2mm]quantum.south west) {%
+    \textcolor{flowphysical}{\textbf{Post-CMOS circuit realization}}\\[-1pt]
+    CNFET: shared vs.\ independent datapath device counts; related
+    pass-transistor logic \frameworkcite{tong2025spcim}.\\[-1pt]
+    Memristor: TaO$_x$ 1T1R/NIMP primitive \frameworkcite{bende2026rram};
+    related stateful SOP mapping \frameworkcite{dias2025stateful}.\\[-1pt]
+    Costs: CNFET device counts and memristor write/device inventories;
+    Nangate45 PTL transistor-budget reference.};
+
+  % One spine feeds parallel evaluations, not a series of evaluation steps.
+  \coordinate (spine) at ([xshift=3.5mm]synthesis.south west);
+  \draw[flowgray, line width=.45pt] (spine) -- (spine |- physical.west);
+  \foreach \card/\c/\tone/\index in {logic/flowlogic/logicfill/1,quantum/flowquantum/quantumfill/2,
+                                  physical/flowphysical/physicalfill/3}{
+    \draw[connection, draw=\c] (spine |- \card.west) -- (\card.west);
+    \node[lane, draw=\c, fill=\tone] at (spine |- \card.west) {\index};
+  }
+\end{tikzpicture}
+\endgroup
