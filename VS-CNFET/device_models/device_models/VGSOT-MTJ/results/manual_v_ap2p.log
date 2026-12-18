@@ -1,0 +1,26 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * spinlib manual main_1 stimulus, opposite strip polarity, pap=1
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+t1                                           1
+t2                                           0
+t3                                           0
+tmz                                  -0.998353
+v3#branch                          1.50849e-06
+v2#branch                          1.50849e-06
+v1#branch                         -3.01699e-06
+
+ Reference value :  1.28450e-09 Reference value :  2.60650e-09 Reference value :  3.91050e-09 Reference value :  5.34650e-09 Reference value :  6.77450e-09
+No. of Data Rows : 8020
+Note: Simulation executed from .control section 

@@ -1,0 +1,122 @@
+warning: unsupported compiler directive `resetall
+   --> /tmp/vgsot-compile/veriloga.va:16:1
+   |
+16 | `resetall
+   | ^^^^^^^^^ directive ignored
+
+error: '$realtime' was not found in the current scope
+    --> /tmp/vgsot-compile/veriloga.va:204:15
+    |
+204 |     t_previous = $realtime;
+    |                  ^^^^^^^^^ not found
+
+error: '$realtime' was not found in the current scope
+    --> /tmp/vgsot-compile/veriloga.va:282:27
+    |
+282 |    phi = phi + delta_phi*($realtime-t_previous);
+    |                           ^^^^^^^^^ not found
+
+error: '$realtime' was not found in the current scope
+    --> /tmp/vgsot-compile/veriloga.va:283:33
+    |
+283 |    theta = theta + delta_theta*($realtime-t_previous);
+    |                                 ^^^^^^^^^ not found
+
+error: '$realtime' was not found in the current scope
+    --> /tmp/vgsot-compile/veriloga.va:284:17
+    |
+284 |    t_previous = $realtime;
+    |                 ^^^^^^^^^ not found
+
+error: function 'rdist_uniform' is currently not supported by OpenVAF
+    --> /tmp/vgsot-compile/veriloga.va:151:14
+    |
+151 |         toxreal=$rdist_uniform(seed,(tox-tox*DEV_tox),(tox+tox*DEV_tox));
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsupported function
+    |
+    = This function is part of the Verilog-A standard but currently not implemented by OpenVAF
+      If this function is important to your application, create an issue:
+      https://github.com/pascalkuthe/openvaf/issues/new
+
+error: function 'rdist_uniform' is currently not supported by OpenVAF
+    --> /tmp/vgsot-compile/veriloga.va:152:17
+    |
+152 |         tslreal=$rdist_uniform(seed,(tsl-tsl*DEV_tsl),(tsl+tsl*DEV_tsl));
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsupported function
+    |
+    = This function is part of the Verilog-A standard but currently not implemented by OpenVAF
+      If this function is important to your application, create an issue:
+      https://github.com/pascalkuthe/openvaf/issues/new
+
+error: function 'rdist_uniform' is currently not supported by OpenVAF
+    --> /tmp/vgsot-compile/veriloga.va:153:14
+    |
+153 |         TMRreal=$rdist_uniform(seed,(TMR-TMR*DEV_TMR),(TMR+TMR*DEV_TMR));   
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsupported function
+    |
+    = This function is part of the Verilog-A standard but currently not implemented by OpenVAF
+      If this function is important to your application, create an issue:
+      https://github.com/pascalkuthe/openvaf/issues/new
+
+error: function 'rdist_normal' is currently not supported by OpenVAF
+    --> /tmp/vgsot-compile/veriloga.va:158:16
+    |
+158 |             toxreal=abs($rdist_normal(seed,tox,tox*DEV_tox/3));
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsupported function
+    |
+    = This function is part of the Verilog-A standard but currently not implemented by OpenVAF
+      If this function is important to your application, create an issue:
+      https://github.com/pascalkuthe/openvaf/issues/new
+
+error: function 'rdist_normal' is currently not supported by OpenVAF
+    --> /tmp/vgsot-compile/veriloga.va:159:16
+    |
+159 |             tslreal=abs($rdist_normal(seed,tsl,tsl*DEV_tsl/3));
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsupported function
+    |
+    = This function is part of the Verilog-A standard but currently not implemented by OpenVAF
+      If this function is important to your application, create an issue:
+      https://github.com/pascalkuthe/openvaf/issues/new
+
+error: function 'rdist_normal' is currently not supported by OpenVAF
+    --> /tmp/vgsot-compile/veriloga.va:160:16
+    |
+160 |             TMRreal=abs($rdist_normal(seed,TMR,TMR*DEV_TMR/3)); 
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsupported function
+    |
+    = This function is part of the Verilog-A standard but currently not implemented by OpenVAF
+      If this function is important to your application, create an issue:
+      https://github.com/pascalkuthe/openvaf/issues/new
+
+error: function 'rdist_normal' is currently not supported by OpenVAF
+    --> /tmp/vgsot-compile/veriloga.va:262:19
+    |
+262 |         sigma_x = $rdist_normal(seed,0,1);
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^ unsupported function
+    |
+    = This function is part of the Verilog-A standard but currently not implemented by OpenVAF
+      If this function is important to your application, create an issue:
+      https://github.com/pascalkuthe/openvaf/issues/new
+
+error: function 'rdist_normal' is currently not supported by OpenVAF
+    --> /tmp/vgsot-compile/veriloga.va:263:19
+    |
+263 |         sigma_y = $rdist_normal(seed,0,1);
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^ unsupported function
+    |
+    = This function is part of the Verilog-A standard but currently not implemented by OpenVAF
+      If this function is important to your application, create an issue:
+      https://github.com/pascalkuthe/openvaf/issues/new
+
+error: function 'rdist_normal' is currently not supported by OpenVAF
+    --> /tmp/vgsot-compile/veriloga.va:264:19
+    |
+264 |         sigma_z = $rdist_normal(seed,0,1);
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^ unsupported function
+    |
+    = This function is part of the Verilog-A standard but currently not implemented by OpenVAF
+      If this function is important to your application, create an issue:
+      https://github.com/pascalkuthe/openvaf/issues/new
+
+error: could not compile `veriloga.va` due to 13 previous errors; 1 warning emitted
+

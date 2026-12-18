@@ -1,0 +1,26 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * zero-bias hold hold_ene0
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+t1                                           0
+t2                                           0
+t3                                           0
+tmz                                   0.998353
+v3#branch                                    0
+v2#branch                                    0
+v1#branch                                    0
+
+ Reference value :  1.57628e-09 Reference value :  2.93428e-09 Reference value :  4.22728e-09 Reference value :  5.49028e-09 Reference value :  6.83128e-09
+No. of Data Rows : 8008
+Note: Simulation executed from .control section 

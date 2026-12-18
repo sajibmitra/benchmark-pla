@@ -1,0 +1,38 @@
+Zhang default-card validation. Not a Tong 2025 reproduction.
+Write success: |mz|>=0.99 at settle and through the last 1 ns.
+A zero crossing alone is not a completed write.
+
+DC parameter map
+RP in this Brinkman card equals RA/Area. Area=pi*50nm*50nm/4.
+TMR parameter sets the high/low ratio. Bias reduces the measured ratio.
+card  Vread  R_low_ohm  R_high_ohm  TMR_ratio
+zhang  0.01  3.310423e+05  6.619524e+05  0.999601
+zhang  0.05  3.310423e+05  6.588124e+05  0.990115
+tmr2  0.01  3.310423e+05  9.928626e+05  1.999202
+tmr2  0.05  3.310423e+05  9.865824e+05  1.980231
+ra336  0.01  3.360000e+05  6.718659e+05  0.999601
+ra336  0.05  3.360000e+05  6.686787e+05  0.990115
+ra336_tmr195  0.01  3.360000e+05  9.917381e+05  1.951601
+ra336_tmr195  0.05  3.360000e+05  9.855156e+05  1.933082
+ra336_tmr2  0.01  3.360000e+05  1.007732e+06  1.999202
+ra336_tmr2  0.05  3.360000e+05  1.001357e+06  1.980229
+
+Tong printed targets, not fitted here as a reproduction: RL 336 kOhm, RH 992 kOhm, TMR 200%.
+(992-336)/336 = 195.2%.
+
+Convergence Main_1
+10ps t_zero=3.82848242e-10 t99=4.42216e-09 mz2=0.0686018603 mz5=0.998591439 E_pulse=2.3339839600202528e-14 held=True stable=False
+2ps t_zero=3.76943117e-10 t99=4.41448e-09 mz2=0.0686018602 mz5=0.998612071 E_pulse=2.341124499946385e-14 held=True stable=False
+1ps t_zero=3.75710906e-10 t99=4.4152e-09 mz2=0.0686018602 mz5=0.998607085 E_pulse=2.3420240148096556e-14 held=True stable=False
+0p5ps t_zero=3.7525e-10 t99=4.41475e-09 mz2=0.0686018602 mz5=0.998605301 E_pulse=2.3420698110867143e-14 held=True stable=False
+
+Directions, settle at 8 ns
+ap2p_main1 t_zero=3.75710906e-10 t99=4.4152e-09 mz2=0.0686018602 mz8=0.999630589 E_pulse=2.3420240148096556e-14 held=True stable=True
+ap2p_v3neg t_zero=None t99=None mz2=-0.0800302938 mz8=-0.999629489 E_pulse=2.462953485355049e-14 held=False stable=False
+p2ap_v3pos t_zero=None t99=None mz2=0.0686408614 mz8=0.999630569 E_pulse=2.0697172394906897e-14 held=False stable=False
+p2ap_v3neg t_zero=3.9596e-10 t99=4.38396e-09 mz2=-0.0800890016 mz8=-0.999629509 E_pulse=2.13099632408198e-14 held=True stable=True
+p2ap_isot_pos t_zero=1.6996e-10 t99=4.51196e-09 mz2=-0.030963127 mz8=-0.999650294 E_pulse=2.009836178073596e-14 held=True stable=True
+ap2p_isot_neg t_zero=1.84817193e-10 t99=4.5172e-09 mz2=0.0289940611 mz8=0.999649072 E_pulse=2.0063215527265005e-14 held=True stable=True
+
+Energy boundary: source integral at the three terminals during the 2 ns pulse.
+Tong 22.2 pJ is the 4-bit MAC energy over 2.1 ns at 0.6 V, not one MTJ write.

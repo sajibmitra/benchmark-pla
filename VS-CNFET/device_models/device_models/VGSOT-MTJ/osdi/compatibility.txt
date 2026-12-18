@@ -1,0 +1,20 @@
+OpenVAF compatibility screen of original/veriloga.va
+compiler: /home/mitpanel/eda/bin/openvaf-r
+
+Requested tokens:
+  $abstime  count=0
+  @cross  count=0
+  idt  count=0
+  ddt  count=0
+  $random  count=0
+  white_noise  count=0
+  flicker_noise  count=0
+  $realtime  count=4
+  $bound_step  count=1
+  $rdist_normal  count=6
+  $rdist_uniform  count=3
+  cds_inherited_parameter  count=1
+  analysis(  count=3
+
+Original compile: FAILED
+Adapted compile: see openvaf_adapted.log

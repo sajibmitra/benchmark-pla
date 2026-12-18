@@ -1,0 +1,26 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * zero-bias hold, finer llg bound
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+t1                                           0
+t2                                           0
+t3                                           0
+tmz                                   0.998353
+v3#branch                                    0
+v2#branch                                    0
+v1#branch                                    0
+
+ Reference value :  1.69728e-10 Reference value :  3.47428e-10 Reference value :  5.00828e-10 Reference value :  6.65428e-10 Reference value :  8.22028e-10 Reference value :  9.53828e-10 Reference value :  1.09113e-09 Reference value :  1.21763e-09 Reference value :  1.35403e-09 Reference value :  1.48893e-09 Reference value :  1.61893e-09 Reference value :  1.74553e-09 Reference value :  1.88293e-09 Reference value :  2.01853e-09 Reference value :  2.16593e-09 Reference value :  2.30293e-09 Reference value :  2.50753e-09 Reference value :  2.79033e-09 Reference value :  3.07323e-09 Reference value :  3.21103e-09 Reference value :  3.34543e-09 Reference value :  3.48673e-09 Reference value :  3.62763e-09 Reference value :  3.79723e-09 Reference value :  3.93973e-09 Reference value :  4.07543e-09 Reference value :  4.20453e-09 Reference value :  4.35813e-09 Reference value :  4.49743e-09 Reference value :  4.65653e-09 Reference value :  4.79793e-09 Reference value :  4.95173e-09 Reference value :  5.09343e-09 Reference value :  5.28113e-09 Reference value :  5.42583e-09 Reference value :  5.55083e-09 Reference value :  5.69153e-09 Reference value :  5.82813e-09 Reference value :  6.01093e-09 Reference value :  6.18463e-09 Reference value :  6.36133e-09 Reference value :  6.54423e-09 Reference value :  6.70023e-09 Reference value :  6.83813e-09 Reference value :  6.97863e-09 Reference value :  7.10683e-09 Reference value :  7.26033e-09 Reference value :  7.39873e-09 Reference value :  7.53733e-09 Reference value :  7.67883e-09 Reference value :  7.81353e-09 Reference value :  7.94243e-09
+No. of Data Rows : 80008
+Note: Simulation executed from .control section 

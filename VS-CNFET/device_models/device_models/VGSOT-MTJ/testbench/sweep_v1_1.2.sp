@@ -1,0 +1,17 @@
+* Main_1-like AP to P write, V1=1.2 V, V3=0.1 V for 2 ns, then zero.
+.control
+pre_osdi /home/mitpanel/device_models/VGSOT-MTJ/osdi/vgsot_mtj.osdi
+.endc
+.model mtj KEYWORD_model PAP=1 TMR=1 RV=0 NON=0 ESOT=1 ESTT=0 VNV=1 ENE=1
+V1 t1 0 PULSE(0 1.2 0 1p 1p 2n 20n)
+V2 t2 0 DC 0
+V3 t3 0 PULSE(0 0.1 0 1p 1p 2n 20n)
+Nmtj t1 t2 t3 tmz mtj
+Rtmz tmz 0 1e12
+.option rshunt=1e12 method=gear maxord=2
+.tran 1p 5n 0 1p
+.control
+run
+wrdata /home/mitpanel/device_models/VGSOT-MTJ/results/sweep_v1_1.2.dat v(tmz) v(t1) v(t3) i(v1) i(v3)
+.endc
+.end
