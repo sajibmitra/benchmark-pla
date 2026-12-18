@@ -1,0 +1,88 @@
+Equation audit of the Zhang/Kaili Spinlib VGSOT-MTJ sources.
+This is the April 2019 compact model associated with IEEE Access 2020.
+It is not the Tong 2025 model.
+
+Files compared:
+  original/veriloga.va
+  osdi/vgsot_mtj_openvaf.va
+  reference/Matlab_model/VGSOT_MTJ/FIELD.m
+  reference/Matlab_model/VGSOT_MTJ/Sw.m
+  reference/Matlab_model/VGSOT_MTJ/Initial.m
+  reference/Matlab_model/VGSOT_MTJ/RES.m
+  reference/Matlab_model/VGSOT_MTJ/ELE.m
+  reference/Manual_VGSOT_MTJ.txt
+
+1. Field-like SOT ratio
+   original/veriloga.va assigns R_SOT_FL_DL = 0.83 inside initial_step.
+   MATLAB Sw.m sets R_SOT_FL_DL = 0, with 0.83 left in a comment.
+   The manual CDF table lists the default R_SOT_FL_DL as 0.
+   The manual Main_1 and Main_2 paragraphs say to set the SOT FL/DL ratio to 0.83.
+   The adapted copy now exposes R_SOT_FL_DL as a parameter. Default remains 0.83.
+   original/veriloga.va was not modified.
+   Controlled ngspice comparison: results/sot_fl_comparison.txt.
+
+2. Initial angles
+   PAP=1: theta = pi - delta_aver, phi = pi, mz = cos(theta).
+   PAP=0: theta = delta_aver, phi = pi.
+   delta_aver = sqrt(kB*T/(u0*Ms*Heff*v)), Heff = 2*Ki/(tsl*Ms*u0).
+   MATLAB Initial.m uses the same angles. Measured PAP=1 nodes: theta=3.084195 rad, phi=pi.
+
+3. Effective field
+   MATLAB FIELD.m: Nx = pi*tf/(4*D), D=50 nm.
+   Verilog-A: Nx = pi*tsl/(8*r), r=25 nm.
+   These are the same when D = 2*r.
+   Hy = -50*79.5775 A/m when ENE=1 in both.
+   VCMA term: -2*beta*V_MTJ/(u0*Ms*tox*tsl)*cos(theta) in both, gated by VNV.
+
+4. LLG torques
+   t_FL_SOT = R_SOT_FL_DL * t_DL_SOT in both.
+   t_FL_STT = R_STT_FL_DL * t_DL_STT, and both sources set R_STT_FL_DL = 0.
+   The dtheta and dphi expressions in Sw.m and veriloga.va have the same structure.
+   MATLAB integrates with explicit Euler at 1 ps.
+   The adapted OpenVAF copy integrates the same rates with ddt on nodes Ttheta and Tphi.
+
+5. Resistance formulas
+   MATLAB Initial.m:
+     R = Rp*(1+TMR/(TMR+2))/(1+TMR*cos(theta)/(TMR+2))
+   Verilog-A initial_step:
+     R = Rp*(1+TMR/(TMR+2))/(1-TMR*mz/(TMR+2))
+   These initial formulas have opposite mz polarity.
+   MATLAB RES.m and the Verilog-A transient formula agree:
+     R = Rp*(1+(V/Vh)^2+TMR)/(1+(V/Vh)^2+TMR*0.5*(1+mz))
+   In that transient formula mz=+1 is the low-resistance state.
+
+6. Electrical divider
+   ELE.m and both Verilog-A files use:
+     V_MTJ = R_MTJ*(4*V1-2*V2-2*V3)/(4*R_MTJ+R_W)
+     I_SOT = (V2-V3)/R_W
+     R_W = rho*l/(d*w) = 1112 ohm
+
+7. OpenVAF transient resistance is frozen
+   On this host, a Verilog-A real that is read before it is assigned again returns
+   the initial_step value. The adapted copy computes V_MTJ and I_MTJ from R_MTJ
+   before the transient assignment of R_MTJ from mz.
+   Main_1 B, V1=1 V, V3=0.1 V: i(V1) stays -2.86613768 uA from 1 ps through 2 ns,
+   while mz moves from -0.998 to +0.069.
+   That current equals the initial_step resistance 331178.6 ohm.
+   A high-resistance AP state near 2*Rp would draw about 1.434 uA.
+   DC reads are unaffected, because the DC block reassigns R_MTJ before the stamp.
+   Transient VCMA and the MTJ current therefore do not follow the switching mz
+   on the current adapted model. The A/B torque comparison was run on that model.
+
+8. Branch voltage is not the constitutive V_MTJ
+   At 1 ns on Main_1 B, the divider gives V_MTJ = 0.949 V from the frozen resistance.
+   The stamped branch has V(T1)-V(nmtj#Tx) = 1.000 V.
+   Source power equals the stamped branch powers to numerical precision.
+   E_MTJ reported from (V(T1)-V(Tx))*I(T1) is the stamped branch integral.
+   The constitutive product V_MTJ*I_MTJ is smaller: 5.439 fJ versus 5.730 fJ on Main_1 B.
+
+9. Stochastic terms
+   Original Verilog-A uses $rdist_normal and $rdist_uniform.
+   OpenVAF on this host does not implement those functions.
+   The adapted copy sets the thermal-noise samples to zero.
+   MATLAB stochastic.m draws Gaussian samples. NON=0 in the reference runs used here.
+
+10. What this audit does not establish
+    Tong 2025 printed RL 336 kOhm, RH 992 kOhm, TMR 200 percent.
+    (992-336)/336 = 195.2 percent.
+    Tong 252 ps, 22.2 pJ and 84.8 um^2 need the 2025 card and the VSDC netlist.
