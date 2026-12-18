@@ -14,6 +14,9 @@
 //   R_SOT_FL_DL is a model parameter, default 0.83, matching the 2019 Verilog-A
 //   assignment. The MATLAB Sw.m reference sets that ratio to 0. The original
 //   Verilog-A file is not modified.
+//   Transient R_MTJ, V_MTJ and I_MTJ are recomputed from the live theta node.
+//   A real read before a later assignment returns the initial_step value on this
+//   OpenVAF build, so the stamp must not use the R_MTJ left by initial_step.
 //Title: Compact model of Spin-Transfer-Torque(STT)-driven Perpendicular Magnetic Anistropy (PMA) MTJ with Spin-Hall assistance
 //Version: Beta.1.0
 //Date:25 April 2019
@@ -145,7 +148,9 @@ real I_SOT_C;
 real V3_C1;      
 real V3_C2;     
 real ix;         
-real Id;           
+real Id;
+real drive;
+real mz_live;
 
 integer seed;             
 
@@ -280,6 +285,40 @@ if (analysis("dc"))begin
     I_MTJ = (4*V(T1)-2*V(T2)-2*V(T3))/(4*R_MTJ+R_W);
     V(Tmz) <+ R_MTJ ;
    
+end
+
+// Transient constitutive coupling. The assignments above read R_MTJ before the
+// resistance is updated from mz. On this OpenVAF build that read returns the
+// initial_step resistance, so the terminal current would ignore the switching
+// state. Recompute resistance from the live angle node, then refresh V_MTJ,
+// I_MTJ, J_STT and the VCMA field before the LLG rates and the current stamp.
+// DC keeps the 2019 operating-point resistance path above.
+if (!(analysis("dc"))) begin
+   mz_live = cos(V(Ttheta));
+   drive = 4*V(T1)-2*V(T2)-2*V(T3);
+   R_MTJ = Rp;
+   V_MTJ = R_MTJ*drive/(4*R_MTJ+R_W);
+   R_MTJ = Rp*(1+V_MTJ*V_MTJ/(Vh*Vh)+TMRreal)/(1+V_MTJ*V_MTJ/(Vh*Vh)+0.5*(1+mz_live)*TMRreal);
+   V_MTJ = R_MTJ*drive/(4*R_MTJ+R_W);
+   R_MTJ = Rp*(1+V_MTJ*V_MTJ/(Vh*Vh)+TMRreal)/(1+V_MTJ*V_MTJ/(Vh*Vh)+0.5*(1+mz_live)*TMRreal);
+   V_MTJ = R_MTJ*drive/(4*R_MTJ+R_W);
+   R_MTJ = Rp*(1+V_MTJ*V_MTJ/(Vh*Vh)+TMRreal)/(1+V_MTJ*V_MTJ/(Vh*Vh)+0.5*(1+mz_live)*TMRreal);
+   V_MTJ = R_MTJ*drive/(4*R_MTJ+R_W);
+   R_MTJ = Rp*(1+V_MTJ*V_MTJ/(Vh*Vh)+TMRreal)/(1+V_MTJ*V_MTJ/(Vh*Vh)+0.5*(1+mz_live)*TMRreal);
+   V_MTJ = R_MTJ*drive/(4*R_MTJ+R_W);
+   R_MTJ = Rp*(1+V_MTJ*V_MTJ/(Vh*Vh)+TMRreal)/(1+V_MTJ*V_MTJ/(Vh*Vh)+0.5*(1+mz_live)*TMRreal);
+   V_MTJ = R_MTJ*drive/(4*R_MTJ+R_W);
+   R_MTJ = Rp*(1+V_MTJ*V_MTJ/(Vh*Vh)+TMRreal)/(1+V_MTJ*V_MTJ/(Vh*Vh)+0.5*(1+mz_live)*TMRreal);
+   V_MTJ = R_MTJ*drive/(4*R_MTJ+R_W);
+   R_MTJ = Rp*(1+V_MTJ*V_MTJ/(Vh*Vh)+TMRreal)/(1+V_MTJ*V_MTJ/(Vh*Vh)+0.5*(1+mz_live)*TMRreal);
+   V_MTJ = R_MTJ*drive/(4*R_MTJ+R_W);
+   R_MTJ = Rp*(1+V_MTJ*V_MTJ/(Vh*Vh)+TMRreal)/(1+V_MTJ*V_MTJ/(Vh*Vh)+0.5*(1+mz_live)*TMRreal);
+   V_MTJ = R_MTJ*drive/(4*R_MTJ+R_W);
+   I_MTJ = drive/(4*R_MTJ+R_W);
+   I_SOT = (V(T2)-V(T3))/R_W;
+   J_STT = I_MTJ/(`M_PI*r*r);
+   J_SOT = I_SOT/(d*w);
+   Heff_p = 2*Ki/(`u0*Ms*tslreal)-VNV*2*beta*V_MTJ/(`u0*Ms*tslreal*toxreal)-Nz*Ms;
 end
 
 // Angles are node voltages. A real assigned in initial_step and updated later

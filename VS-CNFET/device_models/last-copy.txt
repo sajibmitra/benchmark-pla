@@ -1,65 +1,81 @@
-The field-like SOT ratio changes the magnetization trajectory during the write pulse. At 8 ns both settings finish on the same pole, and the pulse energy changes by less than 0.01 fJ. These runs are on the Zhang 2019 card.
+The transient electrical stamp now follows the live magnetization. The field-like torque comparison and the current-coupling repair are separate results, and both configurations are retained.
 
-The working tree is now `/mnt/HC_Volume_105482360/Data/eda/IEEEAccess2026-RPLA/benchmark-pla/VS-CNFET/device_models/VGSOT-MTJ/`. `original/veriloga.va` still assigns `R_SOT_FL_DL = 0.83`. The adapted copy exposes that ratio as a parameter and keeps 0.83 as the default. Experiment A used 0, matching MATLAB `Sw.m` and the manual CDF default. Experiment B used 0.83, matching the original Verilog-A. The manual Main_1 and Main_2 paragraphs also say 0.83, so the manual itself uses both values.
+Coupling repair
 
-┌───────┬─────┬───────┬───────┬───────┬───────┬──────┬──────┬──────┬─────┐
-│ Case  │ Exp │ mz 2  │ mz 4  │ mz 5  │ mz 8  │ t to │ E_   │ E_   │ E_  │
-│       │     │ ns    │ ns    │ ns    │ ns    │ ±0.9 │ sour │ stri │ MTJ │
-│       │     │       │       │       │       │ 9    │ ce   │ p    │     │
-├───────┼─────┼───────┼───────┼───────┼───────┼──────┼──────┼──────┼─────┤
-│ Main_ │ A,  │ +0.06 │ +0.94 │ +0.99 │ +0.99 │ 4.44 │ 23.4 │ 17.9 │ 5.7 │
-│ 1     │ 0   │ 96    │ 96    │ 71    │ 96    │ 4    │ 17   │ 75   │ 29  │
-│ AP→P  │     │       │       │       │       │ ns   │ fJ   │ fJ   │ fJ  │
-├───────┼─────┼───────┼───────┼───────┼───────┼──────┼──────┼──────┼─────┤
-│ Main_ │ B,  │ +0.06 │ +0.95 │ +0.99 │ +0.99 │ 4.41 │ 23.4 │ 17.9 │ 5.7 │
-│ 1     │ 0.8 │ 86    │ 80    │ 86    │ 96    │ 5    │ 20   │ 77   │ 30  │
-│ AP→P  │ 3   │       │       │       │       │ ns   │ fJ   │ fJ   │ fJ  │
-├───────┼─────┼───────┼───────┼───────┼───────┼──────┼──────┼──────┼─────┤
-│ Main_ │ A,  │ +0.06 │ +0.94 │ +0.99 │ +0.99 │ 4.52 │ 20.0 │ 20.0 │ 0   │
-│ 2     │ 0   │ 59    │ 92    │ 71    │ 96    │ 2    │ 64   │ 64   │     │
-│ AP→P  │     │       │       │       │       │ ns   │ fJ   │ fJ   │     │
-├───────┼─────┼───────┼───────┼───────┼───────┼──────┼──────┼──────┼─────┤
-│ Main_ │ B,  │ +0.02 │ +0.95 │ +0.99 │ +0.99 │ 4.51 │ 20.0 │ 20.0 │ 0   │
-│ 2     │ 0.8 │ 90    │ 06    │ 70    │ 96    │ 7    │ 63   │ 63   │     │
-│ AP→P  │ 3   │       │       │       │       │ ns   │ fJ   │ fJ   │     │
-├───────┼─────┼───────┼───────┼───────┼───────┼──────┼──────┼──────┼─────┤
-│ P→AP, │ A,  │ −0.06 │ −0.95 │ −0.99 │ −0.99 │ 4.43 │ 21.3 │ 17.9 │ 3.1 │
-│ V3=−0 │ 0   │ 96    │ 13    │ 75    │ 96    │ 7    │ 07   │ 77   │ 72  │
-│ .1    │     │       │       │       │       │ ns   │ fJ   │ fJ   │ fJ  │
-│ V     │     │       │       │       │       │      │      │      │     │
-├───────┼─────┼───────┼───────┼───────┼───────┼──────┼──────┼──────┼─────┤
-│ P→AP, │ B,  │ −0.08 │ −0.96 │ −0.99 │ −0.99 │ 4.38 │ 21.3 │ 17.9 │ 3.1 │
-│ V3=−0 │ 0.8 │ 01    │ 84    │ 96    │ 96    │ 4    │ 10   │ 79   │ 72  │
-│ .1    │ 3   │       │       │       │       │ ns   │ fJ   │ fJ   │ fJ  │
-│ V     │     │       │       │       │       │      │      │      │     │
-└───────┴─────┴───────┴───────┴───────┴───────┴──────┴──────┴──────┴─────┘
+The adapted copy was computing `V_MTJ` and `I_MTJ` from an `R_MTJ` that OpenVAF still held at the `initial_step` value. It now recomputes resistance from `cos(V(Ttheta))`, then updates the divider voltage, current, and VCMA field before the LLG rates and the terminal stamp. `original/veriloga.va` is unchanged. DC still uses the 2019 operating-point path, and the 50 mV high-resistance read remains 658812.4 Ω.
 
-Largest magnetization differences:
+The stamped current was checked against the divider current from the recorded `mz` and terminal voltages. On the steady pulse they agree to about 1 pA, consistent with `rshunt=1e12`.
 
-• Main_1: max `|mz_A − mz_B| = 0.395` at 0.140 ns
-• Main_2: `0.544` at 0.212 ns
-• P→AP: `0.350` at 0.137 ns
-• Opposite polarity from PAP=1: `0.468` at 0.175 ns. Both ratios return to mz = −0.9996.
+┌─────────┬───────┬─────────┬──────────┬──────────┬───────┐
+│ Trace   │ time  │ mz      │ measured │ expected │ R     │
+│         │       │         │ I(T1)    │ I(T1)    │       │
+├─────────┼───────┼─────────┼──────────┼──────────┼───────┤
+│ Main_1, │ 0.400 │ +0.0200 │ 2.616808 │ 2.616807 │ 36276 │
+│ ratio   │ ns    │         │ µA       │ µA       │ 0     │
+│ 0.83    │       │         │          │          │ Ω     │
+├─────────┼───────┼─────────┼──────────┼──────────┼───────┤
+│ Main_1, │ 1.000 │ +0.0687 │ 2.629256 │ 2.629255 │ 36104 │
+│ ratio   │ ns    │         │ µA       │ µA       │ 1     │
+│ 0.83    │       │         │          │          │ Ω     │
+├─────────┼───────┼─────────┼──────────┼──────────┼───────┤
+│ P→AP,   │ 1.000 │ −0.0799 │ 2.902120 │ 2.902119 │ 36152 │
+│ ratio   │ ns    │         │ µA       │ µA       │ 7     │
+│ 0.83    │       │         │          │          │ Ω     │
+└─────────┴───────┴─────────┴──────────┴──────────┴───────┘
 
-The stricter retention test requires the first `|mz| ≥ 0.99` after the 2 ns pulse, then every later sample to stay past that threshold. After the pulse, V1, V2, and V3 stayed within 0.1 mV of 0.
+Before the repair, that Main_1 current stayed at 2.866138 µA while `mz` changed. The frozen-current traces are in `results/pre_correction_baseline/`.
 
-• Main_1 B and P→AP B pass that test.
-• Main_1 A first reaches +0.99, then dips to +0.98983 for 20 ps, then stays above +0.99 and ends at +0.9996.
-• Both Main_2 traces dip just below +0.99 after the first crossing, to +0.98938 for A and +0.98963 for B, then recover to +0.9996.
-• P→AP A dips to −0.98988, then recovers.
+The constitutive divider voltage is still distinct from the stamped branch voltage. At 1 ns on Main_1, `V_MTJ = 0.949269 V` and `V(T1)−V(Tx) = 1.000000 V`. The stamp forces the divider current into `T1–Tx`, and `Tx` is the strip midpoint. Constitutive MTJ energy is `V_MTJ * I_MTJ`. The branch integral is reported separately.
 
-`E_source` is the three-terminal source integral. The ngspice sign check holds: power into the circuit is `v*(−i)`. `E_strip` is `(V2−V3)^2/R_W` with `R_W = 1112 Ω`. `E_MTJ` is the stamped branch integral `(V(T1)−V(Tx))*I(T1)`. Source power equals the stamped MTJ branch plus the two strip halves. The ideal strip formula differs slightly from those half-strip dissipations when MTJ current is nonzero. `E_macro` is undefined until a macro netlist exists. The 23.42 fJ Main_1 number is the device pulse energy.
+Energy after the repair
 
-The equation audit found a separate OpenVAF problem. On this host, a real that is read before it is assigned again returns the `initial_step` value. The adapted copy computes `V_MTJ` and `I_MTJ` from `R_MTJ` before the transient update of `R_MTJ` from mz. On Main_1, `i(V1)` stays at −2.866 µA from 1 ps to 2 ns while mz moves from −0.998 to +0.069. That current matches the initial-step resistance, 331179 Ω. DC resistance reads are unaffected, because the DC block reassigns `R_MTJ` before the stamp. The A/B comparison above was run on this current adapted model.
+┌────────────┬────────┬────────┬────────────────┬─────────┐
+│ Case       │ E_     │ E_     │ E_MTJ          │ E_MTJ   │
+│            │ source │ strip  │ constitutive   │ branch  │
+├────────────┼────────┼────────┼────────────────┼─────────┤
+│ Main_1,    │ 22.936 │ 17.976 │ 4.956 fJ       │ 5.221   │
+│ ratio 0    │ fJ     │ fJ     │                │ fJ      │
+├────────────┼────────┼────────┼────────────────┼─────────┤
+│ Main_1,    │ 22.917 │ 17.977 │ 4.936 fJ       │ 5.199   │
+│ ratio 0.83 │ fJ     │ fJ     │                │ fJ      │
+├────────────┼────────┼────────┼────────────────┼─────────┤
+│ Main_2,    │ 20.063 │ 20.063 │ 0              │ 0       │
+│ ratio 0.83 │ fJ     │ fJ     │                │         │
+├────────────┼────────┼────────┼────────────────┼─────────┤
+│ P→AP,      │ 24.128 │ 17.979 │ 6.144 fJ       │ 5.856   │
+│ ratio 0.83 │ fJ     │ fJ     │                │ fJ      │
+└────────────┴────────┴────────┴────────────────┴─────────┘
 
-The constitutive divider voltage is also distinct from the stamped branch voltage. At 1 ns on Main_1 B, the divider gives `V_MTJ = 0.949 V`, while `V(T1)−V(Tx) = 1.000 V`.
+The pre-correction Main_1 source energy was 23.420 fJ. `E_strip` remains `(V2−V3)^2/R_W`. These are device pulse energies. `E_macro` is undefined until a macro netlist exists.
 
-Files written:
+Field-like comparison after the repair
 
-• `results/sot_fl_comparison.txt`
-• `results/equation_audit.txt`
-• `results/fl_*_mz.svg`
-• `scripts/compare_sot_fl.py`
-• updated `scripts/validate_zhang_device.py`
+The large trajectory differences remain. Both ratios still finish on the same pole at 8 ns.
 
-Stochastic `$rdist_*` switching is still unavailable. Tong’s 336 kΩ / 992 kΩ / 200% card, 252 ps, and 22.2 pJ were not targeted.
+┌────────┬────────────────┬─────────────────┬─────────────┐
+│ Case   │ ratio 0, t to  │ ratio 0.83, t   │ max |mz_A−  │
+│        │ ±0.99          │ to ±0.99        │ mz_B|       │
+├────────┼────────────────┼─────────────────┼─────────────┤
+│ Main_1 │ 4.444 ns       │ 4.415 ns        │ 0.395 at    │
+│        │                │                 │ 0.140 ns    │
+├────────┼────────────────┼─────────────────┼─────────────┤
+│ Main_2 │ 4.522 ns       │ 4.517 ns        │ 0.529 at    │
+│        │                │                 │ 0.218 ns    │
+├────────┼────────────────┼─────────────────┼─────────────┤
+│ P→AP   │ 4.437 ns       │ 4.384 ns        │ 0.349 at    │
+│        │                │                 │ 0.137 ns    │
+└────────┴────────────────┴─────────────────┴─────────────┘
+
+Ratio 0 follows MATLAB `Sw.m` and the manual CDF default. Ratio 0.83 follows the original Verilog-A and the manual Main_1/Main_2 paragraphs. Neither value was discarded.
+
+Retention
+
+A brief dip below ±0.99 is now separate from the later interval that stays past the threshold through 8 ns.
+
+• Main_1 and P→AP at 0.83 stay past the threshold from the first crossing.
+• Main_1 at ratio 0 dips to +0.98983, then stays above +0.99 from 4.586 ns.
+• Both Main_2 traces dip just below +0.99, then remain past it: ratio 0 from 4.669 ns, ratio 0.83 from 4.662 ns.
+• P→AP at ratio 0 dips to −0.98988, then stays at or below −0.99 from 4.578 ns.
+• After the pulse, V1, V2, and V3 stay within 0.1 mV of 0.
+
+This remains a Zhang 2019 OpenVAF adaptation. Tong’s 336 kΩ / 992 kΩ pair, 252 ps switching, 22.2 pJ macro energy, and stochastic reliability are still separate later work.

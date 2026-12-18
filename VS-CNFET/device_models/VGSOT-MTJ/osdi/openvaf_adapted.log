@@ -1,9 +1,9 @@
 warning: unsupported compiler directive `resetall
-   --> /mnt/HC_Volume_105482360/Data/eda/IEEEAccess2026-RPLA/benchmark-pla/VS-CNFET/device_models/VGSOT-MTJ/osdi/vgsot_mtj_openvaf.va:32:1
+   --> /mnt/HC_Volume_105482360/Data/eda/IEEEAccess2026-RPLA/benchmark-pla/VS-CNFET/device_models/VGSOT-MTJ/osdi/vgsot_mtj_openvaf.va:35:1
    |
-32 | `resetall
+35 | `resetall
    | ^^^^^^^^^ directive ignored
 
 warning: `vgsot_mtj_openvaf.va` generated 1 warning
 
-Finished building vgsot_mtj_openvaf.va in 0.24s
+Finished building vgsot_mtj_openvaf.va in 0.18s

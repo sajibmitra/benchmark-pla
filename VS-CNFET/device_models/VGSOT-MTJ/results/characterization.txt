@@ -104,24 +104,29 @@ Energy boundary for the device numbers: integral of power delivered by the three
 Stochastic reliability: not measured. OpenVAF on this host does not implement
 $rdist_normal or $rdist_uniform, so NON=1 and RV=1/2 cannot run.
 
-Write success now requires the first |mz|>=0.99 after the 2 ns pulse, and every later sample to stay past that threshold. The final mz is reported separately. After the pulse, V1, V2 and V3 are checked to be within 0.1 mV of 0.
+Retention is reported in two parts. continuous means the first |mz|>=0.99 occurs after the 2 ns pulse and every later sample stays past that threshold. stable_retention means mz remains past +/-0.99 from t_stable through the end. A brief excursion below the threshold is recorded separately. After the pulse, V1, V2 and V3 are checked to be within 0.1 mV of 0.
 
-R_SOT_FL_DL comparison, Zhang card, 1 ps, 8 ns, otherwise identical stimuli.
+The adapted copy now recomputes transient R_MTJ, V_MTJ and I_MTJ from the live angle. The frozen-current results are preserved in results/pre_correction_baseline/.
+Current verification: results/coupling_verification.txt.
+
+R_SOT_FL_DL comparison after the coupling repair, Zhang card, 1 ps, 8 ns.
 A uses 0. B uses 0.83. Full table: results/sot_fl_comparison.txt.
   Main_1 AP to P:
-    A mz 2/4/5/8 ns = +0.0696 / +0.9496 / +0.9971 / +0.9996; t99=4.444 ns; max |dmz| vs B = 0.395 at 0.140 ns
-    B mz 2/4/5/8 ns = +0.0686 / +0.9580 / +0.9986 / +0.9996; t99=4.415 ns
-    E_source 23.417 fJ (A) and 23.420 fJ (B). E_strip formula 17.975 and 17.977 fJ. E_MTJ branch 5.729 and 5.730 fJ.
-    B stays at mz>=+0.99 after t99. A dips to +0.98983 for 20 ps, then stays above +0.99 and ends at +0.9996.
+    A mz 2/4/5/8 ns = +0.0696 / +0.9496 / +0.9971 / +0.9996; t99=4.444 ns; t_stable=4.586 ns
+    B mz 2/4/5/8 ns = +0.0686 / +0.9580 / +0.9986 / +0.9996; t99=4.415 ns; continuous
+    max |dmz_A-dmz_B| = 0.395 at 0.140 ns
+    E_source 22.936 fJ (A) and 22.917 fJ (B). E_strip 17.976 and 17.977 fJ.
+    constitutive E_MTJ 4.956 fJ (A) and 4.936 fJ (B).
+    A dips to +0.98983, then stays above +0.99 from 4.586 ns.
   Main_2 AP to P:
-    A mz at 2 ns = +0.0659. B mz at 2 ns = +0.0290. max |dmz| = 0.544 at 0.212 ns.
-    Both end at mz=+0.9996. Both dip just below +0.99 after first crossing it: A to +0.98938, B to +0.98963.
-    E_source = E_strip = 20.06 fJ. E_MTJ is 0 because V_MTJ is set near 0.
-  P to AP, V3=-0.1 V: both end at mz=-0.9996. B stays at mz<=-0.99 after t99. A dips to -0.98988.
+    A mz at 2 ns = +0.0659. B mz at 2 ns = +0.0290. max |dmz| = 0.529 at 0.218 ns.
+    Both end at mz=+0.9996. Both dip just below +0.99, then retain: A from 4.669 ns, B from 4.662 ns.
+    E_source = E_strip = 20.06 fJ. constitutive E_MTJ is 0.
+  P to AP, V3=-0.1 V:
+    both end at mz=-0.9996. B is continuous from 4.384 ns. A dips to -0.98988 and is stable from 4.578 ns.
+    E_source 24.107 fJ (A) and 24.128 fJ (B).
   Opposite polarity from PAP=1 returns to mz=-0.9996 for both ratios.
-The field-like ratio changes the trajectory during the pulse. It does not change the final pole at 8 ns, and it changes pulse energy by less than 0.01 fJ.
+The field-like ratio still changes the pulse trajectory after the electrical coupling repair. Both ratios reach the same final pole. The A/B pulse-energy difference remains below 0.03 fJ.
 
-Transient terminal current on the adapted model stays at the initial_step resistance.
-Main_1 i(V1) remains -2.866 uA while mz moves from -0.998 to +0.069. DC resistance reads are unaffected.
-Equation notes: results/equation_audit.txt.
 These device energies are not Tong's 22.2 pJ 4-bit MAC energy. E_macro is undefined until a macro netlist exists.
+Equation notes: results/equation_audit.txt.

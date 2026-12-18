@@ -57,24 +57,27 @@ Files compared:
      I_SOT = (V2-V3)/R_W
      R_W = rho*l/(d*w) = 1112 ohm
 
-7. OpenVAF transient resistance is frozen
+7. OpenVAF transient resistance coupling
    On this host, a Verilog-A real that is read before it is assigned again returns
-   the initial_step value. The adapted copy computes V_MTJ and I_MTJ from R_MTJ
-   before the transient assignment of R_MTJ from mz.
-   Main_1 B, V1=1 V, V3=0.1 V: i(V1) stays -2.86613768 uA from 1 ps through 2 ns,
-   while mz moves from -0.998 to +0.069.
-   That current equals the initial_step resistance 331178.6 ohm.
-   A high-resistance AP state near 2*Rp would draw about 1.434 uA.
-   DC reads are unaffected, because the DC block reassigns R_MTJ before the stamp.
-   Transient VCMA and the MTJ current therefore do not follow the switching mz
-   on the current adapted model. The A/B torque comparison was run on that model.
+   the initial_step value. Before the repair, the adapted copy computed V_MTJ and
+   I_MTJ from that stale R_MTJ. Main_1 B current then stayed at -2.86613768 uA
+   while mz moved from -0.998 to +0.069.
+   The adapted copy now recomputes R_MTJ, V_MTJ and I_MTJ from cos(V(Ttheta))
+   before the LLG rates and the current stamp. DC still uses the 2019 operating-point path.
+   After the repair, Main_1 B current follows the instantaneous resistance:
+   2.616808 uA at mz=+0.0200 and 2.629256 uA at mz=+0.0687.
+   The measured current matches the divider current to about 1 pA.
+   Verification: results/coupling_verification.txt.
+   Pre-correction traces: results/pre_correction_baseline/.
 
 8. Branch voltage is not the constitutive V_MTJ
-   At 1 ns on Main_1 B, the divider gives V_MTJ = 0.949 V from the frozen resistance.
-   The stamped branch has V(T1)-V(nmtj#Tx) = 1.000 V.
-   Source power equals the stamped branch powers to numerical precision.
-   E_MTJ reported from (V(T1)-V(Tx))*I(T1) is the stamped branch integral.
-   The constitutive product V_MTJ*I_MTJ is smaller: 5.439 fJ versus 5.730 fJ on Main_1 B.
+   At 1 ns on Main_1 B after the repair, the divider gives V_MTJ = 0.949269 V.
+   The stamped branch still has V(T1)-V(nmtj#Tx) = 1.000000 V.
+   The stamp sets the branch current to the divider current. Tx is the strip midpoint,
+   so V(T1)-V(Tx) is not the constitutive MTJ voltage.
+   Report E_MTJ from the constitutive product V_MTJ*I_MTJ, and keep the stamped
+   branch integral labeled separately.
+   After the repair, Main_1 B constitutive E_MTJ is 4.936 fJ and the branch integral is 5.199 fJ.
 
 9. Stochastic terms
    Original Verilog-A uses $rdist_normal and $rdist_uniform.

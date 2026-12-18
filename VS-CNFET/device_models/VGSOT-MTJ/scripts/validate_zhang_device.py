@@ -188,7 +188,30 @@ def metrics(rows, settle=5e-9, success_sign=1, pulse_end=PULSE_END):
     else:
         retained = bool(after) and all(s["mz"] <= -0.99 for s in after)
         mz_extreme_after = max((s["mz"] for s in after), default=None)
-    successful = t_cross is not None and t_cross >= pulse_end and retained
+    continuous = t_cross is not None and t_cross >= pulse_end and retained
+    excursion = t_cross is not None and not retained
+
+    # Eventual stable retention: the latest time from which mz stays past the
+    # threshold through the end of the trace. A brief dip is reported separately.
+    t_stable = None
+    if success_sign > 0:
+        if samples and samples[-1]["mz"] >= 0.99:
+            t_stable = samples[-1]["t"]
+            for s in reversed(samples):
+                if s["mz"] >= 0.99:
+                    t_stable = s["t"]
+                else:
+                    break
+    else:
+        if samples and samples[-1]["mz"] <= -0.99:
+            t_stable = samples[-1]["t"]
+            for s in reversed(samples):
+                if s["mz"] <= -0.99:
+                    t_stable = s["t"]
+                else:
+                    break
+    stable_retention = t_stable is not None and t_stable >= pulse_end
+    successful = continuous
 
     hold = [s for s in samples if s["t"] >= pulse_end + 2e-12]
     zero_bias = bool(hold) and all(
@@ -210,10 +233,14 @@ def metrics(rows, settle=5e-9, success_sign=1, pulse_end=PULSE_END):
         "e_pulse": e_src,
         "held": held,
         "retained": retained,
+        "continuous": continuous,
+        "excursion": excursion,
+        "t_stable": t_stable,
+        "stable_retention": stable_retention,
         "mz_extreme_after": mz_extreme_after,
         "successful": successful,
         "zero_bias": zero_bias,
-        "stable": successful,
+        "stable": stable_retention,
         "theta0": samples[0]["theta"],
         "phi0": samples[0]["phi"],
     }

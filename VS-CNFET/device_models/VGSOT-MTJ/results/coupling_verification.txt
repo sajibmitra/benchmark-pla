@@ -1,0 +1,39 @@
+Transient constitutive-current verification after the OpenVAF coupling repair.
+Zhang card. Not a Tong 2025 reproduction.
+Pre-correction frozen-current traces are in results/pre_correction_baseline/.
+
+Expected current is recomputed from the recorded mz and terminal voltages:
+  R is iterated with the transient Brinkman formula and the divider
+  I_MTJ = (4*V1-2*V2-2*V3)/(4*R+R_W)
+  R_W = 1112 ohm, Rp = 331042.28 ohm, TMR = 1, Vh = 0.5
+Measured current into T1 is -i(V1).
+
+Steady-pulse agreement is about 1 pA, consistent with .option rshunt=1e12.
+The largest biased-sample difference, about 10 pA, occurs on the 1 ps pulse edge.
+
+fl_B_main1_ap2p
+  t=0.400 ns  mz=+0.019954  i_meas=2.616808 uA  i_exp=2.616807 uA  R=362760 ohm
+  t=1.000 ns  mz=+0.068656  i_meas=2.629256 uA  i_exp=2.629255 uA  R=361041 ohm
+  Before the repair, this current stayed at 2.866138 uA while mz changed.
+
+fl_B_p2ap_v3neg
+  t=0.400 ns  mz=-0.003459  i_meas=2.921010 uA  i_exp=2.921009 uA  R=359187 ohm
+  t=1.000 ns  mz=-0.079856  i_meas=2.902120 uA  i_exp=2.902119 uA  R=361527 ohm
+
+fl_B_main2_ap2p
+  constitutive V_MTJ = 0, expected I_MTJ = 0
+  measured i(V1) = 5.282e-14 A
+
+Energy over 0 to 2 ns after the repair, constitutive MTJ term V_MTJ*I_MTJ:
+  Main_1 A  E_source=22.9355 fJ  E_strip=17.9760 fJ  E_MTJ_constitutive=4.9557 fJ  E_MTJ_branch=5.2205 fJ
+  Main_1 B  E_source=22.9165 fJ  E_strip=17.9771 fJ  E_MTJ_constitutive=4.9356 fJ  E_MTJ_branch=5.1993 fJ
+  Main_2 B  E_source=20.0632 fJ  E_strip=20.0632 fJ  E_MTJ_constitutive=0
+  P-to-AP B E_source=24.1282 fJ  E_strip=17.9794 fJ  E_MTJ_constitutive=6.1440 fJ  E_MTJ_branch=5.8560 fJ
+
+Pre-correction Main_1 B energies were E_source=23.4202 fJ and E_MTJ_branch=5.7296 fJ.
+E_strip is still (V2-V3)^2/R_W. E_macro is undefined.
+
+The constitutive divider voltage is still not equal to V(T1)-V(Tx).
+Main_1 B at 1 ns: V_MTJ=0.949269 V, V(T1)-V(Tx)=1.000000 V.
+The stamp sets I(T1,Tx) to the divider current. Tx is the strip midpoint, so the branch voltage is not the constitutive MTJ voltage.
+DC Tmz at 50 mV remains 658812.4 ohm.

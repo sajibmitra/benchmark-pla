@@ -1,0 +1,127 @@
+Spinlib VGSOT-MTJ compact model, OpenVAF/ngspice-osdi characterization
+Source: Zhang et al., IEEE Access 2020; Verilog-A Beta.1.0, 25 April 2019
+This is not Tong et al. 2025 SP-CIM silicon and not the 252 ps / 22.2 pJ / 84.8 um^2 macro.
+Default card: TMR=1 (100%), tox=1.4 nm, r=25 nm, RA=650 Ohm um^2, RV=0, NON=0.
+RP is the low-R DC Tmz reading. RAP is the high-R DC Tmz reading.
+Terminal V/I is not R_MTJ because of the three-terminal strip.
+In the transient resistance formula, mz=+1 is the low-resistance state and mz=-1 is the high-resistance state. PAP=0 starts at mz=+1. PAP=1 starts at mz=-1.
+
+R_low_ohm  3.310423e+05
+R_high_ohm 6.588124e+05
+TMR_ratio  0.990115
+TMR_percent 99.0115
+
+Tong 2025 printed card, preserved, not used as a fit target:
+  RL 3.360000e+05 ohm
+  RH 9.920000e+05 ohm
+  TMR 200.0 percent
+  (RH-RL)/RL = 1.952381  (195.24 percent)
+  Printed TMR 200% and (992-336)/336=195.2% are both left unchanged.
+
+Bias dependence: PAP=1 V3=0 high-R read, PAP=0 V3=-20 mV low-R read:
+V1_V  R_low_ohm  R_high_ohm  TMR_ratio
+0.01  3.310423e+05  6.619524e+05  0.999601
+0.05  3.310423e+05  6.588124e+05  0.990115
+0.10  3.310423e+05  6.493727e+05  0.961600
+0.20  3.310423e+05  6.164896e+05  0.862268
+0.40  3.310423e+05  5.330295e+05  0.610155
+0.60  3.310423e+05  4.668497e+05  0.410242
+0.80  3.310423e+05  4.241439e+05  0.281238
+
+Switching, default card, ESTT=0 ESOT=1 VNV=1 ENE=1 NON=0, RV=0.
+OpenVAF on this host reads a Verilog-A real as its initial_step value when that
+real is read before it is assigned again. Explicit Euler on theta and phi
+therefore used frozen initial rates. The adapted copy stores theta and phi as
+internal node voltages and integrates dtheta/dt and dphi/dt with ddt.
+R_SOT_FL_DL remains 0.83 by default, the Verilog-A value. MATLAB Sw.m sets that ratio to 0.
+The manual CDF table also lists 0, while the Main_1 and Main_2 paragraphs say 0.83.
+The adapted copy exposes R_SOT_FL_DL as a parameter. The original Verilog-A file is unchanged.
+
+Zero-bias hold, all terminals at 0, 8 ns:
+  PAP=0 mz stays between +0.9964 and +1.0000, and is +0.9996 at 8 ns
+  PAP=1 mz stays between -0.99999 and -0.9969, and is -0.9996 at 8 ns
+
+MATLAB Main_1, PAP=1, V1=1 V and V3=0.1 V from 0 to 2 ns, then all terminals 0.
+Trace: results/main1_ap2p.dat. Shape matches manual Fig. 2.2.
+  mz: 0 ns -0.9984, 0.50 ns +0.0591, 2.00 ns +0.0686, 4.00 ns +0.9580, 5.00 ns +0.9986
+  mz crosses 0 at 0.376 ns and first exceeds +0.9 at 3.636 ns
+  during the pulse mz stays near +0.07; the state finishes at +1 after the pulse is removed
+  source energy over the 2 ns pulse: 23.42 fJ
+  strip energy (V3^2/R_W)*2 ns: 17.98 fJ, R_W=1112 ohm
+
+MATLAB Main_2, PAP=1, V_MTJ about 0 and I_SOT=-95 uA from 0 to 2 ns, then zero.
+V1=0.05282 V, V3=0.10564 V, V2=0. Trace: results/main2_ap2p.dat. Shape matches manual Fig. 2.4.
+  mz: 0 ns -0.9984, 0.50 ns +0.0223, 2.00 ns +0.0290, 4.00 ns +0.9506, 5.00 ns +0.9970
+  mz crosses 0 at 0.185 ns and first exceeds +0.9 at 3.743 ns
+  source energy over the 2 ns pulse: 20.06 fJ, equal to the strip energy
+
+V1 sweep, PAP=1, V3=0.1 V for 2 ns, then zero. Every bias in this range retains mz>+0.99 at 5 ns.
+V1_V  t_zero_ns  t_mz>0.9_ns  mz_2ns  mz_5ns  E_2ns_fJ
+0.0   0.184      3.748        +0.028  +0.997  17.993
+0.2   0.201      3.738        +0.032  +0.997  18.113
+0.4   0.223      3.725        +0.037  +0.996  18.717
+0.6   0.255      3.706        +0.044  +0.996  19.802
+0.8   0.302      3.679        +0.053  +0.997  21.370
+1.0   0.376      3.636        +0.069  +0.999  23.420
+1.2   0.493      3.559        +0.096  +0.999  25.953
+Raising V1 delays the zero crossing and slightly shortens the time to mz=+0.9.
+This sweep does not contain a V1 at which the 0.1 V, 2 ns write fails.
+
+Earlier 0.4 V, 3 ns and 8 ns traces were taken while the LLG rates were frozen.
+Those traces, and the 431 fJ pulse energy recorded with them, are not retained-write results.
+
+Write success used after the later validation is mz(t_settle) past +/-0.99 and
+remaining there through the end of the zero-bias relaxation. A zero crossing
+during the pulse is not a completed write. At the end of the 2 ns pulse, Main_1
+mz is still about +0.069.
+
+Both directions, Zhang card, 2 ns pulse then zero bias to 8 ns, 1 ps maximum step:
+  AP to P, V1=1 V, V3=+0.1 V: mz stays >= +0.99 from 4.415 ns; mz(8 ns)=+0.9996; pulse energy 23.42 fJ
+  P to AP, V1=1 V, V3=-0.1 V: mz stays <= -0.99 from 4.384 ns; mz(8 ns)=-0.9996; pulse energy 21.31 fJ
+  AP to P, I_SOT=-95 uA, V_MTJ about 0: mz(8 ns)=+0.9996; pulse energy 20.06 fJ
+  P to AP, I_SOT=+95 uA, V_MTJ about 0: mz(8 ns)=-0.9997; pulse energy 20.10 fJ
+  The opposite strip polarity does not switch: V3=-0.1 V from PAP=1 returns to mz=-0.9996, and V3=+0.1 V from PAP=0 returns to mz=+0.9996.
+
+Main_1 timestep convergence, compared with the 0.5 ps run:
+  10 ps: zero crossing 0.383 ns, mz(5 ns)=+0.998591, pulse energy 23.34 fJ, largest sampled |dmz| 0.0020
+  2 ps:  zero crossing 0.377 ns, mz(5 ns)=+0.998612, pulse energy 23.41 fJ, largest sampled |dmz| 0.00056
+  1 ps:  zero crossing 0.376 ns, mz(5 ns)=+0.998607, pulse energy 23.42 fJ, largest sampled |dmz| 0.00077
+  0.5 ps: zero crossing 0.375 ns, mz(5 ns)=+0.998605, pulse energy 23.42 fJ
+  Angle nodes at t=0 for PAP=1: theta=3.084195 rad, phi=3.141593 rad, mz=cos(theta)=-0.998353.
+
+DC parameter map. Brinkman RP equals RA divided by the elliptical area pi*50 nm*50 nm/4.
+The TMR parameter sets the high/low ratio. Read bias lowers the measured ratio.
+These rows are labeled sensitivities. The default Zhang card was not replaced.
+  Zhang, 10 mV: 331.042 kOhm / 661.952 kOhm, ratio 99.96%
+  TMR=2, same RA, 10 mV: 331.042 kOhm / 992.863 kOhm, ratio 199.92%
+  RA raised so RP=336 kOhm, TMR=1, 10 mV: 336.000 kOhm / 671.866 kOhm, ratio 99.96%
+  RA for 336 kOhm and TMR=1.95238, 10 mV: 336.000 kOhm / 991.738 kOhm, ratio 195.16%
+  RA for 336 kOhm and TMR=2, 10 mV: 336.000 kOhm / 1007.732 kOhm, ratio 199.92%
+At 50 mV the same cards read lower high-state resistances. Matching 336 kOhm and 992 kOhm at one bias is not a Tong 2025 reproduction.
+
+Energy boundary for the device numbers: integral of power delivered by the three terminal sources from 0 to 2 ns. Strip energy is (V2-V3)^2/R_W over that same window, with R_W=1112 ohm. Tong's 22.2 pJ is the printed 4-bit MAC energy over 2.1 ns at 0.6 V, not one MTJ write.
+
+Stochastic reliability: not measured. OpenVAF on this host does not implement
+$rdist_normal or $rdist_uniform, so NON=1 and RV=1/2 cannot run.
+
+Write success now requires the first |mz|>=0.99 after the 2 ns pulse, and every later sample to stay past that threshold. The final mz is reported separately. After the pulse, V1, V2 and V3 are checked to be within 0.1 mV of 0.
+
+R_SOT_FL_DL comparison, Zhang card, 1 ps, 8 ns, otherwise identical stimuli.
+A uses 0. B uses 0.83. Full table: results/sot_fl_comparison.txt.
+  Main_1 AP to P:
+    A mz 2/4/5/8 ns = +0.0696 / +0.9496 / +0.9971 / +0.9996; t99=4.444 ns; max |dmz| vs B = 0.395 at 0.140 ns
+    B mz 2/4/5/8 ns = +0.0686 / +0.9580 / +0.9986 / +0.9996; t99=4.415 ns
+    E_source 23.417 fJ (A) and 23.420 fJ (B). E_strip formula 17.975 and 17.977 fJ. E_MTJ branch 5.729 and 5.730 fJ.
+    B stays at mz>=+0.99 after t99. A dips to +0.98983 for 20 ps, then stays above +0.99 and ends at +0.9996.
+  Main_2 AP to P:
+    A mz at 2 ns = +0.0659. B mz at 2 ns = +0.0290. max |dmz| = 0.544 at 0.212 ns.
+    Both end at mz=+0.9996. Both dip just below +0.99 after first crossing it: A to +0.98938, B to +0.98963.
+    E_source = E_strip = 20.06 fJ. E_MTJ is 0 because V_MTJ is set near 0.
+  P to AP, V3=-0.1 V: both end at mz=-0.9996. B stays at mz<=-0.99 after t99. A dips to -0.98988.
+  Opposite polarity from PAP=1 returns to mz=-0.9996 for both ratios.
+The field-like ratio changes the trajectory during the pulse. It does not change the final pole at 8 ns, and it changes pulse energy by less than 0.01 fJ.
+
+Transient terminal current on the adapted model stays at the initial_step resistance.
+Main_1 i(V1) remains -2.866 uA while mz moves from -0.998 to +0.069. DC resistance reads are unaffected.
+Equation notes: results/equation_audit.txt.
+These device energies are not Tong's 22.2 pJ 4-bit MAC energy. E_macro is undefined until a macro netlist exists.

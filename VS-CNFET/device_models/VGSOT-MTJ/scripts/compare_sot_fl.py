@@ -82,11 +82,14 @@ def main():
     lines.append("B: R_SOT_FL_DL=0.83, original Verilog-A assignment.")
     lines.append("Stimulus, PAP, TMR, RA, step and stop time are otherwise identical.")
     lines.append("Not a Tong 2025 reproduction. E_macro is not defined for this device run.")
-    lines.append("successful requires the first |mz|>=0.99 after the 2 ns pulse and continuous retention to the end.")
+    lines.append("continuous: first |mz|>=0.99 after the 2 ns pulse, and every later sample stays past that threshold.")
+    lines.append("excursion: mz left the +/-0.99 band after the first crossing.")
+    lines.append("stable_retention: mz stays past +/-0.99 from t_stable through the end, and t_stable is after the pulse.")
+    lines.append("Pre-correction frozen-current baseline is results/pre_correction_baseline/.")
     lines.append("")
     header = (
-        "case  exp  R  mz2  mz4  mz5  mz8  t99_ns  successful  retained  zero_bias  "
-        "mz_last  mz_extreme_after  E_source_fJ  E_strip_fJ  E_MTJ_fJ"
+        "case  exp  R  mz2  mz4  mz5  mz8  t99_ns  continuous  excursion  t_stable_ns  "
+        "stable_retention  zero_bias  mz_last  mz_extreme_after  E_source_fJ  E_strip_fJ  E_MTJ_branch_fJ"
     )
     lines.append(header)
     print(header)
@@ -103,7 +106,8 @@ def main():
             line = (
                 f"{case}  {exp}  {ratio:.2f}  {m['mz_2n']:+.6f}  {m['mz_4n']:+.6f}  "
                 f"{m['mz_5n']:+.6f}  {m['mz_8n']:+.6f}  {fmt_t(m['t_99'])}  "
-                f"{m['successful']}  {m['retained']}  {m['zero_bias']}  {m['mz_last']:+.6f}  "
+                f"{m['continuous']}  {m['excursion']}  {fmt_t(m['t_stable'])}  "
+                f"{m['stable_retention']}  {m['zero_bias']}  {m['mz_last']:+.6f}  "
                 f"{m['mz_extreme_after']}  "
                 f"{m['e_source'] * 1e15:.4f}  {m['e_strip'] * 1e15:.4f}  {emtj}"
             )

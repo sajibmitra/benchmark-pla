@@ -3,37 +3,26 @@ A: R_SOT_FL_DL=0, MATLAB Sw.m and manual CDF default.
 B: R_SOT_FL_DL=0.83, original Verilog-A assignment.
 Stimulus, PAP, TMR, RA, step and stop time are otherwise identical.
 Not a Tong 2025 reproduction. E_macro is not defined for this device run.
-successful requires the first |mz|>=0.99 after the 2 ns pulse and continuous retention to the end.
+continuous: first |mz|>=0.99 after the 2 ns pulse, and every later sample stays past that threshold.
+excursion: mz left the +/-0.99 band after the first crossing.
+stable_retention: mz stays past +/-0.99 from t_stable through the end, and t_stable is after the pulse.
+Pre-correction frozen-current baseline is results/pre_correction_baseline/.
 
-case  exp  R  mz2  mz4  mz5  mz8  t99_ns  successful  retained  zero_bias  mz_last  mz_extreme_after  E_source_fJ  E_strip_fJ  E_MTJ_fJ
-main1_ap2p  A  0.00  +0.069632  +0.949646  +0.997091  +0.999639  4.4442  False  False  True  +0.999639  0.989829828  23.4173  17.9749  5.7289
-main1_ap2p  B  0.83  +0.068602  +0.957955  +0.998617  +0.999631  4.4152  True  True  True  +0.999631  0.990041307  23.4202  17.9771  5.7296
-main1_ap2p  max|mz_A-mz_B|=3.948931e-01 at 0.1396 ns  (MATLAB Main_1 voltage write, AP to P)
-main2_ap2p  A  0.00  +0.065914  +0.949235  +0.997068  +0.999648  4.5222  False  False  True  +0.999648  0.989378632  20.0639  20.0639  0.0000
-main2_ap2p  B  0.83  +0.028994  +0.950552  +0.997016  +0.999649  4.5172  False  False  True  +0.999649  0.989633762  20.0632  20.0632  0.0000
-main2_ap2p  max|mz_A-mz_B|=5.437090e-01 at 0.2119 ns  (MATLAB Main_2 current write, AP to P)
-p2ap_v3neg  A  0.00  -0.069632  -0.951250  -0.997453  -0.999637  4.4372  False  False  True  -0.999637  -0.989877662  21.3073  17.9771  3.1716
-p2ap_v3neg  B  0.83  -0.080089  -0.968426  -0.999636  -0.999630  4.3840  True  True  True  -0.999630  -0.990068492  21.3100  17.9794  3.1720
-p2ap_v3neg  max|mz_A-mz_B|=3.496231e-01 at 0.1370 ns  (voltage write, P to AP)
-ap2p_v3neg  A  0.00  -0.069632  -0.951188  -0.997438  -0.999637  none  False  False  True  -0.999637  None  24.6295  17.9794  6.3335
-ap2p_v3neg  B  0.83  -0.080030  -0.968376  -0.999634  -0.999629  none  False  False  True  -0.999629  None  24.6295  17.9794  6.3335
-ap2p_v3neg  max|mz_A-mz_B|=4.684973e-01 at 0.1750 ns  (opposite polarity from PAP=1, should not switch)
+case  exp  R  mz2  mz4  mz5  mz8  t99_ns  continuous  excursion  t_stable_ns  stable_retention  zero_bias  mz_last  mz_extreme_after  E_source_fJ  E_strip_fJ  E_MTJ_branch_fJ
+main1_ap2p  A  0.00  +0.069632  +0.949647  +0.997091  +0.999639  4.4442  False  True  4.5862  True  True  +0.999639  0.989829859  22.9355  17.9760  5.2205
+main1_ap2p  B  0.83  +0.068608  +0.957961  +0.998618  +0.999631  4.4152  True  False  4.4152  True  True  +0.999631  0.990041371  22.9165  17.9771  5.1993
+main1_ap2p  max|mz_A-mz_B|=3.949604e-01 at 0.1396 ns  (MATLAB Main_1 voltage write, AP to P)
+main2_ap2p  A  0.00  +0.065914  +0.949235  +0.997068  +0.999648  4.5222  False  True  4.6692  True  True  +0.999648  0.989378632  20.0578  20.0578  0.0000
+main2_ap2p  B  0.83  +0.028994  +0.950552  +0.997016  +0.999649  4.5172  False  True  4.6622  True  True  +0.999649  0.989633762  20.0632  20.0632  0.0000
+main2_ap2p  max|mz_A-mz_B|=5.293773e-01 at 0.2183 ns  (MATLAB Main_2 current write, AP to P)
+p2ap_v3neg  A  0.00  -0.069632  -0.951244  -0.997452  -0.999637  4.4372  False  True  4.5782  True  True  -0.999637  -0.98987752  24.1073  17.9771  5.8382
+p2ap_v3neg  B  0.83  -0.080040  -0.968384  -0.999634  -0.999629  4.3840  True  False  4.3840  True  True  -0.999629  -0.990048293  24.1282  17.9794  5.8560
+p2ap_v3neg  max|mz_A-mz_B|=3.493680e-01 at 0.1370 ns  (voltage write, P to AP)
+ap2p_v3neg  A  0.00  -0.069632  -0.951189  -0.997439  -0.999637  none  False  False  none  False  True  -0.999637  None  24.0463  17.9794  5.7780
+ap2p_v3neg  B  0.83  -0.080040  -0.968384  -0.999634  -0.999629  none  False  False  none  False  True  -0.999629  None  24.0064  17.9794  5.7400
+ap2p_v3neg  max|mz_A-mz_B|=4.685920e-01 at 0.1750 ns  (opposite polarity from PAP=1, should not switch)
 
-Retention dips below the strict +/-0.99 test, then recovery:
-  Main_1 A dips to +0.98983 for 20 ps after t99, then stays above +0.99. mz(8 ns)=+0.9996.
-  Main_1 B stays at or above +0.99004 after t99.
-  Main_2 A dips to +0.98938. Main_2 B dips to +0.98963. Both recover and end at +0.9996.
-  P-to-AP A dips to -0.98988. P-to-AP B stays at or below -0.99007.
-  Opposite polarity never reaches the written threshold and returns to the initial pole.
-
-Energy notes:
-  ngspice i(Vx) sign was checked: power delivered into the circuit is v*(-i).
-  E_source is the three-terminal source integral over 0 to 2 ns.
-  E_strip is (V2-V3)^2/R_W over that window, R_W=1112 ohm.
-  E_MTJ is the stamped branch integral (V(T1)-V(Tx))*I(T1).
-  Source power equals the stamped MTJ branch plus the two strip halves.
-  The (V2-V3)^2/R_W formula differs from the two half-strip dissipations when MTJ current is nonzero.
-  E_macro is not defined for this device run.
-  These numbers are not Tong 22.2 pJ.
-
-Audit note: on this adapted model the transient MTJ current stays at the initial_step resistance and does not follow mz. See results/equation_audit.txt.
+After the transient coupling repair, measured I(T1) follows the divider current from the instantaneous mz.
+See results/coupling_verification.txt.
+E_MTJ_branch is the stamped integral (V(T1)-V(Tx))*I(T1). The constitutive MTJ energy is V_MTJ*I_MTJ and is listed in coupling_verification.txt.
+A brief excursion below +/-0.99 is reported as excursion=True. stable_retention is the later interval that remains past the threshold through 8 ns.
