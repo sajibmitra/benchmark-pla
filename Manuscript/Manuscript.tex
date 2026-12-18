@@ -419,7 +419,7 @@ Every complete product is included in~\eqref{eq:misex1_prefix_census}. In the il
   \label{fig:rpla_grid_placement}
 \end{figure}
 
-\rev{For the reproducible example, each of the 33 product--output incidences is one CX onto a dedicated output rail. To isolate sharing, we build two Qiskit circuits using one mixed-polarity CCX per two-input AND (negative controls are part of the gate), the same 33 CXs, and the inverse AND schedule after the XOR plane. No physical target, routing, readout, or transpilation is included. Each method uses a fresh work rail for every AND it instantiates. The baseline uses a separate chain for each product. The trie reuses shared prefixes. ANDs are emitted in increasing prefix length, breaking ties lexicographically by input pattern (baseline only) and then by ordered literal tuple (input index, polarity). The XOR plane is emitted in input-pattern and output-index order. Exhaustive computational-basis checks on all 256 inputs verify the ESOP outputs and zeroed work rails for both circuits. These measurements use the same gate granularity and depth definition. They report the logical embedding rather than archived NCT transpilation or a device-level UMG/UNG realization. Figure~\ref{fig:prefix_cube_tree_F} shows the trie.}
+\rev{For the reproducible example, each of the 33 product--output incidences is one CX onto a dedicated output rail. To isolate sharing, we build two Qiskit circuits using one mixed-polarity CCX per two-input AND (negative controls are part of the gate), the same 33 CXs, and the inverse AND schedule after the XOR plane. No physical target, routing, readout, or transpilation is included. Each method uses a fresh work rail for every AND it instantiates. The baseline uses a separate chain for each product. The trie reuses shared prefixes. ANDs are emitted in increasing prefix length, breaking ties lexicographically by input pattern (baseline only) and then by ordered literal tuple (input index, polarity). The XOR plane is emitted in input-pattern and output-index order. Exhaustive computational-basis checks on all 256 inputs verify the ESOP outputs and zeroed work rails for both circuits. These measurements use the same gate granularity and depth definition. They report the logical embedding rather than archived NCT transpilation or a device-level UMG/UNG realization. Figure~\ref{fig:prefix_cube_tree_F} shows the trie. Table~\ref{tab:and_count_f} applies the same schedule to all 20 MCNC covers. On \texttt{misex1}, forward AND operations fall from 57 to 36.}
 
 \begin{figure*}[!tp]
   \centering
@@ -428,23 +428,14 @@ Every complete product is included in~\eqref{eq:misex1_prefix_census}. In the il
   \label{fig:prefix_cube_tree_F}
 \end{figure*}
 
-\begin{table}[!t]
-\caption{\rev{Logical Compute--XOR--Uncompute on MCNC \texttt{misex1}~\cite{yang1991mcnc}}}
+\begin{table*}[!t]
+\caption{\rev{Logical Compute--XOR--Uncompute on 20 MCNC ESOP Covers~\cite{yang1991mcnc}}}
 \label{tab:and_count_f}
 \centering\scriptsize
-\begin{tabular}{@{}lrr@{}}
-\toprule
-\rev{Metric} & \rev{\shortstack{Existing:\\NCT chains~\cite{shende2006,fazel2007esop}}} & \rev{\shortstack{Proposed:\\Prefix Cube}} \\
-\midrule
-\rev{AND operations (forward)} & \rev{57} & \rev{36} \\
-\rev{AND depth (qubit-aware)} & \rev{26} & \rev{25} \\
-\rev{Forward operations} & \rev{90} & \rev{69} \\
-\rev{Full operations, including inverse AND} & \rev{147} & \rev{105} \\
-\rev{Full circuit depth} & \rev{57} & \rev{54} \\
-\rev{Qubits} & \rev{72} & \rev{51} \\
-\bottomrule
-\end{tabular}
-\end{table}
+\setlength{\tabcolsep}{3pt}
+{\rev{\input{table_and_count_mcnc}}}
+\tablenote{\rev{AND: forward mixed-polarity CCX count. $D_{\wedge}$: qubit-aware depth of that forward AND schedule. Fwd: AND plus the output CX plane. $G$, $D$, and $Q$: full operations including the inverse AND schedule, full-circuit depth, and qubits. Both methods use one fresh work qubit per AND. The \texttt{misex1} row is the running example, with forward AND counts $57$ and $36$. $G$, $D$, and $Q$ match Table~\ref{tab:clean_esop_audit}.}}
+\end{table*}
 
 \section{\rev{Proposed Design for Quantum Circuit Resource Optimization}}
 \label{sec:same_netlist_quantum}

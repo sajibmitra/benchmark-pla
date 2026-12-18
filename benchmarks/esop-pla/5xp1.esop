@@ -1,4 +1,4 @@
-# Benchmark "/mnt/HC_Volume_105482360/Data/eda/calculate-rpla-cost/benchmarks/mcnc/Combinational/pla/All_PLAs/5xp1" written by ABC on Sat May  2 10:07:50 2026
+# Benchmark "/mnt/HC_Volume_105482360/Data/eda/IEEEAccess2026-RPLA/benchmark-pla/benchmarks/mcnc/Combinational/pla/All_PLAs/5xp1" written by ABC on Sat May  2 10:07:50 2026
 .i 7
 .o 10
 .ilb pi0 pi1 pi2 pi3 pi4 pi5 pi6

@@ -6,20 +6,28 @@ from pathlib import Path
 
 
 def repo_root() -> Path:
-    """Root of the calculate-rpla-cost repository (contains eda_hub/)."""
+    """Root of the benchmark-pla repository (contains eda_hub/)."""
     return Path(__file__).resolve().parents[1]
 
 
 def eda_root() -> Path:
     """
-    Parent Data/eda tree that hosts tools (abc, yosys, ngspice, OpenROAD, …).
+    Data/eda tree that hosts tools (abc, yosys, ngspice, OpenROAD, …).
 
-    Override with EDA_ROOT. Default: parent of calculate-rpla-cost.
+    Override with EDA_ROOT. This checkout may sit directly under Data/eda
+    or at Data/eda/IEEEAccess2026-RPLA/benchmark-pla. Walk upward until the
+    directory that contains the tool tree.
     """
     raw = os.environ.get("EDA_ROOT", "").strip()
     if raw:
         return Path(raw).expanduser().resolve()
-    return repo_root().parent.resolve()
+    here = repo_root()
+    for candidate in here.parents:
+        if (candidate / "bin").is_dir() and (
+            (candidate / "ngspice").is_dir() or (candidate / "bin" / "ngspice").exists()
+        ):
+            return candidate.resolve()
+    return here.parent.resolve()
 
 
 def benchmarks_root() -> Path:

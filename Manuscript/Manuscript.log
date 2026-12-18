@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.17)  17 DEC 2026 12:05
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.17)  18 DEC 2026 04:23
 entering extended mode
  %&-line parsing enabled.
 **Manuscript.tex
@@ -718,128 +718,126 @@ Underfull \hbox (badness 3547) in paragraph at lines 418--418
  []
 
 [4 <./fig_prefix_cube_tree.pdf>]
-<fig_review_misex1_tree.pdf, id=340, 544.9158pt x 201.6333pt>
+<fig_review_misex1_tree.pdf, id=341, 544.9158pt x 201.6333pt>
 File: fig_review_misex1_tree.pdf Graphic file (type pdf)
 <use fig_review_misex1_tree.pdf>
 Package pdftex.def Info: fig_review_misex1_tree.pdf  used on input line 426.
 (pdftex.def)             Requested size: 469.56189pt x 173.75198pt.
- [5 <./fig_review_misex1_grid.pdf>]
-Underfull \vbox (badness 5878) has occurred while \output is active []
-
+ (./table_and_count_mcnc.tex) [5 <./fig_review_misex1_grid.pdf>]
 <fig_review_misex1_heron_registers.pdf, id=425, 523.23483pt x 501.97603pt>
 File: fig_review_misex1_heron_registers.pdf Graphic file (type pdf)
 <use fig_review_misex1_heron_registers.pdf>
-Package pdftex.def Info: fig_review_misex1_heron_registers.pdf  used on input line 539.
+Package pdftex.def Info: fig_review_misex1_heron_registers.pdf  used on input line 530.
 (pdftex.def)             Requested size: 454.08252pt x 435.64328pt.
 <fig_review_misex1_heron_schedule.pdf, id=430, 249.47604pt x 210.5225pt>
 File: fig_review_misex1_heron_schedule.pdf Graphic file (type pdf)
 <use fig_review_misex1_heron_schedule.pdf>
-Package pdftex.def Info: fig_review_misex1_heron_schedule.pdf  used on input line 546.
+Package pdftex.def Info: fig_review_misex1_heron_schedule.pdf  used on input line 537.
 (pdftex.def)             Requested size: 252.0pt x 212.65494pt.
-
-Underfull \hbox (badness 2229) in paragraph at lines 563--570
+ [6 <./fig_review_misex1_tree.pdf>]
+Underfull \hbox (badness 2229) in paragraph at lines 554--561
 [][]\OT1/ptm/m/it/10 Proposition 2 (AND De-pen-dency Height): []  \OT1/ptm/m/n/10 Let $\OML/cmm/m/it/10 k \OT1/cmr/m/n/10 =
  []
 
-[6 <./fig_review_misex1_tree.pdf>] [7 <./fig_review_misex1_heron_registers.pdf>]
+[7 <./fig_review_misex1_heron_registers.pdf>] [8 <./fig_review_misex1_heron_schedule.pdf>]
 
 LaTeX Font Warning: Font shape `OT1/ptm/m/scit' undefined
-(Font)              using `OT1/ptm/m/it' instead on input line 703.
+(Font)              using `OT1/ptm/m/it' instead on input line 694.
 
-<fig_misex1_cnfet_units.pdf, id=531, 500.42638pt x 352.67758pt>
+<fig_misex1_cnfet_units.pdf, id=573, 500.42638pt x 352.67758pt>
 File: fig_misex1_cnfet_units.pdf Graphic file (type pdf)
 <use fig_misex1_cnfet_units.pdf>
-Package pdftex.def Info: fig_misex1_cnfet_units.pdf  used on input line 720.
+Package pdftex.def Info: fig_misex1_cnfet_units.pdf  used on input line 711.
 (pdftex.def)             Requested size: 252.0pt x 177.5976pt.
-<fig_misex1_dias_units.pdf, id=532, 239.17033pt x 279.82944pt>
+<fig_misex1_dias_units.pdf, id=574, 239.17033pt x 279.82944pt>
 File: fig_misex1_dias_units.pdf Graphic file (type pdf)
 <use fig_misex1_dias_units.pdf>
-Package pdftex.def Info: fig_misex1_dias_units.pdf  used on input line 721.
+Package pdftex.def Info: fig_misex1_dias_units.pdf  used on input line 712.
 (pdftex.def)             Requested size: 231.83954pt x 271.26768pt.
 LaTeX Font Info:    Font shape `OT1/pcr/m/it' in size <10> not available
-(Font)              Font shape `OT1/pcr/m/sl' tried instead on input line 726.
+(Font)              Font shape `OT1/pcr/m/sl' tried instead on input line 717.
 
-Underfull \hbox (badness 1910) in paragraph at lines 734--735
+Underfull \hbox (badness 1910) in paragraph at lines 725--726
 []\OT1/ptm/m/n/10 CNFET netlist with depth-banked sites, EXOR
  []
 
-[8 <./fig_review_misex1_heron_schedule.pdf>]
-Underfull \hbox (badness 10000) in paragraph at lines 806--813
+[9]
+Underfull \hbox (badness 10000) in paragraph at lines 797--804
 [][]\OT1/ptm/m/it/10 Proposition 4 (Ben-nett Re-al-iza-tion): []  \OT1/ptm/m/n/10 With rails
  []
 
 
-Underfull \hbox (badness 1521) in paragraph at lines 806--813
+Underfull \hbox (badness 1521) in paragraph at lines 797--804
 \OT1/cmr/m/n/10 (\OMS/cmsy/m/n/10 j\OML/cmm/m/it/10 x\OMS/cmsy/m/n/10 j\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 j\OML/cmm/m/it/10 w\OMS/cmsy/m/n/10 j\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 j\OML/cmm/m/it/10 q\OMS/cmsy/m/n/10 j\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 j\OML/cmm/m/it/10 y\OMS/cmsy/m/n/10 j\OT1/cmr/m/n/10 ) = (8\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 36\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 33\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 7)$ \OT1/ptm/m/n/10 and $\OT1/cmr/m/n/10 33$ \OT1/ptm/m/n/10 product--output
  []
 
-<fig_misex1_cnfet_macros.pdf, id=605, 513.11702pt x 476.98201pt>
+<fig_misex1_cnfet_macros.pdf, id=613, 513.11702pt x 476.98201pt>
 File: fig_misex1_cnfet_macros.pdf Graphic file (type pdf)
 <use fig_misex1_cnfet_macros.pdf>
-Package pdftex.def Info: fig_misex1_cnfet_macros.pdf  used on input line 854.
+Package pdftex.def Info: fig_misex1_cnfet_macros.pdf  used on input line 845.
 (pdftex.def)             Requested size: 464.39685pt x 431.71074pt.
+[10 <./fig_misex1_cnfet_units.pdf> <./fig_misex1_dias_units.pdf>]
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
-Underfull \vbox (badness 3895) has occurred while \output is active []
-
- [9] [10 <./fig_misex1_cnfet_units.pdf> <./fig_misex1_dias_units.pdf>] (./table_clean_esop_audit.tex) [11 <./fig_misex1_cnfet_macros.pdf>]
-<fig_review_benchmark_scatter.pdf, id=733, 517.21184pt x 188.38332pt>
+ [11 <./fig_misex1_cnfet_macros.pdf>] (./table_clean_esop_audit.tex)
+<fig_review_benchmark_scatter.pdf, id=732, 517.21184pt x 188.38332pt>
 File: fig_review_benchmark_scatter.pdf Graphic file (type pdf)
 <use fig_review_benchmark_scatter.pdf>
-Package pdftex.def Info: fig_review_benchmark_scatter.pdf  used on input line 972.
+Package pdftex.def Info: fig_review_benchmark_scatter.pdf  used on input line 963.
 (pdftex.def)             Requested size: 252.0pt x 91.78548pt.
-<fig_review_benchmark_means.pdf, id=744, 459.39583pt x 163.08882pt>
+<fig_review_benchmark_means.pdf, id=743, 459.39583pt x 163.08882pt>
 File: fig_review_benchmark_means.pdf Graphic file (type pdf)
 <use fig_review_benchmark_means.pdf>
-Package pdftex.def Info: fig_review_benchmark_means.pdf  used on input line 979.
+Package pdftex.def Info: fig_review_benchmark_means.pdf  used on input line 970.
 (pdftex.def)             Requested size: 252.0pt x 89.46022pt.
-<fig_review_benchmark_operations.pdf, id=755, 459.39583pt x 253.42632pt>
+<fig_review_benchmark_operations.pdf, id=754, 459.39583pt x 253.42632pt>
 File: fig_review_benchmark_operations.pdf Graphic file (type pdf)
 <use fig_review_benchmark_operations.pdf>
-Package pdftex.def Info: fig_review_benchmark_operations.pdf  used on input line 986.
+Package pdftex.def Info: fig_review_benchmark_operations.pdf  used on input line 977.
 (pdftex.def)             Requested size: 252.0pt x 139.01367pt.
- [12 <./fig_review_benchmark_scatter.pdf> <./fig_review_benchmark_means.pdf> <./fig_review_benchmark_operations.pdf>]
-Underfull \hbox (badness 10000) in paragraph at lines 1022--1023
+ [12 <./fig_review_benchmark_scatter.pdf> <./fig_review_benchmark_means.pdf>]
+Underfull \hbox (badness 10000) in paragraph at lines 1013--1014
 \OT1/ptm/m/n/10 The 20-cover log-i-cal means give $\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 r[]; r[]; r[]\OT1/cmr/m/n/10 ) =
  []
 
 (./table_rep20_heron_two.tex)
-<fig_table_xi_prefix_improvement.pdf, id=827, 516.4891pt x 328.58713pt>
+<fig_table_xi_prefix_improvement.pdf, id=818, 516.4891pt x 328.58713pt>
 File: fig_table_xi_prefix_improvement.pdf Graphic file (type pdf)
 <use fig_table_xi_prefix_improvement.pdf>
-Package pdftex.def Info: fig_table_xi_prefix_improvement.pdf  used on input line 1038.
+Package pdftex.def Info: fig_table_xi_prefix_improvement.pdf  used on input line 1029.
 (pdftex.def)             Requested size: 516.0pt x 328.30554pt.
  (./table_rep19_heron_hardware.tex)
-Underfull \hbox (badness 2538) in paragraph at lines 1055--1056
+Underfull \hbox (badness 2538) in paragraph at lines 1046--1047
 []\OT1/ptm/m/n/10 Table [][]XIII[][] re-ports the matched full-cover NCT and
  []
 
 
-Underfull \hbox (badness 1490) in paragraph at lines 1055--1056
+Underfull \hbox (badness 1490) in paragraph at lines 1046--1047
 \OT1/pcr/m/n/10 rd53 \OT1/ptm/m/n/10 have both full-cover re-al-iza-tions within the $\OT1/cmr/m/n/10 156$\OT1/ptm/m/n/10 -
  []
 
 
-Underfull \hbox (badness 1642) in paragraph at lines 1055--1056
+Underfull \hbox (badness 1642) in paragraph at lines 1046--1047
 \OT1/ptm/m/n/10 qubit pro-ces-sor. The \OT1/pcr/m/n/10 misex1 \OT1/ptm/m/n/10 jobs ran on 17 De-cem-
  []
 
-[13] (./table_full_cover_heron_hardware.tex)
-Underfull \vbox (badness 6364) has occurred while \output is active []
+(./table_full_cover_heron_hardware.tex) [13 <./fig_review_benchmark_operations.pdf>]
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
  (./table_cnfet_alg5_mcnc.tex)
-Underfull \vbox (badness 1067) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [14 <./fig_table_xi_prefix_improvement.pdf>]
-Overfull \hbox (0.95892pt too wide) in paragraph at lines 1142--1160
+ [14 <./fig_table_xi_prefix_improvement.pdf>] [15]
+Overfull \hbox (0.95892pt too wide) in paragraph at lines 1133--1151
  [][] 
  []
 
-[15] (./Manuscript.bbl
+(./Manuscript.bbl
 Underfull \hbox (badness 3029) in paragraph at lines 78--79
 \OT1/ptm/m/n/8 Tech. Rep., 1991, mCNC/EPFL bench-mark cir-cuits used un-der
  []
 
-
+[16]
 Underfull \hbox (badness 10000) in paragraph at lines 141--142
 []\OT1/ptm/m/n/8 ISP RAS, ``HDL bench-marks,'' [][]$https : / / github . com / ispras /
  []
@@ -854,33 +852,31 @@ Underfull \hbox (badness 2401) in paragraph at lines 153--154
 []\OT1/ptm/m/n/8 The Ngspice Project, ``ngspice, ver-sion 45.2,'' [][]$https : / / github . com /
  []
 
-[16]
+
 Underfull \hbox (badness 1881) in paragraph at lines 171--172
 []\OT1/ptm/m/n/8 S. Schip-pers, ``Xschem,'' [][]$https : / / github . com / StefanSchippers / xschem$[][],
  []
 
 )
-<sajib.png, id=1003, 321.2pt x 416.55624pt>
+<sajib.png, id=1002, 321.2pt x 416.55624pt>
 File: sajib.png Graphic file (type png)
 <use sajib.png>
-Package pdftex.def Info: sajib.png  used on input line 1170.
+Package pdftex.def Info: sajib.png  used on input line 1161.
 (pdftex.def)             Requested size: 69.65459pt x 90.33328pt.
 File: sajib.png Graphic file (type png)
 <use sajib.png>
-Package pdftex.def Info: sajib.png  used on input line 1170.
+Package pdftex.def Info: sajib.png  used on input line 1161.
 (pdftex.def)             Requested size: 69.65459pt x 90.33328pt.
-<hmhb.png, id=1006, 328.22626pt x 416.55624pt>
+<hmhb.png, id=1005, 328.22626pt x 416.55624pt>
 File: hmhb.png Graphic file (type png)
 <use hmhb.png>
-Package pdftex.def Info: hmhb.png  used on input line 1174.
+Package pdftex.def Info: hmhb.png  used on input line 1165.
 (pdftex.def)             Requested size: 71.17828pt x 90.33328pt.
 File: hmhb.png Graphic file (type png)
 <use hmhb.png>
-Package pdftex.def Info: hmhb.png  used on input line 1174.
+Package pdftex.def Info: hmhb.png  used on input line 1165.
 (pdftex.def)             Requested size: 71.17828pt x 90.33328pt.
- [17
-
- <./sajib.png> <./hmhb.png>] (./Manuscript.aux)
+ [17 <./sajib.png> <./hmhb.png>] (./Manuscript.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-12-08>
@@ -889,18 +885,18 @@ Package rerunfilecheck Info: File `Manuscript.out' has not changed.
 (rerunfilecheck)             Checksum: F56860CFDA56E31E202445963FF4F5CD;4682.
  ) 
 Here is how much of TeX's memory you used:
- 24317 strings out of 468814
- 458822 string characters out of 5450402
- 912650 words of memory out of 5000000
- 53037 multiletter control sequences out of 15000+600000
+ 24325 strings out of 468814
+ 459054 string characters out of 5450402
+ 915065 words of memory out of 5000000
+ 53042 multiletter control sequences out of 15000+600000
  676448 words of font info for 133 fonts, out of 8000000 for 9000
  41 hyphenation exceptions out of 8191
  92i,15n,94p,2379b,844s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </home/mitpanel/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></home/mitpanel/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></home/mitpanel/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></home/mitpanel/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></home/mitpanel/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></home/mitpanel/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></home/mitpanel/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></home/mitpanel/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></home/mitpanel/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></home/mitpanel/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></home/mitpanel/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></home/mitpanel/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></home/mitpanel/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></home/mitpanel/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb></home/mitpanel/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></home/mitpanel/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></home/mitpanel/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></home/mitpanel/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></home/mitpanel/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></home/mitpanel/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></home/mitpanel/.TinyTeX/texmf-dist/fonts/type1/urw/courier/ucrb8a.pfb></home/mitpanel/.TinyTeX/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></home/mitpanel/.TinyTeX/texmf-dist/fonts/type1/urw/courier/ucrro8a.pfb></home/mitpanel/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></home/mitpanel/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></home/mitpanel/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></home/mitpanel/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on Manuscript.pdf (17 pages, 1378572 bytes).
+Output written on Manuscript.pdf (17 pages, 1380027 bytes).
 PDF statistics:
- 1163 PDF objects out of 1200 (max. 8388607)
- 948 compressed objects within 10 object streams
+ 1165 PDF objects out of 1200 (max. 8388607)
+ 950 compressed objects within 10 object streams
  169 named destinations out of 1000 (max. 500000)
  275 words of extra memory for PDF output out of 10000 (max. 10000000)
 

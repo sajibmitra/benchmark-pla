@@ -1,5 +1,5 @@
 {
-  "cover": "/mnt/HC_Volume_105482360/Data/eda/calculate-rpla-cost/benchmarks/esop-pla/misex1.esop",
+  "cover": "/mnt/HC_Volume_105482360/Data/eda/IEEEAccess2026-RPLA/benchmark-pla/benchmarks/esop-pla/misex1.esop",
   "benchmark": "misex1",
   "inputs": 8,
   "outputs": 7,
@@ -2997,5 +2997,5 @@
     }
   ],
   "chain_count": 20,
-  "full_parse": "/mnt/HC_Volume_105482360/Data/eda/calculate-rpla-cost/VS-CNFET/decks/misex1_full.json"
+  "full_parse": "/mnt/HC_Volume_105482360/Data/eda/IEEEAccess2026-RPLA/benchmark-pla/VS-CNFET/decks/misex1_full.json"
 }

@@ -1,5 +1,5 @@
 {
-  "cover": "/mnt/HC_Volume_105482360/Data/eda/calculate-rpla-cost/benchmarks/esop-pla/e64.esop",
+  "cover": "/mnt/HC_Volume_105482360/Data/eda/IEEEAccess2026-RPLA/benchmark-pla/benchmarks/esop-pla/e64.esop",
   "benchmark": "e64",
   "inputs": 65,
   "outputs": 65,
@@ -21553,8 +21553,8 @@
     }
   ],
   "deck_scope": "one prefix chain chosen from the full trie",
-  "deck": "/mnt/HC_Volume_105482360/Data/eda/calculate-rpla-cost/VS-CNFET/decks/e64_prefix_chain.cir",
-  "full_parse": "/mnt/HC_Volume_105482360/Data/eda/calculate-rpla-cost/VS-CNFET/decks/e64_full.json",
+  "deck": "/mnt/HC_Volume_105482360/Data/eda/IEEEAccess2026-RPLA/benchmark-pla/VS-CNFET/decks/e64_prefix_chain.cir",
+  "full_parse": "/mnt/HC_Volume_105482360/Data/eda/IEEEAccess2026-RPLA/benchmark-pla/VS-CNFET/decks/e64_full.json",
   "osdi": "/mnt/HC_Volume_105482360/Data/eda/models/cntfet/vscnfet.osdi",
   "stimuli": [
     "x29",

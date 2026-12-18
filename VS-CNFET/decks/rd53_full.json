@@ -1,5 +1,5 @@
 {
-  "cover": "/mnt/HC_Volume_105482360/Data/eda/calculate-rpla-cost/benchmarks/esop-pla/rd53.esop",
+  "cover": "/mnt/HC_Volume_105482360/Data/eda/IEEEAccess2026-RPLA/benchmark-pla/benchmarks/esop-pla/rd53.esop",
   "benchmark": "rd53",
   "inputs": 5,
   "outputs": 3,
@@ -2375,8 +2375,8 @@
     }
   ],
   "deck_scope": "one prefix chain chosen from the full trie",
-  "deck": "/mnt/HC_Volume_105482360/Data/eda/calculate-rpla-cost/VS-CNFET/decks/rd53_prefix_chain.cir",
-  "full_parse": "/mnt/HC_Volume_105482360/Data/eda/calculate-rpla-cost/VS-CNFET/decks/rd53_full.json",
+  "deck": "/mnt/HC_Volume_105482360/Data/eda/IEEEAccess2026-RPLA/benchmark-pla/VS-CNFET/decks/rd53_prefix_chain.cir",
+  "full_parse": "/mnt/HC_Volume_105482360/Data/eda/IEEEAccess2026-RPLA/benchmark-pla/VS-CNFET/decks/rd53_full.json",
   "osdi": "/mnt/HC_Volume_105482360/Data/eda/models/cntfet/vscnfet.osdi",
   "stimuli": [
     "d",
