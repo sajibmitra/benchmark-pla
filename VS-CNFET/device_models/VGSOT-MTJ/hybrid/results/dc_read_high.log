@@ -1,0 +1,213 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * hybrid zhang vgsot-mtj + stanford vs-cnfet 1.0.1
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(t1) = 4.985148e-02
+v(t2) = 9.986332e-06
+v(t3) = 1.066778e-05
+v(tmz) = 6.588329e+05
+i(vread) = -7.56190e-08
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+	Node                                  Voltage
+	----                                  -------
+	----	-------
+	nrd#Si                           4.993761e-02
+	nrd#Di                           4.991386e-02
+	nhold2#Si                        4.226441e-06
+	nhold2#Di                        5.759891e-06
+	nhold3#Si                        5.091623e-06
+	nhold3#Di                        6.576158e-06
+	nmtj#implicit_equation_1         0.000000e+00
+	nmtj#implicit_equation_0         0.000000e+00
+	nmtj#flow(Tmz)                   -1.31767e-06
+	nmtj#Tphi                        3.141593e+00
+	nmtj#Ttheta                      3.084195e+00
+	nmtj#Tx                          8.609866e-17
+	tmz                              6.588329e+05
+	t3                               1.066778e-05
+	t2                               9.986332e-06
+	t1                               4.985148e-02
+	vw3                              1.000000e-06
+	hold23                           1.400000e+00
+	read_g                           1.400000e+00
+	vread                            5.000000e-02
+
+	Source	Current
+	------	-------
+
+	vread#branch                     -7.56190e-08
+	vrg#branch                       -1.40000e-12
+	vhold#branch                     -1.40000e-12
+	vw3#branch                       3.719657e-08
+
+ Resistor models (Simple linear resistor)
+      model                     R
+
+        rsh                     0
+     narrow                     0
+      short                     0
+        tc1                     0
+        tc2                     0
+        tce                     0
+       defw                 1e-05
+          l                 1e-05
+         kf                     0
+         af                     0
+          r                     0
+     bv_max                 1e+99
+         lf                     1
+         wf                     1
+         ef                     1
+
+ KEYWORD_model models (A simulator independent device loaded with OSDI)
+      model                   mtj
+
+      alpha                  0.05
+          p                  0.58
+        eta                  0.25
+         ki               0.00032
+         ms                625000
+     phibas                   0.4
+         vh                   0.5
+      shape                     2
+        tsl               1.1e-09
+          a                 5e-08
+          b                 5e-08
+          r               2.5e-08
+        tox               1.4e-09
+        tmr                     1
+       beta                 6e-14
+          d                 3e-09
+          l                 6e-08
+          w                 5e-08
+        pap                     1
+        non                     0
+       estt                     0
+       esot                     1
+        vnv                     1
+        ene                     1
+          t                   300
+         ra               6.5e-10
+        rho              2.78e-06
+   sim_step                 1e-12
+r_sot_fl_dl                  0.83
+         rv                     0
+    dev_tox                  0.03
+    dev_tsl                  0.03
+    dev_tmr                  0.03
+     seedin                     0
+
+ vscnfet_1_0_1 models (A simulator independent device loaded with OSDI)
+      model                   nwr                   nrd
+
+    version                  1.01                  1.01
+    fettype                     1                     1
+         lg                 1e-08                 1e-08
+         lc              1.29e-08              1.29e-08
+       lext               3.2e-09               3.2e-09
+          w                 6e-07                 6e-08
+         hg                 2e-08                 2e-08
+        tox                 3e-09                 3e-09
+        kox                    23                    23
+        kch                     1                     1
+       kspa                   7.5                   7.5
+       ksub                   3.9                   3.9
+          d               1.2e-09               1.2e-09
+          s                 2e-08                 2e-08
+       efsd                 0.258                 0.258
+        vfb                     0                     0
+     geomod                     1                     1
+      rcmod                     0                     0
+        rs0                  3300                  3300
+     sdtmod                     0                     0
+    btbtmod                     0                     0
+
+ Resistor: Simple linear resistor
+     device                  rtmz
+      model                     R
+ resistance                 1e+12
+         ac                 1e+12
+      dtemp                     0
+     bv_max                 1e+99
+      noisy                     1
+          i           6.58833e-07
+          p              0.434061
+
+ Vsource: Independent voltage source
+     device                   vw3                 vhold                   vrg
+         dc                 1e-06                   1.4                   1.4
+      acmag                     0                     0                     0
+      pulse         -         -         -
+        sin         -         -         -
+        exp         -         -         -
+        pwl         -         -         -
+       sffm         -         -         -
+         am         -         -         -
+    trnoise         -         -         -
+   trrandom         -         -         -
+    portnum                     0                     0                     0
+         z0                     0                     0                     0
+        pwr                     0                     0                     0
+       freq                     0                     0                     0
+      phase                     0                     0                     0
+          i           3.71966e-08              -1.4e-12              -1.4e-12
+          p           3.71966e-14             -1.96e-12             -1.96e-12
+
+ Vsource: Independent voltage source
+     device                 vread
+         dc                  0.05
+      acmag                     0
+      pulse         -
+        sin         -
+        exp         -
+        pwl         -
+       sffm         -
+         am         -
+    trnoise         -
+   trrandom         -
+    portnum                     0
+         z0                     0
+        pwr                     0
+       freq                     0
+      phase                     0
+          i           -7.5619e-08
+          p          -3.78095e-09
+
+ KEYWORD_model: A simulator independent device loaded with OSDI
+     device                  nmtj
+      model                   mtj
+   _mfactor                     1
+          m                     1
+
+ vscnfet_1_0_1: A simulator independent device loaded with OSDI
+     device                nhold3                nhold2                   nrd
+      model                   nwr                   nwr                   nrd
+   _mfactor                     1                     1                     1
+          m                     1                     1                     1
+
+
+Total analysis time (seconds) = 0.00410408
+
+Total elapsed time (seconds) = 0.007 
+
+Total DRAM available = 3805.688 MB.
+DRAM currently available =  183.426 MB.
+Maximum ngspice program size =  456.219 MB.
+Current ngspice program size =    9.945 MB.
+
+Shared ngspice pages =    8.449 MB.
+Text (code) pages =    5.484 MB.
+Stack = 0 bytes.
+Library pages =   58.637 MB.
+

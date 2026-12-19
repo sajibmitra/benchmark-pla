@@ -1,0 +1,51 @@
+Hybrid VGSOT-MTJ / Stanford VS-CNFET 1.0.1 cell
+Simulator: ngspice-osdi 45.2, both OSDI libraries loaded
+MTJ OSDI: /mnt/HC_Volume_105482360/Data/eda/IEEEAccess2026-RPLA/benchmark-pla/VS-CNFET/device_models/VGSOT-MTJ/osdi/vgsot_mtj.osdi
+CNTFET OSDI: /mnt/HC_Volume_105482360/Data/eda/models/cntfet/vscnfet.osdi
+MTJ card: Zhang OpenVAF adaptation, TMR=1, RA=650e-12, a=b=50 nm, R_SOT_FL_DL=0.83
+CNTFET card: Stanford VS-CNFET 1.0.1, Geomod=1, Lg=10 nm, d=1.2 nm, Rs0=3300
+T1 write/read access: n-type, W=60 nm, s=20 nm, 3 tubes, gate 1.4 V
+T2/T3 strip access: n-type, W=600 nm, s=20 nm, 30 tubes, gate 1.4 V
+p-CNTFET access is unused: attaching it to the MTJ aborted the transient on this host
+Hold bias is 1 uV. Exact 0 V on the n-CNTFET sources aborted the transient.
+This run is not Tong 2025 336/992 kohm, 252 ps, 22.2 pJ, or 84.8 um^2.
+
+DC read, 50 mV through the T1 access device
+  Low-R DC uses PAP=0 and Vw3=-20 mV, matching the Zhang DC map.
+  High-R DC uses PAP=1 and Vw3=1 uV. Tmz is the DC R_MTJ.
+  V(T1)/I_read equals R_MTJ only when the strip terminals are near 0.
+  dc_read_low PAP=0 Vw3=-0.02 V(T1)=0.049647 V V(T3)=-0.016798 V I_read=0.179968 uA V(T1)/I=275.863 kohm Tmz=331.042 kohm
+  dc_read_high PAP=1 Vw3=1e-06 V(T1)=0.049851 V V(T3)=0.000011 V I_read=0.075619 uA V(T1)/I=659.245 kohm Tmz=658.833 kohm
+
+ap2p PAP=1 Vw3=0.147 V
+  write 1 ns: mz=+0.065929 V(T1)=0.988717 V(T2)=0.023688 V(T3)=0.123490 Vstrip=0.099802
+  t99=5.3255 ns t_stable=5.4755 ns continuous=False excursion=True extreme_after_t99=0.988762512 mz(8 ns)=+0.999626
+  zero_bias=True max|Vterm| hold=9.976e-07 V
+  E_source=33.717 fJ E_strip=19.546 fJ E_MTJ_branch=5.332 fJ
+  read 9.5 ns: mz=+0.999610 V(T1)=0.049702 V I_read=0.151954 uA R_loaded=327.084 kohm
+
+p2ap PAP=0 Vw3=-0.147 V
+  write 1 ns: mz=-0.079927 V(T1)=0.986945 V(T2)=-0.023056 V(T3)=-0.123536 Vstrip=-0.100480
+  t99=5.3185 ns t_stable=5.4685 ns continuous=False excursion=True extreme_after_t99=-0.988773467 mz(8 ns)=-0.999638
+  zero_bias=True max|Vterm| hold=9.985e-07 V
+  E_source=36.124 fJ E_strip=19.810 fJ E_MTJ_branch=6.297 fJ
+  read 9.5 ns: mz=-0.999607 V(T1)=0.049847 V I_read=0.077647 uA R_loaded=641.972 kohm
+
+pap1_neg_strip PAP=1 Vw3=-0.147 V
+  write 1 ns: mz=-0.087407 V(T1)=0.986953 V(T2)=-0.023056 V(T3)=-0.123536 Vstrip=-0.100480
+  t99=5.3185 ns t_stable=5.4685 ns continuous=False excursion=True extreme_after_t99=-0.988773467 mz(8 ns)=-0.999638
+  zero_bias=True max|Vterm| hold=9.985e-07 V
+  E_source=36.012 fJ E_strip=19.810 fJ E_MTJ_branch=6.197 fJ
+  read 9.5 ns: mz=-0.999607 V(T1)=0.049847 V I_read=0.077647 uA R_loaded=641.972 kohm
+
+pap0_pos_strip PAP=0 Vw3=0.147 V
+  write 1 ns: mz=+0.064467 V(T1)=0.988718 V(T2)=0.023688 V(T3)=0.123490 Vstrip=0.099802
+  t99=5.3255 ns t_stable=5.4755 ns continuous=False excursion=True extreme_after_t99=0.988762512 mz(8 ns)=+0.999626
+  zero_bias=True max|Vterm| hold=9.976e-07 V
+  E_source=33.829 fJ E_strip=19.546 fJ E_MTJ_branch=5.450 fJ
+  read 9.5 ns: mz=+0.999610 V(T1)=0.049702 V I_read=0.151954 uA R_loaded=327.084 kohm
+
+Energy window is 0.20 ns to 2.75 ns, the hybrid write including edges.
+E_source uses Vw1 and Vw3. E_strip uses the MTJ terminal voltages and R_W=1112 ohm.
+E_MTJ_branch uses (V(T1)-V(Tx))*I(T1). Constitutive V_MTJ is not a pin voltage.
+Zhang ideal-source Main_1 B baseline remains t99=4.415 ns, E_source=22.917 fJ.

@@ -1,0 +1,39 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * hybrid zhang vgsot-mtj + stanford vs-cnfet 1.0.1
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vw1                                          0
+vw3                                          0
+write_g                                      0
+dis1                                         1
+dis23                                        1
+hold23                                       0
+vread                                    1e-06
+read_g                                       0
+t1                                 8.11169e-11
+t2                                 3.47258e-14
+t3                                 3.47258e-14
+tmz                                   0.998353
+vrg#branch                                   0
+vread#branch                      -3.83384e-14
+vhold#branch                                 0
+vdis23#branch                           -1e-12
+vdis1#branch                            -1e-12
+vwg#branch                                   0
+vw3#branch                         1.99705e-20
+vw1#branch                         3.10998e-18
+
+ Reference value :  5.57500e-10 Reference value :  1.14250e-09 Reference value :  1.73950e-09 Reference value :  2.34150e-09 Reference value :  2.93050e-09 Reference value :  3.51550e-09 Reference value :  4.09250e-09 Reference value :  4.59650e-09 Reference value :  5.11150e-09 Reference value :  5.77250e-09 Reference value :  6.36650e-09 Reference value :  6.90350e-09 Reference value :  7.46050e-09 Reference value :  7.97650e-09 Reference value :  8.52450e-09 Reference value :  9.13150e-09 Reference value :  9.73850e-09 Reference value :  1.03555e-08 Reference value :  1.10925e-08 Reference value :  1.18525e-08
+No. of Data Rows : 12047
+Note: Simulation executed from .control section 
