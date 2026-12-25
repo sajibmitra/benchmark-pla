@@ -1,0 +1,90 @@
+{
+  "timestamp_utc": "20261225T150157Z",
+  "benchmark": "misex1",
+  "nct": {
+    "timestamp_utc": "20261225T150157Z",
+    "benchmark": "misex1",
+    "method": "nct",
+    "circuit": "misex1_full_cover_nct_level2",
+    "manuscript_ref": "Full-cover Prefix-Cube / NCT Heron circuit",
+    "backend": "ibm_kingston",
+    "input_bits": 0,
+    "input_bits_bin": "00000000",
+    "expected_output_bits": 20,
+    "expected_output_bin": "0010100",
+    "shots": 256,
+    "gate_counts": {
+      "rz": 1488,
+      "sx": 1382,
+      "cz": 717,
+      "x": 188
+    },
+    "unrouted": {
+      "ops": 3775,
+      "depth": 1220,
+      "qubits": 72
+    },
+    "isa": {
+      "ops": 10939,
+      "depth": 2430,
+      "qubits": 77,
+      "max_physical_index": 129,
+      "backend_qubits": 156
+    },
+    "scope": "full",
+    "shared_prefix": "",
+    "rank_1": "",
+    "rank_2": "",
+    "pattern_1": "",
+    "pattern_2": "",
+    "dry_run": false,
+    "transpile_only": true
+  },
+  "trie": {
+    "timestamp_utc": "20261225T150157Z",
+    "benchmark": "misex1",
+    "method": "trie",
+    "circuit": "misex1_full_cover_trie_level2",
+    "manuscript_ref": "Full-cover Prefix-Cube / NCT Heron circuit",
+    "backend": "ibm_kingston",
+    "input_bits": 0,
+    "input_bits_bin": "00000000",
+    "expected_output_bits": 20,
+    "expected_output_bin": "0010100",
+    "shots": 256,
+    "gate_counts": {
+      "rz": 963,
+      "sx": 878,
+      "cz": 465,
+      "x": 110
+    },
+    "unrouted": {
+      "ops": 2416,
+      "depth": 1136,
+      "qubits": 51
+    },
+    "isa": {
+      "ops": 6973,
+      "depth": 2279,
+      "qubits": 58,
+      "max_physical_index": 90,
+      "backend_qubits": 156
+    },
+    "scope": "full",
+    "shared_prefix": "",
+    "rank_1": "",
+    "rank_2": "",
+    "pattern_1": "",
+    "pattern_2": "",
+    "dry_run": false,
+    "transpile_only": true
+  },
+  "deltas": {
+    "unrouted_g": -1359,
+    "unrouted_d": -84,
+    "unrouted_q": -21,
+    "isa_g": -3966,
+    "isa_d": -151,
+    "isa_q": -19
+  }
+}

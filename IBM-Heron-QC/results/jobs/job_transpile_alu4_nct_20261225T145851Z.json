@@ -1,0 +1,39 @@
+{
+  "timestamp_utc": "20261225T145851Z",
+  "benchmark": "alu4",
+  "method": "nct",
+  "circuit": "alu4_two_product_nct_level2",
+  "manuscript_ref": "Table XII two-product Heron hardware realization",
+  "backend": "ibm_kingston",
+  "input_bits": 0,
+  "input_bits_bin": "0000000000",
+  "expected_output_bits": 0,
+  "expected_output_bin": "00",
+  "shots": 256,
+  "gate_counts": {
+    "rz": 443,
+    "sx": 412,
+    "cz": 206,
+    "x": 60
+  },
+  "unrouted": {
+    "ops": 1121,
+    "depth": 403,
+    "qubits": 29
+  },
+  "isa": {
+    "ops": 2060,
+    "depth": 763,
+    "qubits": 30,
+    "max_physical_index": 111,
+    "backend_qubits": 156
+  },
+  "scope": "two_product",
+  "shared_prefix": 9,
+  "rank_1": 38,
+  "rank_2": 46,
+  "pattern_1": "---0-0001-0100",
+  "pattern_2": "---000001-0100",
+  "dry_run": false,
+  "transpile_only": true
+}

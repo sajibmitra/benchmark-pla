@@ -1,0 +1,90 @@
+{
+  "timestamp_utc": "20261225T150039Z",
+  "benchmark": "ibm",
+  "nct": {
+    "timestamp_utc": "20261225T150039Z",
+    "benchmark": "ibm",
+    "method": "nct",
+    "circuit": "ibm_two_product_nct_level2",
+    "manuscript_ref": "Table XII two-product Heron hardware realization",
+    "backend": "ibm_kingston",
+    "input_bits": 0,
+    "input_bits_bin": "00000000000000",
+    "expected_output_bits": 0,
+    "expected_output_bin": "00",
+    "shots": 256,
+    "gate_counts": {
+      "rz": 622,
+      "sx": 580,
+      "cz": 290,
+      "x": 86
+    },
+    "unrouted": {
+      "ops": 1578,
+      "depth": 517,
+      "qubits": 40
+    },
+    "isa": {
+      "ops": 2804,
+      "depth": 989,
+      "qubits": 44,
+      "max_physical_index": 95,
+      "backend_qubits": 156
+    },
+    "scope": "two_product",
+    "shared_prefix": 12,
+    "rank_1": 1161,
+    "rank_2": 1162,
+    "pattern_1": "1010000101----1-0-----------1-------------------",
+    "pattern_2": "1010000101----1-0-------1-----------------------",
+    "dry_run": false,
+    "transpile_only": true
+  },
+  "trie": {
+    "timestamp_utc": "20261225T150039Z",
+    "benchmark": "ibm",
+    "method": "trie",
+    "circuit": "ibm_two_product_trie_level2",
+    "manuscript_ref": "Table XII two-product Heron hardware realization",
+    "backend": "ibm_kingston",
+    "input_bits": 0,
+    "input_bits_bin": "00000000000000",
+    "expected_output_bits": 0,
+    "expected_output_bin": "00",
+    "shots": 256,
+    "gate_counts": {
+      "rz": 347,
+      "sx": 316,
+      "cz": 158,
+      "x": 42
+    },
+    "unrouted": {
+      "ops": 863,
+      "depth": 502,
+      "qubits": 29
+    },
+    "isa": {
+      "ops": 1133,
+      "depth": 739,
+      "qubits": 29,
+      "max_physical_index": 117,
+      "backend_qubits": 156
+    },
+    "scope": "two_product",
+    "shared_prefix": 12,
+    "rank_1": 1161,
+    "rank_2": 1162,
+    "pattern_1": "1010000101----1-0-----------1-------------------",
+    "pattern_2": "1010000101----1-0-------1-----------------------",
+    "dry_run": false,
+    "transpile_only": true
+  },
+  "deltas": {
+    "unrouted_g": -715,
+    "unrouted_d": -15,
+    "unrouted_q": -11,
+    "isa_g": -1671,
+    "isa_d": -250,
+    "isa_q": -15
+  }
+}

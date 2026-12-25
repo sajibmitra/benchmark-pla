@@ -1,6 +1,6 @@
 # Table XII two-product study summary
 
-Jobs: **40**  |  Paired NCT/trie comparisons: **20**
+Jobs: **116**  |  Paired NCT/trie comparisons: **58**
 
 ## Per-method jobs
 
@@ -46,6 +46,82 @@ Jobs: **40**  |  Paired NCT/trie comparisons: **20**
 | table3 | trie | ibm_kingston | 256 | True | 841/467/27 | 1031/674/27 | dcgnun5q9bcs73a9jlbg |
 | table5 | nct | ibm_kingston | 256 | True | 1911/631/48 | 3410/1146/48 | dcgnv3g51mas73dhs8s0 |
 | table5 | trie | ibm_kingston | 256 | True | 1114/624/35 | 1811/1120/35 | dcgnv5oo52fc7384alcg |
+| rd53 | nct | ibm_kingston | 256 | True | 464/212/14 | 734/344/14 | dcn8caks3rfc73bgcar0 |
+| rd53 | trie | ibm_kingston | 256 | True | 273/163/11 | 350/233/11 | dcn8h6m3bgfs73duiep0 |
+| misex1 | nct | ibm_kingston | 256 | True | 489/175/17 | 816/360/20 | dcn8hdss3rfc73bgciog |
+| misex1 | trie | ibm_kingston | 256 | True | 424/174/16 | 655/310/16 | dcn8hgks3rfc73bgcit0 |
+| f51m | nct | ibm_kingston | 256 | True | 859/326/23 | 1387/558/25 | dcn8hlcf4m3s73ckbus0 |
+| f51m | trie | ibm_kingston | 256 | True | 473/277/17 | 590/393/17 | dcn8ht4f4m3s73ckbvc0 |
+| dk17 | nct | ibm_kingston | 256 | True | 1121/403/29 | 1877/725/31 | dcn8i263bgfs73duigig |
+| dk17 | trie | ibm_kingston | 256 | True | 605/354/21 | 749/499/21 | dcn8i3u3bgfs73duigng |
+| apla | nct | ibm_kingston | 256 | True | 1121/403/29 | 1877/718/31 | dcn8i8ks3rfc73bgckdg |
+| apla | trie | ibm_kingston | 256 | True | 605/354/21 | 749/496/21 | dcn8iasf4m3s73ckc09g |
+| apex3 | nct | ibm_kingston | 256 | True | 990/365/26 | 1583/618/27 | dcn8if4s3rfc73bgckpg |
+| apex3 | trie | ibm_kingston | 256 | True | 539/316/19 | 667/440/19 | dcn8il4s3rfc73bgcl8g |
+| alu4 | nct | ibm_kingston | 256 | True | 1121/403/29 | 2060/763/30 | dcn8iq63bgfs73duii50 |
+| alu4 | trie | ibm_kingston | 256 | True | 605/354/21 | 751/496/21 | dcn8is63bgfs73duiib0 |
+| b2 | nct | ibm_kingston | 256 | True | 1383/478/35 | 2288/922/35 | dcn8j09kg2os73eqg7tg |
+| b2 | trie | ibm_kingston | 256 | True | 737/429/25 | 913/595/25 | dcn8j2cs3rfc73bgcm1g |
+| apex1 | nct | ibm_kingston | 256 | True | 1581/516/39 | 2856/1141/46 | dcn8j7cf4m3s73ckc250 |
+| apex1 | trie | ibm_kingston | 256 | True | 866/501/28 | 1099/707/28 | dcn8j9ks3rfc73bgcmfg |
+| duke2 | nct | ibm_kingston | 256 | True | 1578/517/39 | 2667/989/40 | dcn8jp9kg2os73eqg9fg |
+| duke2 | trie | ibm_kingston | 256 | True | 863/516/28 | 1089/720/28 | dcn8jre3bgfs73duikjg |
+| ibm | nct | ibm_kingston | 256 | True | 1578/517/40 | 2804/989/44 | dcn8k1pkg2os73eqg9ug |
+| ibm | trie | ibm_kingston | 256 | True | 863/502/29 | 1133/739/29 | dcn8k5m3bgfs73duil9g |
+| table3 | nct | ibm_kingston | 256 | True | 1512/517/38 | 2611/948/41 | dcn8kasf4m3s73ckc4ng |
+| table3 | trie | ibm_kingston | 256 | True | 801/468/27 | 986/643/27 | dcn8kl4f4m3s73ckc5g0 |
+| misex3c | nct | ibm_kingston | 256 | True | 1709/555/42 | 3087/1082/45 | dcn8l14s3rfc73bgcqdg |
+| misex3c | trie | ibm_kingston | 256 | True | 929/554/30 | 1169/759/30 | dcn8l3m3bgfs73duingg |
+| pdc | nct | ibm_kingston | 256 | True | 1651/555/42 | 3008/1064/44 | dcn8l7sf4m3s73ckc6p0 |
+| pdc | trie | ibm_kingston | 256 | True | 875/506/30 | 1105/701/30 | dcn8l9sf4m3s73ckc70g |
+| ryy6 | nct | ibm_kingston | 256 | True | 1647/554/40 | 2941/965/44 | dcn8ldss3rfc73bgcr9g |
+| ryy6 | trie | ibm_kingston | 256 | True | 932/553/29 | 1204/785/29 | dcn8lg4f4m3s73ckc7hg |
+| b3 | nct | ibm_kingston | 256 | True | 1913/631/48 | 3573/1157/51 | dcn8lk9kg2os73eqgdig |
+| b3 | trie | ibm_kingston | 256 | True | 1007/582/34 | 1693/1041/34 | dcn8lm9kg2os73eqgdm0 |
+| table5 | nct | ibm_kingston | 256 | True | 1911/631/48 | 3400/1145/48 | dcn8m3cs3rfc73bgcsrg |
+| table5 | trie | ibm_kingston | 256 | True | 1066/626/35 | 1791/1042/36 | dcn8meu3bgfs73duiqi0 |
+| cordic | nct | ibm_kingston | 256 | True | 2105/669/51 | 4037/1338/57 | dcn8ml9kg2os73eqgfs0 |
+| cordic | trie | ibm_kingston | 256 | True | 1130/654/36 | 1942/1208/44 | dcn8mnu3bgfs73duir40 |
+| chkn | nct | ibm_kingston | 256 | True | 2957/944/70 | 5838/2103/71 | dcn8mt4f4m3s73ckcapg |
+| chkn | trie | ibm_kingston | 256 | True | 1657/943/50 | 2964/1722/50 | dcn8mv1kg2os73eqggj0 |
+| alu4 | nct | ibm_kingston | 256 |  | 1121/403/29 | 2060/763/30 | — |
+| alu4 | trie | ibm_kingston | 256 |  | 605/354/21 | 751/496/21 | — |
+| apex1 | nct | ibm_kingston | 256 |  | 1581/516/39 | 2856/1141/46 | — |
+| apex1 | trie | ibm_kingston | 256 |  | 866/501/28 | 1099/707/28 | — |
+| apex3 | nct | ibm_kingston | 256 |  | 990/365/26 | 1583/618/27 | — |
+| apex3 | trie | ibm_kingston | 256 |  | 539/316/19 | 667/440/19 | — |
+| apla | nct | ibm_kingston | 256 |  | 1121/403/29 | 1877/718/31 | — |
+| apla | trie | ibm_kingston | 256 |  | 605/354/21 | 749/496/21 | — |
+| b2 | nct | ibm_kingston | 256 |  | 1383/478/35 | 2288/922/35 | — |
+| b2 | trie | ibm_kingston | 256 |  | 737/429/25 | 913/595/25 | — |
+| b3 | nct | ibm_kingston | 256 |  | 1913/631/48 | 3573/1157/51 | — |
+| b3 | trie | ibm_kingston | 256 |  | 1007/582/34 | 1693/1041/34 | — |
+| chkn | nct | ibm_kingston | 256 |  | 2957/944/70 | 5838/2103/71 | — |
+| chkn | trie | ibm_kingston | 256 |  | 1657/943/50 | 2964/1722/50 | — |
+| cordic | nct | ibm_kingston | 256 |  | 2105/669/51 | 4037/1338/57 | — |
+| cordic | trie | ibm_kingston | 256 |  | 1130/654/36 | 1942/1208/44 | — |
+| dk17 | nct | ibm_kingston | 256 |  | 1121/403/29 | 1877/725/31 | — |
+| dk17 | trie | ibm_kingston | 256 |  | 605/354/21 | 749/499/21 | — |
+| duke2 | nct | ibm_kingston | 256 |  | 1578/517/39 | 2667/989/40 | — |
+| duke2 | trie | ibm_kingston | 256 |  | 863/516/28 | 1089/720/28 | — |
+| f51m | nct | ibm_kingston | 256 |  | 859/326/23 | 1387/558/25 | — |
+| f51m | trie | ibm_kingston | 256 |  | 473/277/17 | 590/393/17 | — |
+| ibm | nct | ibm_kingston | 256 |  | 1578/517/40 | 2804/989/44 | — |
+| ibm | trie | ibm_kingston | 256 |  | 863/502/29 | 1133/739/29 | — |
+| misex1 | nct | ibm_kingston | 256 |  | 489/175/17 | 816/360/20 | — |
+| misex1 | trie | ibm_kingston | 256 |  | 424/174/16 | 655/310/16 | — |
+| misex3c | nct | ibm_kingston | 256 |  | 1709/555/42 | 3087/1082/45 | — |
+| misex3c | trie | ibm_kingston | 256 |  | 929/554/30 | 1169/759/30 | — |
+| pdc | nct | ibm_kingston | 256 |  | 1651/555/42 | 3008/1064/44 | — |
+| pdc | trie | ibm_kingston | 256 |  | 875/506/30 | 1105/701/30 | — |
+| rd53 | nct | ibm_kingston | 256 |  | 464/212/14 | 734/344/14 | — |
+| rd53 | trie | ibm_kingston | 256 |  | 273/163/11 | 350/233/11 | — |
+| ryy6 | nct | ibm_kingston | 256 |  | 1647/554/40 | 2941/965/44 | — |
+| ryy6 | trie | ibm_kingston | 256 |  | 932/553/29 | 1204/785/29 | — |
+| table3 | nct | ibm_kingston | 256 |  | 1512/517/38 | 2611/948/41 | — |
+| table3 | trie | ibm_kingston | 256 |  | 801/468/27 | 986/643/27 | — |
+| table5 | nct | ibm_kingston | 256 |  | 1911/631/48 | 3400/1145/48 | — |
+| table5 | trie | ibm_kingston | 256 |  | 1066/626/35 | 1791/1042/36 | — |
 
 ## Paired NCT vs trie
 
@@ -71,3 +147,41 @@ Jobs: **40**  |  Paired NCT/trie comparisons: **20**
 | ryy6 | -670 | 3 | -11 | True | True |
 | table3 | -671 | -50 | -11 | True | True |
 | table5 | -797 | -7 | -13 | True | True |
+| rd53 | -191 | -49 | -3 | True | True |
+| misex1 | -65 | -1 | -1 | True | True |
+| f51m | -386 | -49 | -6 | True | True |
+| dk17 | -516 | -49 | -8 | True | True |
+| apla | -516 | -49 | -8 | True | True |
+| apex3 | -451 | -49 | -7 | True | True |
+| alu4 | -516 | -49 | -8 | True | True |
+| b2 | -646 | -49 | -10 | True | True |
+| apex1 | -715 | -15 | -11 | True | True |
+| duke2 | -715 | -1 | -11 | True | True |
+| ibm | -715 | -15 | -11 | True | True |
+| table3 | -711 | -49 | -11 | True | True |
+| misex3c | -780 | -1 | -12 | True | True |
+| pdc | -776 | -49 | -12 | True | True |
+| ryy6 | -715 | -1 | -11 | True | True |
+| b3 | -906 | -49 | -14 | True | True |
+| table5 | -845 | -5 | -13 | True | True |
+| cordic | -975 | -15 | -15 | True | True |
+| chkn | -1300 | -1 | -20 | True | True |
+| alu4 | -516 | -49 | -8 |  |  |
+| apex1 | -715 | -15 | -11 |  |  |
+| apex3 | -451 | -49 | -7 |  |  |
+| apla | -516 | -49 | -8 |  |  |
+| b2 | -646 | -49 | -10 |  |  |
+| b3 | -906 | -49 | -14 |  |  |
+| chkn | -1300 | -1 | -20 |  |  |
+| cordic | -975 | -15 | -15 |  |  |
+| dk17 | -516 | -49 | -8 |  |  |
+| duke2 | -715 | -1 | -11 |  |  |
+| f51m | -386 | -49 | -6 |  |  |
+| ibm | -715 | -15 | -11 |  |  |
+| misex1 | -65 | -1 | -1 |  |  |
+| misex3c | -780 | -1 | -12 |  |  |
+| pdc | -776 | -49 | -12 |  |  |
+| rd53 | -191 | -49 | -3 |  |  |
+| ryy6 | -715 | -1 | -11 |  |  |
+| table3 | -711 | -49 | -11 |  |  |
+| table5 | -845 | -5 | -13 |  |  |

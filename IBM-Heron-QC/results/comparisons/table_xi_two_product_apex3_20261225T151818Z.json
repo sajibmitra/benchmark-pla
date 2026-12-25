@@ -1,0 +1,109 @@
+{
+  "timestamp_utc": "20261225T151818Z",
+  "benchmark": "apex3",
+  "nct": {
+    "timestamp_utc": "20261225T151818Z",
+    "benchmark": "apex3",
+    "method": "nct",
+    "circuit": "apex3_two_product_nct_level2",
+    "manuscript_ref": "Table XII two-product Heron hardware realization",
+    "backend": "ibm_kingston",
+    "input_bits": 0,
+    "input_bits_bin": "000000000",
+    "expected_output_bits": 0,
+    "expected_output_bin": "00",
+    "shots": 256,
+    "gate_counts": {
+      "rz": 391,
+      "sx": 364,
+      "cz": 182,
+      "x": 53
+    },
+    "unrouted": {
+      "ops": 990,
+      "depth": 365,
+      "qubits": 26
+    },
+    "isa": {
+      "ops": 1583,
+      "depth": 618,
+      "qubits": 27,
+      "max_physical_index": 111,
+      "backend_qubits": 156
+    },
+    "scope": "two_product",
+    "shared_prefix": 8,
+    "rank_1": 52,
+    "rank_2": 326,
+    "pattern_1": "----------------------------------------------00000001",
+    "pattern_2": "-----------------------------------------1----00000001",
+    "dry_run": false,
+    "transpile_only": false,
+    "job_id": "dcn8if4s3rfc73bgckpg",
+    "usage": "0",
+    "counts": {
+      "00": 221,
+      "01": 14,
+      "10": 21
+    },
+    "mode_output_bin": "00",
+    "match_expected": true
+  },
+  "trie": {
+    "timestamp_utc": "20261225T151818Z",
+    "benchmark": "apex3",
+    "method": "trie",
+    "circuit": "apex3_two_product_trie_level2",
+    "manuscript_ref": "Table XII two-product Heron hardware realization",
+    "backend": "ibm_kingston",
+    "input_bits": 0,
+    "input_bits_bin": "000000000",
+    "expected_output_bits": 0,
+    "expected_output_bin": "00",
+    "shots": 256,
+    "gate_counts": {
+      "rz": 218,
+      "sx": 196,
+      "cz": 98,
+      "x": 27
+    },
+    "unrouted": {
+      "ops": 539,
+      "depth": 316,
+      "qubits": 19
+    },
+    "isa": {
+      "ops": 667,
+      "depth": 440,
+      "qubits": 19,
+      "max_physical_index": 129,
+      "backend_qubits": 156
+    },
+    "scope": "two_product",
+    "shared_prefix": 8,
+    "rank_1": 52,
+    "rank_2": 326,
+    "pattern_1": "----------------------------------------------00000001",
+    "pattern_2": "-----------------------------------------1----00000001",
+    "dry_run": false,
+    "transpile_only": false,
+    "job_id": "dcn8il4s3rfc73bgcl8g",
+    "usage": "0",
+    "counts": {
+      "00": 220,
+      "01": 17,
+      "10": 17,
+      "11": 2
+    },
+    "mode_output_bin": "00",
+    "match_expected": true
+  },
+  "deltas": {
+    "unrouted_g": -451,
+    "unrouted_d": -49,
+    "unrouted_q": -7,
+    "isa_g": -916,
+    "isa_d": -178,
+    "isa_q": -8
+  }
+}

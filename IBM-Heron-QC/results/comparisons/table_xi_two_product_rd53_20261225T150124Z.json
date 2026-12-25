@@ -1,0 +1,90 @@
+{
+  "timestamp_utc": "20261225T150124Z",
+  "benchmark": "rd53",
+  "nct": {
+    "timestamp_utc": "20261225T150124Z",
+    "benchmark": "rd53",
+    "method": "nct",
+    "circuit": "rd53_two_product_nct_level2",
+    "manuscript_ref": "Table XII two-product Heron hardware realization",
+    "backend": "ibm_kingston",
+    "input_bits": 0,
+    "input_bits_bin": "00000",
+    "expected_output_bits": 0,
+    "expected_output_bin": "00",
+    "shots": 256,
+    "gate_counts": {
+      "rz": 184,
+      "sx": 172,
+      "cz": 86,
+      "x": 22
+    },
+    "unrouted": {
+      "ops": 464,
+      "depth": 212,
+      "qubits": 14
+    },
+    "isa": {
+      "ops": 734,
+      "depth": 344,
+      "qubits": 14,
+      "max_physical_index": 85,
+      "backend_qubits": 156
+    },
+    "scope": "two_product",
+    "shared_prefix": 4,
+    "rank_1": 8,
+    "rank_2": 17,
+    "pattern_1": "0-011",
+    "pattern_2": "01011",
+    "dry_run": false,
+    "transpile_only": true
+  },
+  "trie": {
+    "timestamp_utc": "20261225T150124Z",
+    "benchmark": "rd53",
+    "method": "trie",
+    "circuit": "rd53_two_product_trie_level2",
+    "manuscript_ref": "Table XII two-product Heron hardware realization",
+    "backend": "ibm_kingston",
+    "input_bits": 0,
+    "input_bits_bin": "00000",
+    "expected_output_bits": 0,
+    "expected_output_bin": "00",
+    "shots": 256,
+    "gate_counts": {
+      "rz": 111,
+      "sx": 100,
+      "cz": 50,
+      "x": 12
+    },
+    "unrouted": {
+      "ops": 273,
+      "depth": 163,
+      "qubits": 11
+    },
+    "isa": {
+      "ops": 350,
+      "depth": 233,
+      "qubits": 11,
+      "max_physical_index": 129,
+      "backend_qubits": 156
+    },
+    "scope": "two_product",
+    "shared_prefix": 4,
+    "rank_1": 8,
+    "rank_2": 17,
+    "pattern_1": "0-011",
+    "pattern_2": "01011",
+    "dry_run": false,
+    "transpile_only": true
+  },
+  "deltas": {
+    "unrouted_g": -191,
+    "unrouted_d": -49,
+    "unrouted_q": -3,
+    "isa_g": -384,
+    "isa_d": -111,
+    "isa_q": -3
+  }
+}

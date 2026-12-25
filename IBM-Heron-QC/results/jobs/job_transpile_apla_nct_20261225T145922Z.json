@@ -1,0 +1,39 @@
+{
+  "timestamp_utc": "20261225T145922Z",
+  "benchmark": "apla",
+  "method": "nct",
+  "circuit": "apla_two_product_nct_level2",
+  "manuscript_ref": "Table XII two-product Heron hardware realization",
+  "backend": "ibm_kingston",
+  "input_bits": 0,
+  "input_bits_bin": "0000000000",
+  "expected_output_bits": 0,
+  "expected_output_bin": "00",
+  "shots": 256,
+  "gate_counts": {
+    "rz": 443,
+    "sx": 412,
+    "cz": 206,
+    "x": 60
+  },
+  "unrouted": {
+    "ops": 1121,
+    "depth": 403,
+    "qubits": 29
+  },
+  "isa": {
+    "ops": 1877,
+    "depth": 718,
+    "qubits": 31,
+    "max_physical_index": 93,
+    "backend_qubits": 156
+  },
+  "scope": "two_product",
+  "shared_prefix": 9,
+  "rank_1": 6,
+  "rank_2": 7,
+  "pattern_1": "000000100-",
+  "pattern_2": "0000001001",
+  "dry_run": false,
+  "transpile_only": true
+}

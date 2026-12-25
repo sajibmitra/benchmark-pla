@@ -1,0 +1,47 @@
+{
+  "timestamp_utc": "20261225T151955Z",
+  "benchmark": "apex1",
+  "method": "trie",
+  "circuit": "apex1_two_product_trie_level2",
+  "manuscript_ref": "Table XII two-product Heron hardware realization",
+  "backend": "ibm_kingston",
+  "input_bits": 0,
+  "input_bits_bin": "00000000000000",
+  "expected_output_bits": 0,
+  "expected_output_bin": "0",
+  "shots": 256,
+  "gate_counts": {
+    "rz": 350,
+    "sx": 314,
+    "cz": 158,
+    "x": 44
+  },
+  "unrouted": {
+    "ops": 866,
+    "depth": 501,
+    "qubits": 28
+  },
+  "isa": {
+    "ops": 1099,
+    "depth": 707,
+    "qubits": 28,
+    "max_physical_index": 111,
+    "backend_qubits": 156
+  },
+  "scope": "two_product",
+  "shared_prefix": 12,
+  "rank_1": 21,
+  "rank_2": 22,
+  "pattern_1": "-------------------001-1----01000000-1-------",
+  "pattern_2": "-------------------001-1----010000001--------",
+  "dry_run": false,
+  "transpile_only": false,
+  "job_id": "dcn8j9ks3rfc73bgcmfg",
+  "usage": "0",
+  "counts": {
+    "0": 232,
+    "1": 24
+  },
+  "mode_output_bin": "0",
+  "match_expected": true
+}
