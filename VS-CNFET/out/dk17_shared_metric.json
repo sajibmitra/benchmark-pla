@@ -1,0 +1,75 @@
+{
+  "title": "dk17_shared",
+  "cube": "1000000011",
+  "literals": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      8,
+      1
+    ],
+    [
+      9,
+      1
+    ]
+  ],
+  "pulsed": "a",
+  "output": "pre_a_1_b_0_c_0_d_0_e_0_f_0_g_0_h_0_i_1_j_1",
+  "counts": {
+    "umg": 87,
+    "ung": 1,
+    "toffoli": 0,
+    "tb": 0,
+    "f2g": 0,
+    "inv": 0
+  },
+  "inverters": 10,
+  "devices": 4404,
+  "t_plh_ps": 488.18120000000005,
+  "t_phl_ps": 424.0461,
+  "pavg_w": 9.360545e-06,
+  "area_um2": 31.7151,
+  "wirelength_um": 100.7036,
+  "ok": true,
+  "error": null,
+  "measures": {
+    "td_inv_r": 1.642405e-08,
+    "td_inv_f": -1.551182e-08,
+    "td_same_r": 4.881812e-10,
+    "td_same_f": 4.240461e-10,
+    "pavg": 9.360545e-06,
+    "p_avg": 9.360545e-06
+  },
+  "deck": "/mnt/HC_Volume_105482360/Data/eda/IEEEAccess2026-RPLA/benchmark-pla/VS-CNFET/decks/dk17_shared.cir",
+  "elapsed_s": 345.4
+}

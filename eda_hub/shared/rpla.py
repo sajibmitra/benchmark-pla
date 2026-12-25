@@ -204,6 +204,8 @@ class RPLA:
                 snap = SimpleNamespace(
                     functions=copy.deepcopy(self.functions),
                     products=copy.deepcopy(self.products),
+                    esopFileName=getattr(self, "esopFileName", ""),
+                    totalOutputs=self.totalOutputs,
                 )
                 snap_m16 = SimpleNamespace(
                     functions=copy.deepcopy(self.functions),

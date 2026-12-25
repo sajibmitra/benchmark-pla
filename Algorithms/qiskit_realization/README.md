@@ -24,9 +24,10 @@ total operations, full depth, allocated qubits, and the number of input vectors
 checked per output-target setting.
 
 Both circuits implement `|x,0,y> -> |x,0,y xor f(x)>`. The NCT baseline
-uses an independent Toffoli chain for each product. The trie shares ordered
-prefixes via UMG and UNG macros; both methods allocate a clean work qubit per
-AND instance and apply the inverse compute schedule. They use the same output
+uses an independent Toffoli chain for each product. The proposed trie shares
+ordered prefixes and places one Toffoli at each distinct prefix; both methods
+allocate a clean work qubit per AND instance and apply the inverse compute
+schedule. They use the same output
 incidences and literal order (static occurrence frequency, except for the
 published running-example order on `misex1`). The checker simulates the
 pre-transpilation instruction schedule against the original ESOP rows,

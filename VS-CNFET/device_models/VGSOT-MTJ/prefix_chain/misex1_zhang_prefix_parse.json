@@ -1,0 +1,266 @@
+{
+  "benchmark": "misex1",
+  "shared_sites": 36,
+  "n_umg": 33,
+  "n_ung": 3,
+  "sample_prefixes": [
+    "b' c'",
+    "b' c' a'"
+  ],
+  "junctions": [
+    {
+      "prefix": "b' c'",
+      "kind": "ung",
+      "boolean": "b' AND c'",
+      "junction": "mtj_pre_b_0_c_0",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b' c",
+      "kind": "umg",
+      "boolean": "b' AND c",
+      "junction": "mtj_pre_b_0_c_1",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b' a'",
+      "kind": "ung",
+      "boolean": "b' AND a'",
+      "junction": "mtj_pre_b_0_a_0",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b c'",
+      "kind": "umg",
+      "boolean": "b AND c'",
+      "junction": "mtj_pre_b_1_c_0",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b c",
+      "kind": "umg",
+      "boolean": "b AND c",
+      "junction": "mtj_pre_b_1_c_1",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b a'",
+      "kind": "umg",
+      "boolean": "b AND a'",
+      "junction": "mtj_pre_b_1_a_0",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "c' a'",
+      "kind": "ung",
+      "boolean": "c' AND a'",
+      "junction": "mtj_pre_c_0_a_0",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "c a'",
+      "kind": "umg",
+      "boolean": "c AND a'",
+      "junction": "mtj_pre_c_1_a_0",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b' c' a'",
+      "kind": "umg",
+      "boolean": "b' AND c' AND a'",
+      "junction": "mtj_pre_b_0_c_0_a_0",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b' c' a",
+      "kind": "umg",
+      "boolean": "b' AND c' AND a",
+      "junction": "mtj_pre_b_0_c_0_a_1",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b' c a'",
+      "kind": "umg",
+      "boolean": "b' AND c AND a'",
+      "junction": "mtj_pre_b_0_c_1_a_0",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b' c a",
+      "kind": "umg",
+      "boolean": "b' AND c AND a",
+      "junction": "mtj_pre_b_0_c_1_a_1",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b' c d'",
+      "kind": "umg",
+      "boolean": "b' AND c AND d'",
+      "junction": "mtj_pre_b_0_c_1_d_0",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b' a' d'",
+      "kind": "umg",
+      "boolean": "b' AND a' AND d'",
+      "junction": "mtj_pre_b_0_a_0_d_0",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b c' a'",
+      "kind": "umg",
+      "boolean": "b AND c' AND a'",
+      "junction": "mtj_pre_b_1_c_0_a_0",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b c a'",
+      "kind": "umg",
+      "boolean": "b AND c AND a'",
+      "junction": "mtj_pre_b_1_c_1_a_0",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b a' d",
+      "kind": "umg",
+      "boolean": "b AND a' AND d",
+      "junction": "mtj_pre_b_1_a_0_d_1",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "c' a' d'",
+      "kind": "umg",
+      "boolean": "c' AND a' AND d'",
+      "junction": "mtj_pre_c_0_a_0_d_0",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "c a' d",
+      "kind": "umg",
+      "boolean": "c AND a' AND d",
+      "junction": "mtj_pre_c_1_a_0_d_1",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b' c' a' d'",
+      "kind": "umg",
+      "boolean": "b' AND c' AND a' AND d'",
+      "junction": "mtj_pre_b_0_c_0_a_0_d_0",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b' c' a d",
+      "kind": "umg",
+      "boolean": "b' AND c' AND a AND d",
+      "junction": "mtj_pre_b_0_c_0_a_1_d_1",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b' c a' d'",
+      "kind": "umg",
+      "boolean": "b' AND c AND a' AND d'",
+      "junction": "mtj_pre_b_0_c_1_a_0_d_0",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b' c a' d",
+      "kind": "umg",
+      "boolean": "b' AND c AND a' AND d",
+      "junction": "mtj_pre_b_0_c_1_a_0_d_1",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b' c a' f",
+      "kind": "umg",
+      "boolean": "b' AND c AND a' AND f",
+      "junction": "mtj_pre_b_0_c_1_a_0_f_1",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b' c a d'",
+      "kind": "umg",
+      "boolean": "b' AND c AND a AND d'",
+      "junction": "mtj_pre_b_0_c_1_a_1_d_0",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b' c d' f'",
+      "kind": "umg",
+      "boolean": "b' AND c AND d' AND f'",
+      "junction": "mtj_pre_b_0_c_1_d_0_f_0",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b' c d' f",
+      "kind": "umg",
+      "boolean": "b' AND c AND d' AND f",
+      "junction": "mtj_pre_b_0_c_1_d_0_f_1",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b c' a' d'",
+      "kind": "umg",
+      "boolean": "b AND c' AND a' AND d'",
+      "junction": "mtj_pre_b_1_c_0_a_0_d_0",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b c' a' e'",
+      "kind": "umg",
+      "boolean": "b AND c' AND a' AND e'",
+      "junction": "mtj_pre_b_1_c_0_a_0_e_0",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b c' a' e",
+      "kind": "umg",
+      "boolean": "b AND c' AND a' AND e",
+      "junction": "mtj_pre_b_1_c_0_a_0_e_1",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b c' a' h'",
+      "kind": "umg",
+      "boolean": "b AND c' AND a' AND h'",
+      "junction": "mtj_pre_b_1_c_0_a_0_h_0",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b c a' d",
+      "kind": "umg",
+      "boolean": "b AND c AND a' AND d",
+      "junction": "mtj_pre_b_1_c_1_a_0_d_1",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "c' a' d' g",
+      "kind": "umg",
+      "boolean": "c' AND a' AND d' AND g",
+      "junction": "mtj_pre_c_0_a_0_d_0_g_1",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b' c' a' d' g'",
+      "kind": "umg",
+      "boolean": "b' AND c' AND a' AND d' AND g'",
+      "junction": "mtj_pre_b_0_c_0_a_0_d_0_g_0",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b' c a' d' f'",
+      "kind": "umg",
+      "boolean": "b' AND c AND a' AND d' AND f'",
+      "junction": "mtj_pre_b_0_c_1_a_0_d_0_f_0",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    },
+    {
+      "prefix": "b c' a' d' e'",
+      "kind": "umg",
+      "boolean": "b AND c' AND a' AND d' AND e'",
+      "junction": "mtj_pre_b_1_c_0_a_0_d_0_e_0",
+      "stored_bit": "prefix Boolean, evaluated before the write"
+    }
+  ],
+  "model": "Zhang VGSOT-MTJ, one junction per prefix site",
+  "computes_prefix": false
+}

@@ -1,0 +1,346 @@
+* rd53_independent
+.title rd53_independent
+.control
+pre_osdi /mnt/HC_Volume_105482360/Data/eda/models/cntfet/vscnfet.osdi
+.endc
+.model ncnt vscnfet_1_0_1 FETtype=1 Lg=1e-08 d=1.2e-09 W=6.000000000000001e-08 s=2e-08 tox=3e-9 kox=23 Geomod=1 Rcmod=0 Rs0=3300.0 Lc=12.9e-9 Lext=3.2e-9 Hg=20e-9 kspa=7.5 Efsd=0.258 Vfb=0 SDTmod=0 BTBTmod=0
+.model pcnt vscnfet_1_0_1 FETtype=-1 Lg=1e-08 d=1.2e-09 W=6.000000000000001e-08 s=2e-08 tox=3e-9 kox=23 Geomod=1 Rcmod=0 Rs0=3300.0 Lc=12.9e-9 Lext=3.2e-9 Hg=20e-9 kspa=7.5 Efsd=0.258 Vfb=0 SDTmod=0 BTBTmod=0
+
+.subckt inv a y vdd vss
+Nnd y a vss ncnt
+Npd y a vdd pcnt
+.ends
+.subckt nand2 a b y vdd vss
+Nnd1 y a mid ncnt
+Nnd2 mid b vss ncnt
+Rbleed mid 0 1G
+Npd1 y a vdd pcnt
+Npd2 y b vdd pcnt
+.ends
+.subckt buf2 a y vdd vss
+xi1 a n1 vdd vss inv
+xi2 n1 y vdd vss inv
+.ends
+.subckt xor2 a b y vdd vss
+xn1 a b p1 vdd vss nand2
+xn2 a p1 p2 vdd vss nand2
+xn3 b p1 p3 vdd vss nand2
+xn4 p2 p3 y vdd vss nand2
+.ends
+
+* UMG(a,b,0) from the static-CMOS cell: y = a AND b. The target pin is vss.
+.subckt umg_and a b y vdd vss
+xvp a vp vdd vss buf2
+xxq b vss vq vdd vss xor2
+xinv_a a na vdd vss inv
+xn_ac na vss acn vdd vss nand2
+xinv_ac acn ac vdd vss inv
+xn_ab a b abn vdd vss nand2
+xinv_ab abn ab vdd vss inv
+xxr ac ab y vdd vss xor2
+.ends
+* UNG cell with target vss. y = NOR(a,b), the length-2 double-negative prefix.
+.subckt ung_nor a b y vdd vss
+xvp a vp vdd vss buf2
+xvq b vq vdd vss buf2
+xina a na vdd vss inv
+xinb b nb vdd vss inv
+xn_or na nb orn vdd vss nand2
+xinv_or orn vor vdd vss inv
+xxr vss vor y vdd vss xor2
+.ends
+
+* Toffoli with target 0: y = a AND b. P and Q pass the controls.
+.subckt toffoli_and a b y vdd vss
+xvp a vp vdd vss buf2
+xvq b vq vdd vss buf2
+xnab a b nab vdd vss nand2
+xinv_ab nab vab vdd vss inv
+xxr vss vab y vdd vss xor2
+Cvp vp 0 2f
+Cvq vq 0 2f
+.ends
+* TB/NMG: P=A^B, Q=B&!C ^ A&C, R=!B&C ^ A&!C.
+.subckt tb_gate a b c p q r vdd vss
+xxp a b p vdd vss xor2
+xinv_b b nb vdd vss inv
+xinv_c c nc vdd vss inv
+xn_bnc b nc bncn vdd vss nand2
+xinv_bnc bncn bnc vdd vss inv
+xn_ac a c acn vdd vss nand2
+xinv_ac acn ac vdd vss inv
+xxq bnc ac q vdd vss xor2
+xn_nbc nb c nbcn vdd vss nand2
+xinv_nbc nbcn nbc vdd vss inv
+xn_anc a nc ancn vdd vss nand2
+xinv_anc ancn anc vdd vss inv
+xxr nbc anc r vdd vss xor2
+.ends
+* Feynman double gate: P=A, Q=A^B, R=A^C.
+.subckt f2g a b c p q r vdd vss
+xbp a p vdd vss buf2
+xxq a b q vdd vss xor2
+xxr a c r vdd vss xor2
+.ends
+Vsupply vdd 0 DC 0.8
+Va a 0 DC 0.8
+Vb b 0 DC 0.8
+Vc c 0 DC 0.8
+Vd d 0 PULSE(0 0.8 5n 1n 1n 15n 50n)
+Ve e 0 DC 0.8
+xinv_a a a_n vdd 0 inv
+xinv_b b b_n vdd 0 inv
+xinv_c c c_n vdd 0 inv
+xinv_d d d_n vdd 0 inv
+xinv_e e e_n vdd 0 inv
+xind0_2 d e ind0_2 vdd 0 umg_and
+Cind0_2 ind0_2 0 2f
+xind0_3 ind0_2 c_n ind0_3 vdd 0 umg_and
+Cind0_3 ind0_3 0 2f
+xind0_4 ind0_3 b_n ind0_4 vdd 0 umg_and
+Cind0_4 ind0_4 0 2f
+xind1_2 d_n e ind1_2 vdd 0 umg_and
+Cind1_2 ind1_2 0 2f
+xind1_3 ind1_2 c ind1_3 vdd 0 umg_and
+Cind1_3 ind1_3 0 2f
+xind1_4 ind1_3 b_n ind1_4 vdd 0 umg_and
+Cind1_4 ind1_4 0 2f
+xind2_2 d e_n ind2_2 vdd 0 umg_and
+Cind2_2 ind2_2 0 2f
+xind2_3 ind2_2 c ind2_3 vdd 0 umg_and
+Cind2_3 ind2_3 0 2f
+xind2_4 ind2_3 b_n ind2_4 vdd 0 umg_and
+Cind2_4 ind2_4 0 2f
+xind3_2 d_n e ind3_2 vdd 0 umg_and
+Cind3_2 ind3_2 0 2f
+xind3_3 ind3_2 c_n ind3_3 vdd 0 umg_and
+Cind3_3 ind3_3 0 2f
+xind3_4 ind3_3 b ind3_4 vdd 0 umg_and
+Cind3_4 ind3_4 0 2f
+xind4_2 d e_n ind4_2 vdd 0 umg_and
+Cind4_2 ind4_2 0 2f
+xind4_3 ind4_2 c_n ind4_3 vdd 0 umg_and
+Cind4_3 ind4_3 0 2f
+xind4_4 ind4_3 b ind4_4 vdd 0 umg_and
+Cind4_4 ind4_4 0 2f
+xind5_2 d e ind5_2 vdd 0 ung_nor
+Cind5_2 ind5_2 0 2f
+xind5_3 ind5_2 c ind5_3 vdd 0 umg_and
+Cind5_3 ind5_3 0 2f
+xind5_4 ind5_3 b ind5_4 vdd 0 umg_and
+Cind5_4 ind5_4 0 2f
+xind6_2 d e ind6_2 vdd 0 umg_and
+Cind6_2 ind6_2 0 2f
+xind6_3 ind6_2 c ind6_3 vdd 0 umg_and
+Cind6_3 ind6_3 0 2f
+xind6_4 ind6_3 b ind6_4 vdd 0 umg_and
+Cind6_4 ind6_4 0 2f
+xind7_2 d e ind7_2 vdd 0 umg_and
+Cind7_2 ind7_2 0 2f
+xind7_3 ind7_2 c_n ind7_3 vdd 0 umg_and
+Cind7_3 ind7_3 0 2f
+xind7_4 ind7_3 a_n ind7_4 vdd 0 umg_and
+Cind7_4 ind7_4 0 2f
+xind8_2 d_n e ind8_2 vdd 0 umg_and
+Cind8_2 ind8_2 0 2f
+xind8_3 ind8_2 c ind8_3 vdd 0 umg_and
+Cind8_3 ind8_3 0 2f
+xind8_4 ind8_3 a_n ind8_4 vdd 0 umg_and
+Cind8_4 ind8_4 0 2f
+xind9_2 d e_n ind9_2 vdd 0 umg_and
+Cind9_2 ind9_2 0 2f
+xind9_3 ind9_2 c ind9_3 vdd 0 umg_and
+Cind9_3 ind9_3 0 2f
+xind9_4 ind9_3 a_n ind9_4 vdd 0 umg_and
+Cind9_4 ind9_4 0 2f
+xind10_2 d e ind10_2 vdd 0 umg_and
+Cind10_2 ind10_2 0 2f
+xind10_3 ind10_2 a_n ind10_3 vdd 0 umg_and
+Cind10_3 ind10_3 0 2f
+xind10_4 ind10_3 b_n ind10_4 vdd 0 umg_and
+Cind10_4 ind10_4 0 2f
+xind11_2 d_n e ind11_2 vdd 0 umg_and
+Cind11_2 ind11_2 0 2f
+xind11_3 ind11_2 c_n ind11_3 vdd 0 umg_and
+Cind11_3 ind11_3 0 2f
+xind11_4 ind11_3 a_n ind11_4 vdd 0 umg_and
+Cind11_4 ind11_4 0 2f
+xind11_5 ind11_4 b_n ind11_5 vdd 0 umg_and
+Cind11_5 ind11_5 0 2f
+xind12_2 d e_n ind12_2 vdd 0 umg_and
+Cind12_2 ind12_2 0 2f
+xind12_3 ind12_2 c_n ind12_3 vdd 0 umg_and
+Cind12_3 ind12_3 0 2f
+xind12_4 ind12_3 a_n ind12_4 vdd 0 umg_and
+Cind12_4 ind12_4 0 2f
+xind12_5 ind12_4 b_n ind12_5 vdd 0 umg_and
+Cind12_5 ind12_5 0 2f
+xind13_2 d e ind13_2 vdd 0 ung_nor
+Cind13_2 ind13_2 0 2f
+xind13_3 ind13_2 c ind13_3 vdd 0 umg_and
+Cind13_3 ind13_3 0 2f
+xind13_4 ind13_3 a_n ind13_4 vdd 0 umg_and
+Cind13_4 ind13_4 0 2f
+xind13_5 ind13_4 b_n ind13_5 vdd 0 umg_and
+Cind13_5 ind13_5 0 2f
+xind14_2 d e ind14_2 vdd 0 umg_and
+Cind14_2 ind14_2 0 2f
+xind14_3 ind14_2 c ind14_3 vdd 0 umg_and
+Cind14_3 ind14_3 0 2f
+xind14_4 ind14_3 a_n ind14_4 vdd 0 umg_and
+Cind14_4 ind14_4 0 2f
+xind14_5 ind14_4 b_n ind14_5 vdd 0 umg_and
+Cind14_5 ind14_5 0 2f
+xind15_2 d e ind15_2 vdd 0 ung_nor
+Cind15_2 ind15_2 0 2f
+xind15_3 ind15_2 c_n ind15_3 vdd 0 umg_and
+Cind15_3 ind15_3 0 2f
+xind15_4 ind15_3 a_n ind15_4 vdd 0 umg_and
+Cind15_4 ind15_4 0 2f
+xind15_5 ind15_4 b ind15_5 vdd 0 umg_and
+Cind15_5 ind15_5 0 2f
+xind16_2 d e ind16_2 vdd 0 umg_and
+Cind16_2 ind16_2 0 2f
+xind16_3 ind16_2 c_n ind16_3 vdd 0 umg_and
+Cind16_3 ind16_3 0 2f
+xind16_4 ind16_3 a_n ind16_4 vdd 0 umg_and
+Cind16_4 ind16_4 0 2f
+xind16_5 ind16_4 b ind16_5 vdd 0 umg_and
+Cind16_5 ind16_5 0 2f
+xind17_2 d_n e ind17_2 vdd 0 umg_and
+Cind17_2 ind17_2 0 2f
+xind17_3 ind17_2 c ind17_3 vdd 0 umg_and
+Cind17_3 ind17_3 0 2f
+xind17_4 ind17_3 a_n ind17_4 vdd 0 umg_and
+Cind17_4 ind17_4 0 2f
+xind17_5 ind17_4 b ind17_5 vdd 0 umg_and
+Cind17_5 ind17_5 0 2f
+xind18_2 d e_n ind18_2 vdd 0 umg_and
+Cind18_2 ind18_2 0 2f
+xind18_3 ind18_2 c ind18_3 vdd 0 umg_and
+Cind18_3 ind18_3 0 2f
+xind18_4 ind18_3 a_n ind18_4 vdd 0 umg_and
+Cind18_4 ind18_4 0 2f
+xind18_5 ind18_4 b ind18_5 vdd 0 umg_and
+Cind18_5 ind18_5 0 2f
+xind19_2 d_n e ind19_2 vdd 0 umg_and
+Cind19_2 ind19_2 0 2f
+xind19_3 ind19_2 c_n ind19_3 vdd 0 umg_and
+Cind19_3 ind19_3 0 2f
+xind19_4 ind19_3 a ind19_4 vdd 0 umg_and
+Cind19_4 ind19_4 0 2f
+xind20_2 d e_n ind20_2 vdd 0 umg_and
+Cind20_2 ind20_2 0 2f
+xind20_3 ind20_2 c_n ind20_3 vdd 0 umg_and
+Cind20_3 ind20_3 0 2f
+xind20_4 ind20_3 a ind20_4 vdd 0 umg_and
+Cind20_4 ind20_4 0 2f
+xind21_2 d e ind21_2 vdd 0 ung_nor
+Cind21_2 ind21_2 0 2f
+xind21_3 ind21_2 c ind21_3 vdd 0 umg_and
+Cind21_3 ind21_3 0 2f
+xind21_4 ind21_3 a ind21_4 vdd 0 umg_and
+Cind21_4 ind21_4 0 2f
+xind22_2 d e ind22_2 vdd 0 umg_and
+Cind22_2 ind22_2 0 2f
+xind22_3 ind22_2 c ind22_3 vdd 0 umg_and
+Cind22_3 ind22_3 0 2f
+xind22_4 ind22_3 a ind22_4 vdd 0 umg_and
+Cind22_4 ind22_4 0 2f
+xind23_2 d e ind23_2 vdd 0 ung_nor
+Cind23_2 ind23_2 0 2f
+xind23_3 ind23_2 c_n ind23_3 vdd 0 umg_and
+Cind23_3 ind23_3 0 2f
+xind23_4 ind23_3 a ind23_4 vdd 0 umg_and
+Cind23_4 ind23_4 0 2f
+xind23_5 ind23_4 b_n ind23_5 vdd 0 umg_and
+Cind23_5 ind23_5 0 2f
+xind24_2 d e ind24_2 vdd 0 umg_and
+Cind24_2 ind24_2 0 2f
+xind24_3 ind24_2 c_n ind24_3 vdd 0 umg_and
+Cind24_3 ind24_3 0 2f
+xind24_4 ind24_3 a ind24_4 vdd 0 umg_and
+Cind24_4 ind24_4 0 2f
+xind24_5 ind24_4 b_n ind24_5 vdd 0 umg_and
+Cind24_5 ind24_5 0 2f
+xind25_2 d_n e ind25_2 vdd 0 umg_and
+Cind25_2 ind25_2 0 2f
+xind25_3 ind25_2 c ind25_3 vdd 0 umg_and
+Cind25_3 ind25_3 0 2f
+xind25_4 ind25_3 a ind25_4 vdd 0 umg_and
+Cind25_4 ind25_4 0 2f
+xind25_5 ind25_4 b_n ind25_5 vdd 0 umg_and
+Cind25_5 ind25_5 0 2f
+xind26_2 d e_n ind26_2 vdd 0 umg_and
+Cind26_2 ind26_2 0 2f
+xind26_3 ind26_2 c ind26_3 vdd 0 umg_and
+Cind26_3 ind26_3 0 2f
+xind26_4 ind26_3 a ind26_4 vdd 0 umg_and
+Cind26_4 ind26_4 0 2f
+xind26_5 ind26_4 b_n ind26_5 vdd 0 umg_and
+Cind26_5 ind26_5 0 2f
+xind27_2 d e ind27_2 vdd 0 ung_nor
+Cind27_2 ind27_2 0 2f
+xind27_3 ind27_2 a ind27_3 vdd 0 umg_and
+Cind27_3 ind27_3 0 2f
+xind27_4 ind27_3 b ind27_4 vdd 0 umg_and
+Cind27_4 ind27_4 0 2f
+xind28_2 d e ind28_2 vdd 0 umg_and
+Cind28_2 ind28_2 0 2f
+xind28_3 ind28_2 a ind28_3 vdd 0 umg_and
+Cind28_3 ind28_3 0 2f
+xind28_4 ind28_3 b ind28_4 vdd 0 umg_and
+Cind28_4 ind28_4 0 2f
+xind29_2 d_n e ind29_2 vdd 0 umg_and
+Cind29_2 ind29_2 0 2f
+xind29_3 ind29_2 c_n ind29_3 vdd 0 umg_and
+Cind29_3 ind29_3 0 2f
+xind29_4 ind29_3 a ind29_4 vdd 0 umg_and
+Cind29_4 ind29_4 0 2f
+xind29_5 ind29_4 b ind29_5 vdd 0 umg_and
+Cind29_5 ind29_5 0 2f
+xind30_2 d e_n ind30_2 vdd 0 umg_and
+Cind30_2 ind30_2 0 2f
+xind30_3 ind30_2 c_n ind30_3 vdd 0 umg_and
+Cind30_3 ind30_3 0 2f
+xind30_4 ind30_3 a ind30_4 vdd 0 umg_and
+Cind30_4 ind30_4 0 2f
+xind30_5 ind30_4 b ind30_5 vdd 0 umg_and
+Cind30_5 ind30_5 0 2f
+xind31_2 e c ind31_2 vdd 0 umg_and
+Cind31_2 ind31_2 0 2f
+xind31_3 ind31_2 a ind31_3 vdd 0 umg_and
+Cind31_3 ind31_3 0 2f
+xind31_4 ind31_3 b ind31_4 vdd 0 umg_and
+Cind31_4 ind31_4 0 2f
+xind32_2 d e ind32_2 vdd 0 ung_nor
+Cind32_2 ind32_2 0 2f
+xind32_3 ind32_2 c ind32_3 vdd 0 umg_and
+Cind32_3 ind32_3 0 2f
+xind32_4 ind32_3 a ind32_4 vdd 0 umg_and
+Cind32_4 ind32_4 0 2f
+xind32_5 ind32_4 b ind32_5 vdd 0 umg_and
+Cind32_5 ind32_5 0 2f
+xind33_2 d c ind33_2 vdd 0 umg_and
+Cind33_2 ind33_2 0 2f
+xind33_3 ind33_2 a ind33_3 vdd 0 umg_and
+Cind33_3 ind33_3 0 2f
+xind33_4 ind33_3 b ind33_4 vdd 0 umg_and
+Cind33_4 ind33_4 0 2f
+xind34_2 d e ind34_2 vdd 0 umg_and
+Cind34_2 ind34_2 0 2f
+xind34_3 ind34_2 c ind34_3 vdd 0 umg_and
+Cind34_3 ind34_3 0 2f
+xind34_4 ind34_3 a ind34_4 vdd 0 umg_and
+Cind34_4 ind34_4 0 2f
+xind34_5 ind34_4 b ind34_5 vdd 0 umg_and
+Cind34_5 ind34_5 0 2f
+.tran 5p 45n 0 5p
+.option reltol=1e-3 method=gear maxord=2 gmin=1e-12 cshunt=1e-15 rshunt=1e12 itl4=200
+.measure tran td_inv_r TRIG v(d) VAL=0.4 RISE=1 TARG v(ind34_5) VAL=0.4 FALL=1
+.measure tran td_inv_f TRIG v(d) VAL=0.4 FALL=1 TARG v(ind34_5) VAL=0.4 RISE=1
+.measure tran td_same_r TRIG v(d) VAL=0.4 RISE=1 TARG v(ind34_5) VAL=0.4 RISE=1
+.measure tran td_same_f TRIG v(d) VAL=0.4 FALL=1 TARG v(ind34_5) VAL=0.4 FALL=1
+.measure tran pavg AVG PAR('v(vdd)*abs(i(Vsupply))') FROM=4n TO=40n
+.end
+

@@ -1,0 +1,346 @@
+* misex1_tara
+.title misex1_tara
+.control
+pre_osdi /mnt/HC_Volume_105482360/Data/eda/models/cntfet/vscnfet.osdi
+.endc
+.model ncnt vscnfet_1_0_1 FETtype=1 Lg=1e-08 d=1.2e-09 W=6.000000000000001e-08 s=2e-08 tox=3e-9 kox=23 Geomod=1 Rcmod=0 Rs0=3300.0 Lc=12.9e-9 Lext=3.2e-9 Hg=20e-9 kspa=7.5 Efsd=0.258 Vfb=0 SDTmod=0 BTBTmod=0
+.model pcnt vscnfet_1_0_1 FETtype=-1 Lg=1e-08 d=1.2e-09 W=6.000000000000001e-08 s=2e-08 tox=3e-9 kox=23 Geomod=1 Rcmod=0 Rs0=3300.0 Lc=12.9e-9 Lext=3.2e-9 Hg=20e-9 kspa=7.5 Efsd=0.258 Vfb=0 SDTmod=0 BTBTmod=0
+
+.subckt inv a y vdd vss
+Nnd y a vss ncnt
+Npd y a vdd pcnt
+.ends
+.subckt nand2 a b y vdd vss
+Nnd1 y a mid ncnt
+Nnd2 mid b vss ncnt
+Rbleed mid 0 1G
+Npd1 y a vdd pcnt
+Npd2 y b vdd pcnt
+.ends
+.subckt buf2 a y vdd vss
+xi1 a n1 vdd vss inv
+xi2 n1 y vdd vss inv
+.ends
+.subckt xor2 a b y vdd vss
+xn1 a b p1 vdd vss nand2
+xn2 a p1 p2 vdd vss nand2
+xn3 b p1 p3 vdd vss nand2
+xn4 p2 p3 y vdd vss nand2
+.ends
+
+* UMG(a,b,0) from the static-CMOS cell: y = a AND b. The target pin is vss.
+.subckt umg_and a b y vdd vss
+xvp a vp vdd vss buf2
+xxq b vss vq vdd vss xor2
+xinv_a a na vdd vss inv
+xn_ac na vss acn vdd vss nand2
+xinv_ac acn ac vdd vss inv
+xn_ab a b abn vdd vss nand2
+xinv_ab abn ab vdd vss inv
+xxr ac ab y vdd vss xor2
+.ends
+* UNG cell with target vss. y = NOR(a,b), the length-2 double-negative prefix.
+.subckt ung_nor a b y vdd vss
+xvp a vp vdd vss buf2
+xvq b vq vdd vss buf2
+xina a na vdd vss inv
+xinb b nb vdd vss inv
+xn_or na nb orn vdd vss nand2
+xinv_or orn vor vdd vss inv
+xxr vss vor y vdd vss xor2
+.ends
+
+* Toffoli with target 0: y = a AND b. P and Q pass the controls.
+.subckt toffoli_and a b y vdd vss
+xvp a vp vdd vss buf2
+xvq b vq vdd vss buf2
+xnab a b nab vdd vss nand2
+xinv_ab nab vab vdd vss inv
+xxr vss vab y vdd vss xor2
+Cvp vp 0 2f
+Cvq vq 0 2f
+.ends
+* TB/NMG: P=A^B, Q=B&!C ^ A&C, R=!B&C ^ A&!C.
+.subckt tb_gate a b c p q r vdd vss
+xxp a b p vdd vss xor2
+xinv_b b nb vdd vss inv
+xinv_c c nc vdd vss inv
+xn_bnc b nc bncn vdd vss nand2
+xinv_bnc bncn bnc vdd vss inv
+xn_ac a c acn vdd vss nand2
+xinv_ac acn ac vdd vss inv
+xxq bnc ac q vdd vss xor2
+xn_nbc nb c nbcn vdd vss nand2
+xinv_nbc nbcn nbc vdd vss inv
+xn_anc a nc ancn vdd vss nand2
+xinv_anc ancn anc vdd vss inv
+xxr nbc anc r vdd vss xor2
+.ends
+* Feynman double gate: P=A, Q=A^B, R=A^C.
+.subckt f2g a b c p q r vdd vss
+xbp a p vdd vss buf2
+xxq a b q vdd vss xor2
+xxr a c r vdd vss xor2
+.ends
+Vsupply vdd 0 DC 0.8
+Va a 0 PULSE(0.8 0 5n 1n 1n 15n 50n)
+Vb b 0 DC 0.8
+Vc c 0 DC 0
+Vd d 0 DC 0
+Ve e 0 DC 0
+Vf f 0 DC 0
+Vg g 0 DC 0
+Vh h 0 DC 0
+xtb1 0 a b tb1p tb1q tb1r vdd 0 tb_gate
+Ctb1p tb1p 0 2f
+Ctb1q tb1q 0 2f
+Ctb1r tb1r 0 2f
+xtb2 tb1r 0 c tb2p tb2q tb2r vdd 0 tb_gate
+Ctb2p tb2p 0 2f
+Ctb2q tb2q 0 2f
+Ctb2r tb2r 0 2f
+xtb3 tb2q 0 d tb3p tb3q tb3r vdd 0 tb_gate
+Ctb3p tb3p 0 2f
+Ctb3q tb3q 0 2f
+Ctb3r tb3r 0 2f
+xf2g4 a 0 0 f2g4p f2g4q f2g4r vdd 0 f2g
+Cf2g4p f2g4p 0 2f
+Cf2g4q f2g4q 0 2f
+Cf2g4r f2g4r 0 2f
+xtb5 f2g4q 0 b tb5p tb5q tb5r vdd 0 tb_gate
+Ctb5p tb5p 0 2f
+Ctb5q tb5q 0 2f
+Ctb5r tb5r 0 2f
+xtb6 tb5r vdd vdd tb6p tb6q tb6r vdd 0 tb_gate
+Ctb6p tb6p 0 2f
+Ctb6q tb6q 0 2f
+Ctb6r tb6r 0 2f
+xtb7 tb6p 0 c tb7p tb7q tb7r vdd 0 tb_gate
+Ctb7p tb7p 0 2f
+Ctb7q tb7q 0 2f
+Ctb7r tb7r 0 2f
+xtb8 tb7q 0 d tb8p tb8q tb8r vdd 0 tb_gate
+Ctb8p tb8p 0 2f
+Ctb8q tb8q 0 2f
+Ctb8r tb8r 0 2f
+xf2g9 a 0 0 f2g9p f2g9q f2g9r vdd 0 f2g
+Cf2g9p f2g9p 0 2f
+Cf2g9q f2g9q 0 2f
+Cf2g9r f2g9r 0 2f
+xtb10 tb6p 0 c tb10p tb10q tb10r vdd 0 tb_gate
+Ctb10p tb10p 0 2f
+Ctb10q tb10q 0 2f
+Ctb10r tb10r 0 2f
+xtb11 tb10q 0 f tb11p tb11q tb11r vdd 0 tb_gate
+Ctb11p tb11p 0 2f
+Ctb11q tb11q 0 2f
+Ctb11r tb11r 0 2f
+xf2g12 a 0 0 f2g12p f2g12q f2g12r vdd 0 f2g
+Cf2g12p f2g12p 0 2f
+Cf2g12q f2g12q 0 2f
+Cf2g12r f2g12r 0 2f
+xtb13 0 tb1r c tb13p tb13q tb13r vdd 0 tb_gate
+Ctb13p tb13p 0 2f
+Ctb13q tb13q 0 2f
+Ctb13r tb13r 0 2f
+xtb14 tb13q 0 e tb14p tb14q tb14r vdd 0 tb_gate
+Ctb14p tb14p 0 2f
+Ctb14q tb14q 0 2f
+Ctb14r tb14r 0 2f
+xf2g15 a 0 0 f2g15p f2g15q f2g15r vdd 0 f2g
+Cf2g15p f2g15p 0 2f
+Cf2g15q f2g15q 0 2f
+Cf2g15r f2g15r 0 2f
+xtb16 tb6p 0 c tb16p tb16q tb16r vdd 0 tb_gate
+Ctb16p tb16p 0 2f
+Ctb16q tb16q 0 2f
+Ctb16r tb16r 0 2f
+xtb17 0 tb16q d tb17p tb17q tb17r vdd 0 tb_gate
+Ctb17p tb17p 0 2f
+Ctb17q tb17q 0 2f
+Ctb17r tb17r 0 2f
+xtb18 0 tb17q f tb18p tb18q tb18r vdd 0 tb_gate
+Ctb18p tb18p 0 2f
+Ctb18q tb18q 0 2f
+Ctb18r tb18r 0 2f
+xf2g19 a 0 0 f2g19p f2g19q f2g19r vdd 0 f2g
+Cf2g19p f2g19p 0 2f
+Cf2g19q f2g19q 0 2f
+Cf2g19r f2g19r 0 2f
+xtb20 0 tb6p c tb20p tb20q tb20r vdd 0 tb_gate
+Ctb20p tb20p 0 2f
+Ctb20q tb20q 0 2f
+Ctb20r tb20r 0 2f
+xtb21 0 tb20q d tb21p tb21q tb21r vdd 0 tb_gate
+Ctb21p tb21p 0 2f
+Ctb21q tb21q 0 2f
+Ctb21r tb21r 0 2f
+xtb22 0 tb21q g tb22p tb22q tb22r vdd 0 tb_gate
+Ctb22p tb22p 0 2f
+Ctb22q tb22q 0 2f
+Ctb22r tb22r 0 2f
+xf2g23 a 0 0 f2g23p f2g23q f2g23r vdd 0 f2g
+Cf2g23p f2g23p 0 2f
+Cf2g23q f2g23q 0 2f
+Cf2g23r f2g23r 0 2f
+xtb24 0 tb1r c tb24p tb24q tb24r vdd 0 tb_gate
+Ctb24p tb24p 0 2f
+Ctb24q tb24q 0 2f
+Ctb24r tb24r 0 2f
+xtb25 0 tb24q h tb25p tb25q tb25r vdd 0 tb_gate
+Ctb25p tb25p 0 2f
+Ctb25q tb25q 0 2f
+Ctb25r tb25r 0 2f
+xf2g26 a 0 0 f2g26p f2g26q f2g26r vdd 0 f2g
+Cf2g26p f2g26p 0 2f
+Cf2g26q f2g26q 0 2f
+Cf2g26r f2g26r 0 2f
+xtb27 0 tb1r c tb27p tb27q tb27r vdd 0 tb_gate
+Ctb27p tb27p 0 2f
+Ctb27q tb27q 0 2f
+Ctb27r tb27r 0 2f
+xtb28 0 tb27q d tb28p tb28q tb28r vdd 0 tb_gate
+Ctb28p tb28p 0 2f
+Ctb28q tb28q 0 2f
+Ctb28r tb28r 0 2f
+xtb29 0 tb28q e tb29p tb29q tb29r vdd 0 tb_gate
+Ctb29p tb29p 0 2f
+Ctb29q tb29q 0 2f
+Ctb29r tb29r 0 2f
+xf2g30 a 0 0 f2g30p f2g30q f2g30r vdd 0 f2g
+Cf2g30p f2g30p 0 2f
+Cf2g30q f2g30q 0 2f
+Cf2g30r f2g30r 0 2f
+xtb31 0 tb6p d tb31p tb31q tb31r vdd 0 tb_gate
+Ctb31p tb31p 0 2f
+Ctb31q tb31q 0 2f
+Ctb31r tb31r 0 2f
+xf2g32 a 0 0 f2g32p f2g32q f2g32r vdd 0 f2g
+Cf2g32p f2g32p 0 2f
+Cf2g32q f2g32q 0 2f
+Cf2g32r f2g32r 0 2f
+xtb33 tb6p 0 c tb33p tb33q tb33r vdd 0 tb_gate
+Ctb33p tb33p 0 2f
+Ctb33q tb33q 0 2f
+Ctb33r tb33r 0 2f
+xf2g34 a 0 0 f2g34p f2g34q f2g34r vdd 0 f2g
+Cf2g34p f2g34p 0 2f
+Cf2g34q f2g34q 0 2f
+Cf2g34r f2g34r 0 2f
+xtb35 0 f2g34q c tb35p tb35q tb35r vdd 0 tb_gate
+Ctb35p tb35p 0 2f
+Ctb35q tb35q 0 2f
+Ctb35r tb35r 0 2f
+xtb36 tb35r 0 d tb36p tb36q tb36r vdd 0 tb_gate
+Ctb36p tb36p 0 2f
+Ctb36q tb36q 0 2f
+Ctb36r tb36r 0 2f
+xf2g37 a 0 0 f2g37p f2g37q f2g37r vdd 0 f2g
+Cf2g37p f2g37p 0 2f
+Cf2g37q f2g37q 0 2f
+Cf2g37r f2g37r 0 2f
+xtb38 0 tb1r c tb38p tb38q tb38r vdd 0 tb_gate
+Ctb38p tb38p 0 2f
+Ctb38q tb38q 0 2f
+Ctb38r tb38r 0 2f
+xtb39 0 tb38q e tb39p tb39q tb39r vdd 0 tb_gate
+Ctb39p tb39p 0 2f
+Ctb39q tb39q 0 2f
+Ctb39r tb39r 0 2f
+xf2g40 a 0 0 f2g40p f2g40q f2g40r vdd 0 f2g
+Cf2g40p f2g40p 0 2f
+Cf2g40q f2g40q 0 2f
+Cf2g40r f2g40r 0 2f
+xtb41 f2g40q 0 c tb41p tb41q tb41r vdd 0 tb_gate
+Ctb41p tb41p 0 2f
+Ctb41q tb41q 0 2f
+Ctb41r tb41r 0 2f
+xtb42 tb41r vdd vdd tb42p tb42q tb42r vdd 0 tb_gate
+Ctb42p tb42p 0 2f
+Ctb42q tb42q 0 2f
+Ctb42r tb42r 0 2f
+xtb43 0 tb42p d tb43p tb43q tb43r vdd 0 tb_gate
+Ctb43p tb43p 0 2f
+Ctb43q tb43q 0 2f
+Ctb43r tb43r 0 2f
+xtb44 tb43q 0 g tb44p tb44q tb44r vdd 0 tb_gate
+Ctb44p tb44p 0 2f
+Ctb44q tb44q 0 2f
+Ctb44r tb44r 0 2f
+xf2g45 a 0 0 f2g45p f2g45q f2g45r vdd 0 f2g
+Cf2g45p f2g45p 0 2f
+Cf2g45q f2g45q 0 2f
+Cf2g45r f2g45r 0 2f
+xtb46 0 tb1r c tb46p tb46q tb46r vdd 0 tb_gate
+Ctb46p tb46p 0 2f
+Ctb46q tb46q 0 2f
+Ctb46r tb46r 0 2f
+xf2g47 a 0 0 f2g47p f2g47q f2g47r vdd 0 f2g
+Cf2g47p f2g47p 0 2f
+Cf2g47q f2g47q 0 2f
+Cf2g47r f2g47r 0 2f
+xtb48 tb1r 0 d tb48p tb48q tb48r vdd 0 tb_gate
+Ctb48p tb48p 0 2f
+Ctb48q tb48q 0 2f
+Ctb48r tb48r 0 2f
+xtb49 tb1q 0 c tb49p tb49q tb49r vdd 0 tb_gate
+Ctb49p tb49p 0 2f
+Ctb49q tb49q 0 2f
+Ctb49r tb49r 0 2f
+xtb50 0 tb49q d tb50p tb50q tb50r vdd 0 tb_gate
+Ctb50p tb50p 0 2f
+Ctb50q tb50q 0 2f
+Ctb50r tb50r 0 2f
+xf2g51 a 0 0 f2g51p f2g51q f2g51r vdd 0 f2g
+Cf2g51p f2g51p 0 2f
+Cf2g51q f2g51q 0 2f
+Cf2g51r f2g51r 0 2f
+xtb52 0 tb1q c tb52p tb52q tb52r vdd 0 tb_gate
+Ctb52p tb52p 0 2f
+Ctb52q tb52q 0 2f
+Ctb52r tb52r 0 2f
+xtb53 tb52q 0 d tb53p tb53q tb53r vdd 0 tb_gate
+Ctb53p tb53p 0 2f
+Ctb53q tb53q 0 2f
+Ctb53r tb53r 0 2f
+xtb54 0 b c tb54p tb54q tb54r vdd 0 tb_gate
+Ctb54p tb54p 0 2f
+Ctb54q tb54q 0 2f
+Ctb54r tb54r 0 2f
+xtb55 0 tb54r d tb55p tb55q tb55r vdd 0 tb_gate
+Ctb55p tb55p 0 2f
+Ctb55q tb55q 0 2f
+Ctb55r tb55r 0 2f
+xf2g56 b 0 0 f2g56p f2g56q f2g56r vdd 0 f2g
+Cf2g56p f2g56p 0 2f
+Cf2g56q f2g56q 0 2f
+Cf2g56r f2g56r 0 2f
+xtb57 0 tb54r d tb57p tb57q tb57r vdd 0 tb_gate
+Ctb57p tb57p 0 2f
+Ctb57q tb57q 0 2f
+Ctb57r tb57r 0 2f
+xtb58 tb57q 0 f tb58p tb58q tb58r vdd 0 tb_gate
+Ctb58p tb58p 0 2f
+Ctb58q tb58q 0 2f
+Ctb58r tb58r 0 2f
+xf2g59 b 0 0 f2g59p f2g59q f2g59r vdd 0 f2g
+Cf2g59p f2g59p 0 2f
+Cf2g59q f2g59q 0 2f
+Cf2g59r f2g59r 0 2f
+xtb60 0 tb54r d tb60p tb60q tb60r vdd 0 tb_gate
+Ctb60p tb60p 0 2f
+Ctb60q tb60q 0 2f
+Ctb60r tb60r 0 2f
+xtb61 0 tb60q f tb61p tb61q tb61r vdd 0 tb_gate
+Ctb61p tb61p 0 2f
+Ctb61q tb61q 0 2f
+Ctb61r tb61r 0 2f
+.tran 5p 45n 0 5p
+.option reltol=1e-3 method=gear maxord=2 gmin=1e-12 cshunt=1e-15 rshunt=1e12 itl4=200
+.measure tran td_inv_r TRIG v(a) VAL=0.4 RISE=1 TARG v(tb29q) VAL=0.4 FALL=1
+.measure tran td_inv_f TRIG v(a) VAL=0.4 FALL=1 TARG v(tb29q) VAL=0.4 RISE=1
+.measure tran td_same_r TRIG v(a) VAL=0.4 RISE=1 TARG v(tb29q) VAL=0.4 RISE=1
+.measure tran td_same_f TRIG v(a) VAL=0.4 FALL=1 TARG v(tb29q) VAL=0.4 FALL=1
+.measure tran pavg AVG PAR('v(vdd)*abs(i(Vsupply))') FROM=4n TO=40n
+.end
+

@@ -1,0 +1,67 @@
+{
+  "scope": "forward AND plane, product a' b c' d' e', one ngspice-osdi transient per design",
+  "shared": {
+    "umg": 33,
+    "ung": 3,
+    "inverters": 8,
+    "devices": 1768,
+    "pulsed": "b",
+    "t_plh_ps": 255.965,
+    "t_phl_ps": 186.0117,
+    "pavg_w": 8.745376e-06,
+    "area_um2": 12.7432,
+    "wirelength_um": 40.4532
+  },
+  "fazel": {
+    "toffoli": 57,
+    "inverters": 8,
+    "devices": 1726,
+    "pulsed": "b",
+    "t_plh_ps": 247.3426,
+    "t_phl_ps": 173.5433,
+    "pavg_w": 1.229185e-05,
+    "area_um2": 12.3998,
+    "wirelength_um": 39.3986,
+    "boolean_mismatches": 0
+  },
+  "mitra": {
+    "umg": 45,
+    "ung": 6,
+    "inverters": 8,
+    "devices": 2470,
+    "pulsed": "a",
+    "t_plh_ps": 258.346,
+    "t_phl_ps": 270.2213,
+    "pavg_w": 1.275734e-05,
+    "area_um2": 17.7947,
+    "wirelength_um": 56.4965,
+    "boolean_mismatches": 0
+  },
+  "tara": {
+    "tb": 44,
+    "f2g": 17,
+    "table_and": 42,
+    "inverters": 0,
+    "devices": 3956,
+    "pulsed": "a",
+    "t_plh_ps": 221.8277,
+    "t_phl_ps": 219.8852,
+    "pavg_w": 2.419714e-05,
+    "area_um2": 28.4723,
+    "wirelength_um": 90.4212,
+    "boolean_mismatches": 0
+  },
+  "independent": {
+    "umg": 53,
+    "ung": 4,
+    "inverters": 8,
+    "devices": 2802,
+    "pulsed": "b",
+    "t_plh_ps": 249.5449,
+    "t_phl_ps": 176.6917,
+    "pavg_w": 1.703076e-05,
+    "area_um2": 20.2052,
+    "wirelength_um": 64.1331,
+    "boolean_mismatches": 0
+  }
+}

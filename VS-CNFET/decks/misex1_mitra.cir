@@ -1,0 +1,212 @@
+* misex1_mitra
+.title misex1_mitra
+.control
+pre_osdi /mnt/HC_Volume_105482360/Data/eda/models/cntfet/vscnfet.osdi
+.endc
+.model ncnt vscnfet_1_0_1 FETtype=1 Lg=1e-08 d=1.2e-09 W=6.000000000000001e-08 s=2e-08 tox=3e-9 kox=23 Geomod=1 Rcmod=0 Rs0=3300.0 Lc=12.9e-9 Lext=3.2e-9 Hg=20e-9 kspa=7.5 Efsd=0.258 Vfb=0 SDTmod=0 BTBTmod=0
+.model pcnt vscnfet_1_0_1 FETtype=-1 Lg=1e-08 d=1.2e-09 W=6.000000000000001e-08 s=2e-08 tox=3e-9 kox=23 Geomod=1 Rcmod=0 Rs0=3300.0 Lc=12.9e-9 Lext=3.2e-9 Hg=20e-9 kspa=7.5 Efsd=0.258 Vfb=0 SDTmod=0 BTBTmod=0
+
+.subckt inv a y vdd vss
+Nnd y a vss ncnt
+Npd y a vdd pcnt
+.ends
+.subckt nand2 a b y vdd vss
+Nnd1 y a mid ncnt
+Nnd2 mid b vss ncnt
+Rbleed mid 0 1G
+Npd1 y a vdd pcnt
+Npd2 y b vdd pcnt
+.ends
+.subckt buf2 a y vdd vss
+xi1 a n1 vdd vss inv
+xi2 n1 y vdd vss inv
+.ends
+.subckt xor2 a b y vdd vss
+xn1 a b p1 vdd vss nand2
+xn2 a p1 p2 vdd vss nand2
+xn3 b p1 p3 vdd vss nand2
+xn4 p2 p3 y vdd vss nand2
+.ends
+
+* UMG(a,b,0) from the static-CMOS cell: y = a AND b. The target pin is vss.
+.subckt umg_and a b y vdd vss
+xvp a vp vdd vss buf2
+xxq b vss vq vdd vss xor2
+xinv_a a na vdd vss inv
+xn_ac na vss acn vdd vss nand2
+xinv_ac acn ac vdd vss inv
+xn_ab a b abn vdd vss nand2
+xinv_ab abn ab vdd vss inv
+xxr ac ab y vdd vss xor2
+.ends
+* UNG cell with target vss. y = NOR(a,b), the length-2 double-negative prefix.
+.subckt ung_nor a b y vdd vss
+xvp a vp vdd vss buf2
+xvq b vq vdd vss buf2
+xina a na vdd vss inv
+xinb b nb vdd vss inv
+xn_or na nb orn vdd vss nand2
+xinv_or orn vor vdd vss inv
+xxr vss vor y vdd vss xor2
+.ends
+
+* Toffoli with target 0: y = a AND b. P and Q pass the controls.
+.subckt toffoli_and a b y vdd vss
+xvp a vp vdd vss buf2
+xvq b vq vdd vss buf2
+xnab a b nab vdd vss nand2
+xinv_ab nab vab vdd vss inv
+xxr vss vab y vdd vss xor2
+Cvp vp 0 2f
+Cvq vq 0 2f
+.ends
+* TB/NMG: P=A^B, Q=B&!C ^ A&C, R=!B&C ^ A&!C.
+.subckt tb_gate a b c p q r vdd vss
+xxp a b p vdd vss xor2
+xinv_b b nb vdd vss inv
+xinv_c c nc vdd vss inv
+xn_bnc b nc bncn vdd vss nand2
+xinv_bnc bncn bnc vdd vss inv
+xn_ac a c acn vdd vss nand2
+xinv_ac acn ac vdd vss inv
+xxq bnc ac q vdd vss xor2
+xn_nbc nb c nbcn vdd vss nand2
+xinv_nbc nbcn nbc vdd vss inv
+xn_anc a nc ancn vdd vss nand2
+xinv_anc ancn anc vdd vss inv
+xxr nbc anc r vdd vss xor2
+.ends
+* Feynman double gate: P=A, Q=A^B, R=A^C.
+.subckt f2g a b c p q r vdd vss
+xbp a p vdd vss buf2
+xxq a b q vdd vss xor2
+xxr a c r vdd vss xor2
+.ends
+Vsupply vdd 0 DC 0.8
+Va a 0 PULSE(0.8 0 5n 1n 1n 15n 50n)
+Vb b 0 DC 0.8
+Vc c 0 DC 0
+Vd d 0 DC 0
+Ve e 0 DC 0
+Vf f 0 DC 0
+Vg g 0 DC 0
+Vh h 0 DC 0
+xinv_a a a_n vdd 0 inv
+xinv_b b b_n vdd 0 inv
+xinv_c c c_n vdd 0 inv
+xinv_d d d_n vdd 0 inv
+xinv_e e e_n vdd 0 inv
+xinv_f f f_n vdd 0 inv
+xinv_g g g_n vdd 0 inv
+xinv_h h h_n vdd 0 inv
+xmit1 a b mit1 vdd 0 ung_nor
+Cmit1 mit1 0 2f
+xmit2 mit1 c mit2 vdd 0 umg_and
+Cmit2 mit2 0 2f
+xmit3 mit2 d_n mit3 vdd 0 umg_and
+Cmit3 mit3 0 2f
+xmit4 mit3 f_n mit4 vdd 0 umg_and
+Cmit4 mit4 0 2f
+xmit5 a b mit5 vdd 0 ung_nor
+Cmit5 mit5 0 2f
+xmit6 mit5 c_n mit6 vdd 0 umg_and
+Cmit6 mit6 0 2f
+xmit7 mit6 d_n mit7 vdd 0 umg_and
+Cmit7 mit7 0 2f
+xmit8 mit7 g_n mit8 vdd 0 umg_and
+Cmit8 mit8 0 2f
+xmit9 a_n b mit9 vdd 0 umg_and
+Cmit9 mit9 0 2f
+xmit10 mit9 c_n mit10 vdd 0 umg_and
+Cmit10 mit10 0 2f
+xmit11 mit10 d_n mit11 vdd 0 umg_and
+Cmit11 mit11 0 2f
+xmit12 mit11 e_n mit12 vdd 0 umg_and
+Cmit12 mit12 0 2f
+xmit13 a_n b mit13 vdd 0 umg_and
+Cmit13 mit13 0 2f
+xmit14 mit13 c mit14 vdd 0 umg_and
+Cmit14 mit14 0 2f
+xmit15 mit14 d mit15 vdd 0 umg_and
+Cmit15 mit15 0 2f
+xmit16 a b_n mit16 vdd 0 umg_and
+Cmit16 mit16 0 2f
+xmit17 mit16 c mit17 vdd 0 umg_and
+Cmit17 mit17 0 2f
+xmit18 mit17 d_n mit18 vdd 0 umg_and
+Cmit18 mit18 0 2f
+xmit19 a b mit19 vdd 0 ung_nor
+Cmit19 mit19 0 2f
+xmit20 mit19 c mit20 vdd 0 umg_and
+Cmit20 mit20 0 2f
+xmit21 mit20 d mit21 vdd 0 umg_and
+Cmit21 mit21 0 2f
+xmit22 a b_n mit22 vdd 0 umg_and
+Cmit22 mit22 0 2f
+xmit23 mit22 c_n mit23 vdd 0 umg_and
+Cmit23 mit23 0 2f
+xmit24 mit23 d mit24 vdd 0 umg_and
+Cmit24 mit24 0 2f
+xmit25 a b mit25 vdd 0 ung_nor
+Cmit25 mit25 0 2f
+xmit26 mit25 c mit26 vdd 0 umg_and
+Cmit26 mit26 0 2f
+xmit27 mit26 f mit27 vdd 0 umg_and
+Cmit27 mit27 0 2f
+xmit28 a_n b mit28 vdd 0 umg_and
+Cmit28 mit28 0 2f
+xmit29 mit28 c_n mit29 vdd 0 umg_and
+Cmit29 mit29 0 2f
+xmit30 mit29 e mit30 vdd 0 umg_and
+Cmit30 mit30 0 2f
+xmit31 a_n b mit31 vdd 0 umg_and
+Cmit31 mit31 0 2f
+xmit32 mit31 c_n mit32 vdd 0 umg_and
+Cmit32 mit32 0 2f
+xmit33 mit32 h_n mit33 vdd 0 umg_and
+Cmit33 mit33 0 2f
+xmit34 a_n b mit34 vdd 0 umg_and
+Cmit34 mit34 0 2f
+xmit35 mit34 c_n mit35 vdd 0 umg_and
+Cmit35 mit35 0 2f
+xmit36 mit35 e_n mit36 vdd 0 umg_and
+Cmit36 mit36 0 2f
+xmit37 a_n b mit37 vdd 0 umg_and
+Cmit37 mit37 0 2f
+xmit38 mit37 d mit38 vdd 0 umg_and
+Cmit38 mit38 0 2f
+xmit39 a b mit39 vdd 0 ung_nor
+Cmit39 mit39 0 2f
+xmit40 mit39 d_n mit40 vdd 0 umg_and
+Cmit40 mit40 0 2f
+xmit41 a c mit41 vdd 0 ung_nor
+Cmit41 mit41 0 2f
+xmit42 mit41 d_n mit42 vdd 0 umg_and
+Cmit42 mit42 0 2f
+xmit43 mit42 g mit43 vdd 0 umg_and
+Cmit43 mit43 0 2f
+xmit44 a_n c mit44 vdd 0 umg_and
+Cmit44 mit44 0 2f
+xmit45 mit44 d mit45 vdd 0 umg_and
+Cmit45 mit45 0 2f
+xmit46 b_n c mit46 vdd 0 umg_and
+Cmit46 mit46 0 2f
+xmit47 mit46 d_n mit47 vdd 0 umg_and
+Cmit47 mit47 0 2f
+xmit48 mit47 f_n mit48 vdd 0 umg_and
+Cmit48 mit48 0 2f
+xmit49 b_n c mit49 vdd 0 umg_and
+Cmit49 mit49 0 2f
+xmit50 mit49 d_n mit50 vdd 0 umg_and
+Cmit50 mit50 0 2f
+xmit51 mit50 f mit51 vdd 0 umg_and
+Cmit51 mit51 0 2f
+.tran 5p 45n 0 5p
+.option reltol=1e-3 method=gear maxord=2 gmin=1e-12 cshunt=1e-15 rshunt=1e12 itl4=200
+.measure tran td_inv_r TRIG v(a) VAL=0.4 RISE=1 TARG v(mit12) VAL=0.4 FALL=1
+.measure tran td_inv_f TRIG v(a) VAL=0.4 FALL=1 TARG v(mit12) VAL=0.4 RISE=1
+.measure tran td_same_r TRIG v(a) VAL=0.4 RISE=1 TARG v(mit12) VAL=0.4 RISE=1
+.measure tran td_same_f TRIG v(a) VAL=0.4 FALL=1 TARG v(mit12) VAL=0.4 FALL=1
+.measure tran pavg AVG PAR('v(vdd)*abs(i(Vsupply))') FROM=4n TO=40n
+.end
+

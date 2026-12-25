@@ -8,8 +8,8 @@ sharing, F2G copies, TB (quantum cost 4) ANDs.
 XOR plane (Algorithm 2): Feynman (Gate 4) with DOT on a frequency-1 first
 product; Theorems 3–4 for FG / garbage.
 
-Distinct from Mitra2016 (UMG/UNG P_QG grid) and OptimizedRPLACalculation
-(Prefix Cube tree).
+Distinct from Mitra2016 (UMG/UNG P_QG grid) and the proposed NCT prefix-sharing
+calculator.
 """
 
 from __future__ import annotations

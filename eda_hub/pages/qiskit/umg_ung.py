@@ -1,4 +1,4 @@
-"""UMG-UNG mapping (optimized RPLA) — template-weighted AND + Feynman XOR."""
+"""Proposed NCT prefix-sharing cost: shared Toffoli AND plane and Feynman XOR."""
 from __future__ import annotations
 
 import contextlib
@@ -17,11 +17,11 @@ def calculate_umg_ung_cost(
     quiet: bool = True,
 ) -> dict[str, Any]:
     """
-    Realization 2: UMG/UNG + CNOT optimized RPLA mapping.
+    Proposed realization: NCT prefix sharing.
 
-    Quantum cost = CNOT ×1 + (UMG + UNG templates) ×5.
+    Quantum cost = Feynman ×1 + Toffoli ×5. Polarity NOT gates are excluded.
     """
-    snap = snapshot_rpla(rpla)
+    snap = snapshot_rpla(rpla, include_total_literals=True)
     n_lit = int(total_literals if total_literals is not None else getattr(rpla, "totalLiterals", 0) or 0)
     report = io.StringIO()
     with contextlib.redirect_stdout(report):
@@ -29,24 +29,27 @@ def calculate_umg_ung_cost(
         calc.andPlane()
         calc.xorPlane()
 
-    n_umg = int(getattr(calc, "umg_template_gates", 0))
-    n_ung = int(getattr(calc, "ung_template_gates", 0))
+    n_toffoli = int(getattr(calc, "toffoli_and_gates", 0))
     n_cnot = int(getattr(calc, "feynman_xor_plane_gates", 0))
+    n_polarity = int(getattr(calc, "polarity_not_gates", 0))
 
     return {
-        "framework_id": "umg_ung_mapping",
-        "label": "UMG-UNG mapping (optimized RPLA)",
+        "framework_id": "nct_prefix_sharing",
+        "label": "NCT prefix sharing",
         "gates": int(calc.gates),
         "garbages": int(calc.garbages),
         "ancilla_inputs": int(calc.ancilla_input_count),
         "quantum_cost": int(calc.quantumCost),
         "gate_mix": {
-            "umg_templates": n_umg,
-            "ung_templates": n_ung,
+            "toffoli_gates": n_toffoli,
             "cnot_gates": n_cnot,
+            "polarity_not_gates": n_polarity,
+            "umg_templates": 0,
+            "ung_templates": 0,
             "note": (
-                "Template-weighted UMG/UNG AND plane + Feynman (CNOT) XOR plane. "
-                "Quantum cost = CNOT ×1 + (UMG + UNG) ×5."
+                "One Toffoli per distinct prefix of length at least 2, plus the "
+                "Feynman XOR plane. Quantum cost = CNOT ×1 + Toffoli ×5. "
+                "Polarity NOT gates are excluded."
             ),
         },
         "calculation_report": report.getvalue().strip(),

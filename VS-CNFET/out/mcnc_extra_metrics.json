@@ -1,0 +1,96 @@
+{
+  "rd53": {
+    "mitra": {
+      "devices": 5798,
+      "counts": {
+        "umg": 111,
+        "ung": 7,
+        "toffoli": 0,
+        "tb": 0,
+        "f2g": 0,
+        "inv": 0
+      },
+      "inverters": 5,
+      "t_plh_ps": 249.49820000000003,
+      "t_phl_ps": 176.6664,
+      "pavg_w": 2.877391e-05,
+      "area_um2": 41.6204,
+      "wirelength_um": 132.2724,
+      "ok": true,
+      "error": null,
+      "cube": "11111",
+      "pulsed": "a",
+      "elapsed_s": 477.2
+    },
+    "independent": {
+      "devices": 5948,
+      "counts": {
+        "umg": 114,
+        "ung": 7,
+        "toffoli": 0,
+        "tb": 0,
+        "f2g": 0,
+        "inv": 0
+      },
+      "inverters": 5,
+      "t_plh_ps": 249.4981,
+      "t_phl_ps": 176.66729999999998,
+      "pavg_w": 3.530281e-05,
+      "area_um2": 42.6968,
+      "wirelength_um": 135.6935,
+      "ok": true,
+      "error": null,
+      "cube": "11111",
+      "pulsed": "d",
+      "elapsed_s": 483.5
+    }
+  },
+  "e64": {
+    "shared": {
+      "devices": 6476,
+      "counts": {
+        "umg": 127,
+        "ung": 0,
+        "toffoli": 0,
+        "tb": 0,
+        "f2g": 0,
+        "inv": 0
+      },
+      "inverters": 63,
+      "t_plh_ps": 3141.593,
+      "t_phl_ps": 3180.714,
+      "pavg_w": 2.839405e-05,
+      "area_um2": 46.6398,
+      "wirelength_um": 148.0903,
+      "ok": true,
+      "error": null,
+      "cube": "00000000000000000000000000010100000000000000000000000000000000000",
+      "pulsed": "x29",
+      "elapsed_s": 620.2
+    }
+  },
+  "apla": {
+    "shared": {
+      "devices": 6654,
+      "counts": {
+        "umg": 132,
+        "ung": 1,
+        "toffoli": 0,
+        "tb": 0,
+        "f2g": 0,
+        "inv": 0
+      },
+      "inverters": 10,
+      "t_plh_ps": 490.2725,
+      "t_phl_ps": 427.5877,
+      "pavg_w": 1.028726e-05,
+      "area_um2": 47.7911,
+      "wirelength_um": 151.8603,
+      "ok": true,
+      "error": null,
+      "cube": "1000000111",
+      "pulsed": "a",
+      "elapsed_s": 568.2
+    }
+  }
+}

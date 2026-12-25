@@ -230,7 +230,7 @@ def show_mitra2012_optimized_final(
     """Final summary: Mitra2012, Mitra2016, Tara2016, and Optimized."""
     print("==========================================================")
     print(
-        f"           Final Calculation (Mitra2012)(Mitra2016)(Tara2016)[Optimized RPLA] of {rpla.esopFileName}"
+        f"           Final Calculation (Mitra2012)(Mitra2016)(Tara2016)[NCT prefix sharing] of {rpla.esopFileName}"
     )
     print("==========================================================")
     w_alg = 34
@@ -281,7 +281,7 @@ def show_mitra2012_optimized_final(
             + num(tara2016_calc.quantumCost, w_q)
         )
     print(
-        left("Optimized (template-driven)", w_alg)
+        left("Proposed NCT prefix sharing", w_alg)
         + num(opt_calc.gates, w_g)
         + num(opt_calc.garbages, w_gb)
         + num(opt_calc.ancilla_input_count, w_ai)

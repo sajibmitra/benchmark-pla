@@ -2,7 +2,7 @@
 Mitra2016 RPLA cost model — Algorithms 1–5 from
 "Reversible Programmable Logic Arrays" (Mitra & Rahman).
 
-Distinct from OptimizedRPLACalculation:
+Distinct from the proposed NCT prefix-sharing calculator:
 - Exact Pi ∈ P_QG membership only (no prefix-cube chaining heuristic)
 - AND-plane garbage follows Theorem 2: GB = p + totalLiterals − ndot − q
 - Ancilla (AND) follows Theorem 1: AI = n − t (= realized UMG/UNG gates)
@@ -10,10 +10,10 @@ Distinct from OptimizedRPLACalculation:
 
 from __future__ import annotations
 
-from eda_hub.pages.benchmarks.optimized_rpla_calculation import OptimizedRPLACalculation
+from eda_hub.pages.benchmarks.umg_grid_rpla_calculation import UmgGridRPLACalculation
 
 
-class Mitra2016Calculation(OptimizedRPLACalculation):
+class Mitra2016Calculation(UmgGridRPLACalculation):
     """Paper Mitra2016 (UMG/UNG AND plane + Feynman XOR plane)."""
 
     def andPlane(self, plane_banner="Mitra2016 (paper Algorithms 1–4)"):

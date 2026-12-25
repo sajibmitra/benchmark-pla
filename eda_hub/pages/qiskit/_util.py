@@ -60,6 +60,8 @@ def snapshot_rpla(rpla: Any, *, include_total_literals: bool = False) -> SimpleN
     snap = SimpleNamespace(
         functions=copy.deepcopy(rpla.functions),
         products=copy.deepcopy(rpla.products),
+        esopFileName=getattr(rpla, "esopFileName", ""),
+        totalOutputs=int(getattr(rpla, "totalOutputs", 0) or 0),
     )
     if include_total_literals:
         snap.totalLiterals = int(getattr(rpla, "totalLiterals", 0) or 0)

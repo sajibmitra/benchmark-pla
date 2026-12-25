@@ -74,6 +74,20 @@ def _optimized_ptl(*, n_umg: int, n_ung: int, n_feynman: int) -> dict[str, float
     return {"area_um2": area, "wire_um": wire, "power_w": power}
 
 
+def _nct_ptl(rows: dict[str, dict[str, Any]], *, n_toffoli: int, n_feynman: int) -> dict[str, float | int | None]:
+    """Scale the proposed NCT netlist from the Toffoli and Feynman cost rows."""
+    scaled = _scale_gate_mix(rows, [("TG", n_toffoli), ("FG", n_feynman)])
+    return {
+        "area_um2": scaled.get("area_um2"),
+        "wire_um": scaled.get("wirelength_um"),
+        "power_w": (
+            None
+            if scaled.get("avg_power_1e4_w") is None
+            else float(scaled["avg_power_1e4_w"]) * 1e-4
+        ),
+    }
+
+
 def _critical_delay_ps(depth: int) -> float:
     """Conservative ps bound: depth × max tabulated gate delay (Feynman t_max)."""
     if depth <= 0:
@@ -198,8 +212,7 @@ def _build_technology_costs(
     n_tb_tara: int,
     n_f2g_tara: int,
     n_fey_tara: int,
-    n_umg: int,
-    n_ung: int,
+    n_toffoli: int,
     n_fey_opt: int,
     depth_mitra: int,
     depth_m16: int,
@@ -209,7 +222,7 @@ def _build_technology_costs(
     mitra_weights = [("MUX", n_mux), ("FG", n_fey_mitra)]
     m16_weights = [("UMG", n_umg_m16), ("UNG", n_ung_m16), ("FG", n_fey_m16)]
     tara_weights = [("MUX", n_tb_tara), ("FG", n_f2g_tara + n_fey_tara)]
-    opt_weights = [("UMG", n_umg), ("UNG", n_ung), ("FG", n_fey_opt)]
+    opt_weights = [("TG", n_toffoli), ("FG", n_fey_opt)]
     mitra_gate_keys = [key for key, count in mitra_weights if count > 0]
     m16_gate_keys = [key for key, count in m16_weights if count > 0]
     tara_gate_keys = [key for key, count in tara_weights if count > 0]
@@ -247,7 +260,7 @@ def _build_technology_costs(
                 optimized,
                 depth=depth_opt,
                 rows=rows,
-                gate_keys=opt_gate_keys or ["FG", "UMG", "UNG"],
+                gate_keys=opt_gate_keys or ["FG", "TG"],
             ),
         }
     return technologies
@@ -410,7 +423,7 @@ def _compute_benchmark_esop_cost(
     gate_rows_by_tech: dict[str, dict[str, dict[str, Any]]] | None = None,
 ) -> dict[str, Any]:
     """
-    Return Mitra2012, Mitra2016, Tara2016, and Optimized (template-driven) metrics for one ESOP file.
+    Return Mitra2012, Mitra2016, Tara2016, and proposed NCT prefix-sharing metrics for one ESOP file.
     Technology scaling uses eda_cost_metric_rows when gate_rows_by_tech is supplied.
     """
     esop_file = _resolve_esop_file(suite, category, circuit, filename)
@@ -437,6 +450,8 @@ def _compute_benchmark_esop_cost(
         snapshot = SimpleNamespace(
             functions=copy.deepcopy(rpla.functions),
             products=copy.deepcopy(rpla.products),
+            esopFileName=str(esop_file),
+            totalOutputs=rpla.totalOutputs,
         )
         snapshot_m16 = SimpleNamespace(
             functions=copy.deepcopy(rpla.functions),
@@ -464,7 +479,7 @@ def _compute_benchmark_esop_cost(
             tara2016.andPlane()
             tara2016.xorPlane()
 
-            # Optimized: template-driven prefix reuse (Alg. 4/5 variant).
+            # Proposed: NCT prefix sharing on the fixed cover and literal order.
             optimized = OptimizedRPLACalculation(snapshot, rpla.totalLiterals, quiet=False)
             optimized.andPlane()
             optimized.xorPlane()
@@ -504,15 +519,16 @@ def _compute_benchmark_esop_cost(
         tara_ptl["critical_path_depth"] = depth_tara
         tara_ptl["critical_delay_ps"] = _critical_delay_ps(depth_tara)
 
-        n_umg = int(getattr(optimized, "umg_template_gates", 0))
-        n_ung = int(getattr(optimized, "ung_template_gates", 0))
+        n_toffoli = int(getattr(optimized, "toffoli_and_gates", 0))
+        n_polarity = int(getattr(optimized, "polarity_not_gates", 0))
         n_fey_opt = int(getattr(optimized, "feynman_xor_plane_gates", 0))
-        opt_ptl = _optimized_ptl(n_umg=n_umg, n_ung=n_ung, n_feynman=n_fey_opt)
         depth_opt = _optimized_critical_depth(optimized)
-        opt_ptl["critical_path_depth"] = depth_opt
-        opt_ptl["critical_delay_ps"] = _critical_delay_ps(depth_opt)
 
         gate_rows = gate_rows_by_tech if gate_rows_by_tech is not None else _load_all_technology_gate_rows_sync()
+        ptl_rows = gate_rows.get("pass_transistor") or {}
+        opt_ptl = _nct_ptl(ptl_rows, n_toffoli=n_toffoli, n_feynman=n_fey_opt)
+        opt_ptl["critical_path_depth"] = depth_opt
+        opt_ptl["critical_delay_ps"] = _critical_delay_ps(depth_opt)
         technology_costs = _build_technology_costs(
             gate_rows_by_tech=gate_rows,
             n_mux=n_mux,
@@ -523,8 +539,7 @@ def _compute_benchmark_esop_cost(
             n_tb_tara=n_tb_tara,
             n_f2g_tara=n_f2g_tara,
             n_fey_tara=n_fey_tara,
-            n_umg=n_umg,
-            n_ung=n_ung,
+            n_toffoli=n_toffoli,
             n_fey_opt=n_fey_opt,
             depth_mitra=depth_mitra,
             depth_m16=depth_m16,
@@ -588,10 +603,15 @@ def _compute_benchmark_esop_cost(
                     ),
                 },
                 "optimized": {
-                    "umg_templates": n_umg,
-                    "ung_templates": n_ung,
+                    "toffoli_gates": n_toffoli,
                     "feynman_gates": n_fey_opt,
-                    "note": "Template-driven prefix-cube reuse on Algorithm 4; UMG/UNG + Feynman XOR.",
+                    "polarity_not_gates": n_polarity,
+                    "umg_templates": 0,
+                    "ung_templates": 0,
+                    "note": (
+                        "NCT prefix sharing: one Toffoli per distinct prefix of length at least 2, "
+                        "Feynman XOR plane, polarity NOT gates excluded from GA and QC."
+                    ),
                 },
             },
             "ptl_pass_transistor": {

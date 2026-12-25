@@ -1,0 +1,13 @@
+{
+  "gate": "not",
+  "ngspice_ok": true,
+  "ngspice_error": null,
+  "validation_ok": true,
+  "area_um2": 0.0144,
+  "wirelength_um": 0.0456,
+  "channels": 2,
+  "avg_uw": 0.336,
+  "t_plh_ns": 0.04696036,
+  "t_phl_ns": 0.04696037,
+  "delay_source": "gate transient"
+}

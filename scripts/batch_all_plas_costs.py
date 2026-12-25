@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compute Mitra2016 / Tara2016 / Optimized GA, GB, AI, QC on All_PLAs (+ classic)."""
+"""Compute Mitra2016 / Tara2016 / NCT prefix-sharing GA, GB, AI, QC on All_PLAs (+ classic)."""
 from __future__ import annotations
 
 import copy
@@ -111,7 +111,12 @@ def evaluate(path: Path) -> dict:
 
         snap_m = SimpleNamespace(functions=copy.deepcopy(r.functions), products=copy.deepcopy(r.products))
         snap_t = SimpleNamespace(functions=copy.deepcopy(r.functions), products=copy.deepcopy(r.products))
-        snap_o = SimpleNamespace(functions=copy.deepcopy(r.functions), products=copy.deepcopy(r.products))
+        snap_o = SimpleNamespace(
+            functions=copy.deepcopy(r.functions),
+            products=copy.deepcopy(r.products),
+            esopFileName=str(path),
+            totalOutputs=r.totalOutputs,
+        )
 
         m = Mitra2016Calculation(snap_m, r.totalLiterals, quiet=True)
         m.andPlane()

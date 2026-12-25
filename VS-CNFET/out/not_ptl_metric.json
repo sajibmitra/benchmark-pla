@@ -1,0 +1,31 @@
+{
+  "area_um2": 62.0,
+  "wirelength_um": 28.0,
+  "hpwl_um_est": 148.2785,
+  "p_avg_w": 1.394855e-05,
+  "avg_power_1e4_w": 0.13948549999999998,
+  "t_plh_ps": 3866.478,
+  "t_phl_ps": 4639.775000000001,
+  "simulate_ok": true,
+  "delay": {
+    "t_plh_ns": 3.866478,
+    "t_phl_ns": 4.639775,
+    "t_plh_s": 3.866478e-09,
+    "t_phl_s": 4.639775000000001e-09,
+    "t_plh_ps": 3866.478,
+    "t_phl_ps": 4639.775000000001,
+    "propagation_delay_ns": 4.2531265,
+    "delay_input_node": "va",
+    "delay_output_node": "vp",
+    "delay_inverting": true,
+    "rise_time_s": 3.866478e-09,
+    "fall_time_s": 4.639775000000001e-09,
+    "notes": "Input\u2192output propagation delay (td_plh/td_phl or td_rise/td_fall/td_inv_* on va\u2192vp); matches Cost-Metric tPLH/tPHL columns."
+  },
+  "power": {
+    "average_w": 1.394855e-05,
+    "static_estimate_w": 3.353824e-12,
+    "dynamic_estimate_w": 1.3948546646176e-05,
+    "notes": "Average is time-averaged supply power over .tran (Vdd \u00d7 |I(Vsupply)|). static_estimate uses the final steady window; dynamic_estimate \u2248 average \u2212 static (short-circuit included in average)."
+  }
+}

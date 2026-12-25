@@ -1,0 +1,346 @@
+* rd53_fazel
+.title rd53_fazel
+.control
+pre_osdi /mnt/HC_Volume_105482360/Data/eda/models/cntfet/vscnfet.osdi
+.endc
+.model ncnt vscnfet_1_0_1 FETtype=1 Lg=1e-08 d=1.2e-09 W=6.000000000000001e-08 s=2e-08 tox=3e-9 kox=23 Geomod=1 Rcmod=0 Rs0=3300.0 Lc=12.9e-9 Lext=3.2e-9 Hg=20e-9 kspa=7.5 Efsd=0.258 Vfb=0 SDTmod=0 BTBTmod=0
+.model pcnt vscnfet_1_0_1 FETtype=-1 Lg=1e-08 d=1.2e-09 W=6.000000000000001e-08 s=2e-08 tox=3e-9 kox=23 Geomod=1 Rcmod=0 Rs0=3300.0 Lc=12.9e-9 Lext=3.2e-9 Hg=20e-9 kspa=7.5 Efsd=0.258 Vfb=0 SDTmod=0 BTBTmod=0
+
+.subckt inv a y vdd vss
+Nnd y a vss ncnt
+Npd y a vdd pcnt
+.ends
+.subckt nand2 a b y vdd vss
+Nnd1 y a mid ncnt
+Nnd2 mid b vss ncnt
+Rbleed mid 0 1G
+Npd1 y a vdd pcnt
+Npd2 y b vdd pcnt
+.ends
+.subckt buf2 a y vdd vss
+xi1 a n1 vdd vss inv
+xi2 n1 y vdd vss inv
+.ends
+.subckt xor2 a b y vdd vss
+xn1 a b p1 vdd vss nand2
+xn2 a p1 p2 vdd vss nand2
+xn3 b p1 p3 vdd vss nand2
+xn4 p2 p3 y vdd vss nand2
+.ends
+
+* UMG(a,b,0) from the static-CMOS cell: y = a AND b. The target pin is vss.
+.subckt umg_and a b y vdd vss
+xvp a vp vdd vss buf2
+xxq b vss vq vdd vss xor2
+xinv_a a na vdd vss inv
+xn_ac na vss acn vdd vss nand2
+xinv_ac acn ac vdd vss inv
+xn_ab a b abn vdd vss nand2
+xinv_ab abn ab vdd vss inv
+xxr ac ab y vdd vss xor2
+.ends
+* UNG cell with target vss. y = NOR(a,b), the length-2 double-negative prefix.
+.subckt ung_nor a b y vdd vss
+xvp a vp vdd vss buf2
+xvq b vq vdd vss buf2
+xina a na vdd vss inv
+xinb b nb vdd vss inv
+xn_or na nb orn vdd vss nand2
+xinv_or orn vor vdd vss inv
+xxr vss vor y vdd vss xor2
+.ends
+
+* Toffoli with target 0: y = a AND b. P and Q pass the controls.
+.subckt toffoli_and a b y vdd vss
+xvp a vp vdd vss buf2
+xvq b vq vdd vss buf2
+xnab a b nab vdd vss nand2
+xinv_ab nab vab vdd vss inv
+xxr vss vab y vdd vss xor2
+Cvp vp 0 2f
+Cvq vq 0 2f
+.ends
+* TB/NMG: P=A^B, Q=B&!C ^ A&C, R=!B&C ^ A&!C.
+.subckt tb_gate a b c p q r vdd vss
+xxp a b p vdd vss xor2
+xinv_b b nb vdd vss inv
+xinv_c c nc vdd vss inv
+xn_bnc b nc bncn vdd vss nand2
+xinv_bnc bncn bnc vdd vss inv
+xn_ac a c acn vdd vss nand2
+xinv_ac acn ac vdd vss inv
+xxq bnc ac q vdd vss xor2
+xn_nbc nb c nbcn vdd vss nand2
+xinv_nbc nbcn nbc vdd vss inv
+xn_anc a nc ancn vdd vss nand2
+xinv_anc ancn anc vdd vss inv
+xxr nbc anc r vdd vss xor2
+.ends
+* Feynman double gate: P=A, Q=A^B, R=A^C.
+.subckt f2g a b c p q r vdd vss
+xbp a p vdd vss buf2
+xxq a b q vdd vss xor2
+xxr a c r vdd vss xor2
+.ends
+Vsupply vdd 0 DC 0.8
+Va a 0 DC 0.8
+Vb b 0 DC 0.8
+Vc c 0 DC 0.8
+Vd d 0 PULSE(0 0.8 5n 1n 1n 15n 50n)
+Ve e 0 DC 0.8
+xinv_a a a_n vdd 0 inv
+xinv_b b b_n vdd 0 inv
+xinv_c c c_n vdd 0 inv
+xinv_d d d_n vdd 0 inv
+xinv_e e e_n vdd 0 inv
+xfaz0_2 d e faz0_2 vdd 0 toffoli_and
+Cfaz0_2 faz0_2 0 2f
+xfaz0_3 faz0_2 c_n faz0_3 vdd 0 toffoli_and
+Cfaz0_3 faz0_3 0 2f
+xfaz0_4 faz0_3 b_n faz0_4 vdd 0 toffoli_and
+Cfaz0_4 faz0_4 0 2f
+xfaz1_2 d_n e faz1_2 vdd 0 toffoli_and
+Cfaz1_2 faz1_2 0 2f
+xfaz1_3 faz1_2 c faz1_3 vdd 0 toffoli_and
+Cfaz1_3 faz1_3 0 2f
+xfaz1_4 faz1_3 b_n faz1_4 vdd 0 toffoli_and
+Cfaz1_4 faz1_4 0 2f
+xfaz2_2 d e_n faz2_2 vdd 0 toffoli_and
+Cfaz2_2 faz2_2 0 2f
+xfaz2_3 faz2_2 c faz2_3 vdd 0 toffoli_and
+Cfaz2_3 faz2_3 0 2f
+xfaz2_4 faz2_3 b_n faz2_4 vdd 0 toffoli_and
+Cfaz2_4 faz2_4 0 2f
+xfaz3_2 d_n e faz3_2 vdd 0 toffoli_and
+Cfaz3_2 faz3_2 0 2f
+xfaz3_3 faz3_2 c_n faz3_3 vdd 0 toffoli_and
+Cfaz3_3 faz3_3 0 2f
+xfaz3_4 faz3_3 b faz3_4 vdd 0 toffoli_and
+Cfaz3_4 faz3_4 0 2f
+xfaz4_2 d e_n faz4_2 vdd 0 toffoli_and
+Cfaz4_2 faz4_2 0 2f
+xfaz4_3 faz4_2 c_n faz4_3 vdd 0 toffoli_and
+Cfaz4_3 faz4_3 0 2f
+xfaz4_4 faz4_3 b faz4_4 vdd 0 toffoli_and
+Cfaz4_4 faz4_4 0 2f
+xfaz5_2 d_n e_n faz5_2 vdd 0 toffoli_and
+Cfaz5_2 faz5_2 0 2f
+xfaz5_3 faz5_2 c faz5_3 vdd 0 toffoli_and
+Cfaz5_3 faz5_3 0 2f
+xfaz5_4 faz5_3 b faz5_4 vdd 0 toffoli_and
+Cfaz5_4 faz5_4 0 2f
+xfaz6_2 d e faz6_2 vdd 0 toffoli_and
+Cfaz6_2 faz6_2 0 2f
+xfaz6_3 faz6_2 c faz6_3 vdd 0 toffoli_and
+Cfaz6_3 faz6_3 0 2f
+xfaz6_4 faz6_3 b faz6_4 vdd 0 toffoli_and
+Cfaz6_4 faz6_4 0 2f
+xfaz7_2 d e faz7_2 vdd 0 toffoli_and
+Cfaz7_2 faz7_2 0 2f
+xfaz7_3 faz7_2 c_n faz7_3 vdd 0 toffoli_and
+Cfaz7_3 faz7_3 0 2f
+xfaz7_4 faz7_3 a_n faz7_4 vdd 0 toffoli_and
+Cfaz7_4 faz7_4 0 2f
+xfaz8_2 d_n e faz8_2 vdd 0 toffoli_and
+Cfaz8_2 faz8_2 0 2f
+xfaz8_3 faz8_2 c faz8_3 vdd 0 toffoli_and
+Cfaz8_3 faz8_3 0 2f
+xfaz8_4 faz8_3 a_n faz8_4 vdd 0 toffoli_and
+Cfaz8_4 faz8_4 0 2f
+xfaz9_2 d e_n faz9_2 vdd 0 toffoli_and
+Cfaz9_2 faz9_2 0 2f
+xfaz9_3 faz9_2 c faz9_3 vdd 0 toffoli_and
+Cfaz9_3 faz9_3 0 2f
+xfaz9_4 faz9_3 a_n faz9_4 vdd 0 toffoli_and
+Cfaz9_4 faz9_4 0 2f
+xfaz10_2 d e faz10_2 vdd 0 toffoli_and
+Cfaz10_2 faz10_2 0 2f
+xfaz10_3 faz10_2 a_n faz10_3 vdd 0 toffoli_and
+Cfaz10_3 faz10_3 0 2f
+xfaz10_4 faz10_3 b_n faz10_4 vdd 0 toffoli_and
+Cfaz10_4 faz10_4 0 2f
+xfaz11_2 d_n e faz11_2 vdd 0 toffoli_and
+Cfaz11_2 faz11_2 0 2f
+xfaz11_3 faz11_2 c_n faz11_3 vdd 0 toffoli_and
+Cfaz11_3 faz11_3 0 2f
+xfaz11_4 faz11_3 a_n faz11_4 vdd 0 toffoli_and
+Cfaz11_4 faz11_4 0 2f
+xfaz11_5 faz11_4 b_n faz11_5 vdd 0 toffoli_and
+Cfaz11_5 faz11_5 0 2f
+xfaz12_2 d e_n faz12_2 vdd 0 toffoli_and
+Cfaz12_2 faz12_2 0 2f
+xfaz12_3 faz12_2 c_n faz12_3 vdd 0 toffoli_and
+Cfaz12_3 faz12_3 0 2f
+xfaz12_4 faz12_3 a_n faz12_4 vdd 0 toffoli_and
+Cfaz12_4 faz12_4 0 2f
+xfaz12_5 faz12_4 b_n faz12_5 vdd 0 toffoli_and
+Cfaz12_5 faz12_5 0 2f
+xfaz13_2 d_n e_n faz13_2 vdd 0 toffoli_and
+Cfaz13_2 faz13_2 0 2f
+xfaz13_3 faz13_2 c faz13_3 vdd 0 toffoli_and
+Cfaz13_3 faz13_3 0 2f
+xfaz13_4 faz13_3 a_n faz13_4 vdd 0 toffoli_and
+Cfaz13_4 faz13_4 0 2f
+xfaz13_5 faz13_4 b_n faz13_5 vdd 0 toffoli_and
+Cfaz13_5 faz13_5 0 2f
+xfaz14_2 d e faz14_2 vdd 0 toffoli_and
+Cfaz14_2 faz14_2 0 2f
+xfaz14_3 faz14_2 c faz14_3 vdd 0 toffoli_and
+Cfaz14_3 faz14_3 0 2f
+xfaz14_4 faz14_3 a_n faz14_4 vdd 0 toffoli_and
+Cfaz14_4 faz14_4 0 2f
+xfaz14_5 faz14_4 b_n faz14_5 vdd 0 toffoli_and
+Cfaz14_5 faz14_5 0 2f
+xfaz15_2 d_n e_n faz15_2 vdd 0 toffoli_and
+Cfaz15_2 faz15_2 0 2f
+xfaz15_3 faz15_2 c_n faz15_3 vdd 0 toffoli_and
+Cfaz15_3 faz15_3 0 2f
+xfaz15_4 faz15_3 a_n faz15_4 vdd 0 toffoli_and
+Cfaz15_4 faz15_4 0 2f
+xfaz15_5 faz15_4 b faz15_5 vdd 0 toffoli_and
+Cfaz15_5 faz15_5 0 2f
+xfaz16_2 d e faz16_2 vdd 0 toffoli_and
+Cfaz16_2 faz16_2 0 2f
+xfaz16_3 faz16_2 c_n faz16_3 vdd 0 toffoli_and
+Cfaz16_3 faz16_3 0 2f
+xfaz16_4 faz16_3 a_n faz16_4 vdd 0 toffoli_and
+Cfaz16_4 faz16_4 0 2f
+xfaz16_5 faz16_4 b faz16_5 vdd 0 toffoli_and
+Cfaz16_5 faz16_5 0 2f
+xfaz17_2 d_n e faz17_2 vdd 0 toffoli_and
+Cfaz17_2 faz17_2 0 2f
+xfaz17_3 faz17_2 c faz17_3 vdd 0 toffoli_and
+Cfaz17_3 faz17_3 0 2f
+xfaz17_4 faz17_3 a_n faz17_4 vdd 0 toffoli_and
+Cfaz17_4 faz17_4 0 2f
+xfaz17_5 faz17_4 b faz17_5 vdd 0 toffoli_and
+Cfaz17_5 faz17_5 0 2f
+xfaz18_2 d e_n faz18_2 vdd 0 toffoli_and
+Cfaz18_2 faz18_2 0 2f
+xfaz18_3 faz18_2 c faz18_3 vdd 0 toffoli_and
+Cfaz18_3 faz18_3 0 2f
+xfaz18_4 faz18_3 a_n faz18_4 vdd 0 toffoli_and
+Cfaz18_4 faz18_4 0 2f
+xfaz18_5 faz18_4 b faz18_5 vdd 0 toffoli_and
+Cfaz18_5 faz18_5 0 2f
+xfaz19_2 d_n e faz19_2 vdd 0 toffoli_and
+Cfaz19_2 faz19_2 0 2f
+xfaz19_3 faz19_2 c_n faz19_3 vdd 0 toffoli_and
+Cfaz19_3 faz19_3 0 2f
+xfaz19_4 faz19_3 a faz19_4 vdd 0 toffoli_and
+Cfaz19_4 faz19_4 0 2f
+xfaz20_2 d e_n faz20_2 vdd 0 toffoli_and
+Cfaz20_2 faz20_2 0 2f
+xfaz20_3 faz20_2 c_n faz20_3 vdd 0 toffoli_and
+Cfaz20_3 faz20_3 0 2f
+xfaz20_4 faz20_3 a faz20_4 vdd 0 toffoli_and
+Cfaz20_4 faz20_4 0 2f
+xfaz21_2 d_n e_n faz21_2 vdd 0 toffoli_and
+Cfaz21_2 faz21_2 0 2f
+xfaz21_3 faz21_2 c faz21_3 vdd 0 toffoli_and
+Cfaz21_3 faz21_3 0 2f
+xfaz21_4 faz21_3 a faz21_4 vdd 0 toffoli_and
+Cfaz21_4 faz21_4 0 2f
+xfaz22_2 d e faz22_2 vdd 0 toffoli_and
+Cfaz22_2 faz22_2 0 2f
+xfaz22_3 faz22_2 c faz22_3 vdd 0 toffoli_and
+Cfaz22_3 faz22_3 0 2f
+xfaz22_4 faz22_3 a faz22_4 vdd 0 toffoli_and
+Cfaz22_4 faz22_4 0 2f
+xfaz23_2 d_n e_n faz23_2 vdd 0 toffoli_and
+Cfaz23_2 faz23_2 0 2f
+xfaz23_3 faz23_2 c_n faz23_3 vdd 0 toffoli_and
+Cfaz23_3 faz23_3 0 2f
+xfaz23_4 faz23_3 a faz23_4 vdd 0 toffoli_and
+Cfaz23_4 faz23_4 0 2f
+xfaz23_5 faz23_4 b_n faz23_5 vdd 0 toffoli_and
+Cfaz23_5 faz23_5 0 2f
+xfaz24_2 d e faz24_2 vdd 0 toffoli_and
+Cfaz24_2 faz24_2 0 2f
+xfaz24_3 faz24_2 c_n faz24_3 vdd 0 toffoli_and
+Cfaz24_3 faz24_3 0 2f
+xfaz24_4 faz24_3 a faz24_4 vdd 0 toffoli_and
+Cfaz24_4 faz24_4 0 2f
+xfaz24_5 faz24_4 b_n faz24_5 vdd 0 toffoli_and
+Cfaz24_5 faz24_5 0 2f
+xfaz25_2 d_n e faz25_2 vdd 0 toffoli_and
+Cfaz25_2 faz25_2 0 2f
+xfaz25_3 faz25_2 c faz25_3 vdd 0 toffoli_and
+Cfaz25_3 faz25_3 0 2f
+xfaz25_4 faz25_3 a faz25_4 vdd 0 toffoli_and
+Cfaz25_4 faz25_4 0 2f
+xfaz25_5 faz25_4 b_n faz25_5 vdd 0 toffoli_and
+Cfaz25_5 faz25_5 0 2f
+xfaz26_2 d e_n faz26_2 vdd 0 toffoli_and
+Cfaz26_2 faz26_2 0 2f
+xfaz26_3 faz26_2 c faz26_3 vdd 0 toffoli_and
+Cfaz26_3 faz26_3 0 2f
+xfaz26_4 faz26_3 a faz26_4 vdd 0 toffoli_and
+Cfaz26_4 faz26_4 0 2f
+xfaz26_5 faz26_4 b_n faz26_5 vdd 0 toffoli_and
+Cfaz26_5 faz26_5 0 2f
+xfaz27_2 d_n e_n faz27_2 vdd 0 toffoli_and
+Cfaz27_2 faz27_2 0 2f
+xfaz27_3 faz27_2 a faz27_3 vdd 0 toffoli_and
+Cfaz27_3 faz27_3 0 2f
+xfaz27_4 faz27_3 b faz27_4 vdd 0 toffoli_and
+Cfaz27_4 faz27_4 0 2f
+xfaz28_2 d e faz28_2 vdd 0 toffoli_and
+Cfaz28_2 faz28_2 0 2f
+xfaz28_3 faz28_2 a faz28_3 vdd 0 toffoli_and
+Cfaz28_3 faz28_3 0 2f
+xfaz28_4 faz28_3 b faz28_4 vdd 0 toffoli_and
+Cfaz28_4 faz28_4 0 2f
+xfaz29_2 d_n e faz29_2 vdd 0 toffoli_and
+Cfaz29_2 faz29_2 0 2f
+xfaz29_3 faz29_2 c_n faz29_3 vdd 0 toffoli_and
+Cfaz29_3 faz29_3 0 2f
+xfaz29_4 faz29_3 a faz29_4 vdd 0 toffoli_and
+Cfaz29_4 faz29_4 0 2f
+xfaz29_5 faz29_4 b faz29_5 vdd 0 toffoli_and
+Cfaz29_5 faz29_5 0 2f
+xfaz30_2 d e_n faz30_2 vdd 0 toffoli_and
+Cfaz30_2 faz30_2 0 2f
+xfaz30_3 faz30_2 c_n faz30_3 vdd 0 toffoli_and
+Cfaz30_3 faz30_3 0 2f
+xfaz30_4 faz30_3 a faz30_4 vdd 0 toffoli_and
+Cfaz30_4 faz30_4 0 2f
+xfaz30_5 faz30_4 b faz30_5 vdd 0 toffoli_and
+Cfaz30_5 faz30_5 0 2f
+xfaz31_2 e c faz31_2 vdd 0 toffoli_and
+Cfaz31_2 faz31_2 0 2f
+xfaz31_3 faz31_2 a faz31_3 vdd 0 toffoli_and
+Cfaz31_3 faz31_3 0 2f
+xfaz31_4 faz31_3 b faz31_4 vdd 0 toffoli_and
+Cfaz31_4 faz31_4 0 2f
+xfaz32_2 d_n e_n faz32_2 vdd 0 toffoli_and
+Cfaz32_2 faz32_2 0 2f
+xfaz32_3 faz32_2 c faz32_3 vdd 0 toffoli_and
+Cfaz32_3 faz32_3 0 2f
+xfaz32_4 faz32_3 a faz32_4 vdd 0 toffoli_and
+Cfaz32_4 faz32_4 0 2f
+xfaz32_5 faz32_4 b faz32_5 vdd 0 toffoli_and
+Cfaz32_5 faz32_5 0 2f
+xfaz33_2 d c faz33_2 vdd 0 toffoli_and
+Cfaz33_2 faz33_2 0 2f
+xfaz33_3 faz33_2 a faz33_3 vdd 0 toffoli_and
+Cfaz33_3 faz33_3 0 2f
+xfaz33_4 faz33_3 b faz33_4 vdd 0 toffoli_and
+Cfaz33_4 faz33_4 0 2f
+xfaz34_2 d e faz34_2 vdd 0 toffoli_and
+Cfaz34_2 faz34_2 0 2f
+xfaz34_3 faz34_2 c faz34_3 vdd 0 toffoli_and
+Cfaz34_3 faz34_3 0 2f
+xfaz34_4 faz34_3 a faz34_4 vdd 0 toffoli_and
+Cfaz34_4 faz34_4 0 2f
+xfaz34_5 faz34_4 b faz34_5 vdd 0 toffoli_and
+Cfaz34_5 faz34_5 0 2f
+.tran 5p 45n 0 5p
+.option reltol=1e-3 method=gear maxord=2 gmin=1e-12 cshunt=1e-15 rshunt=1e12 itl4=200
+.measure tran td_inv_r TRIG v(d) VAL=0.4 RISE=1 TARG v(faz34_5) VAL=0.4 FALL=1
+.measure tran td_inv_f TRIG v(d) VAL=0.4 FALL=1 TARG v(faz34_5) VAL=0.4 RISE=1
+.measure tran td_same_r TRIG v(d) VAL=0.4 RISE=1 TARG v(faz34_5) VAL=0.4 RISE=1
+.measure tran td_same_f TRIG v(d) VAL=0.4 FALL=1 TARG v(faz34_5) VAL=0.4 FALL=1
+.measure tran pavg AVG PAR('v(vdd)*abs(i(Vsupply))') FROM=4n TO=40n
+.end
+

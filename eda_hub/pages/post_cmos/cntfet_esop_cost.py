@@ -1,32 +1,30 @@
-"""Algorithm 5 CNFET cost of a fixed ESOP cover.
+"""NCT prefix-sharing CNFET inventory of a fixed ESOP cover.
 
-ConstructCNFETDatapath places one UMG site (88 CNFETs) or one UNG+X site
-(40 CNFETs) on every length >= 2 prefix edge. A length-2 edge whose two
-literals are both negative is the UNG+X site. Independent chains repeat that
-edge on every product. Prefix-Cube sharing instantiates each ordered prefix
-once. Area, power, and delay follow the manuscript's Tong calibration.
+ConstructCNFETDatapath places one Toffoli at every prefix of length at least 2
+and one polarity inverter on each negative literal used as a Toffoli control.
+A Toffoli has 30 VS-CNFET devices and a polarity inverter has 2. Independent
+chains repeat a prefix on every product. Shared NCT prefixes instantiate each
+ordered prefix once. This count does not run ngspice and does not scale a
+Tong cell constant.
 """
 from __future__ import annotations
 
 from pathlib import Path
 from typing import Any
 
+from eda_hub.pages.benchmarks.nct_prefix_sharing import (
+    independent_toffoli,
+    ledger_from_products,
+    polarity_controls,
+    prefix_nodes,
+)
 from eda_hub.shared.benchmark_paths import esop_pla_dir
 
-UMG_CNFETS = 88
-UNG_CNFETS = 40
-# Reference UMG cell used to calibrate per-CNFET area and power.
-A_UMG_UM2 = 0.2153
-P_UMG_W = 0.013e-4
-TAU_NS = 64.395
-A_PER_CNFET = A_UMG_UM2 / UMG_CNFETS
-P_PER_CNFET_W = P_UMG_W / UMG_CNFETS
+TOFFOLI_CNFETS = 30
+POLARITY_CNFETS = 2
 
 # The Qiskit audit keeps this published order for the running example.
 MISEX1_ORDER = (1, 2, 0, 3, 5, 4, 6, 7)
-# Manuscript EXOR-plane and control count for misex1. It is the same on both
-# realizations because the incidence list does not change with sharing.
-MISEX1_N_OTHER = 776
 
 MCNC20: tuple[str, ...] = (
     "alu4",
@@ -138,70 +136,58 @@ def _literal_name(index: int, labels: list[str] | None, inputs: int) -> str:
     return _index_name(index, inputs)
 
 
-def _count_sites(products: dict[str, int], order: tuple[int, ...], *, share: bool) -> dict[str, int]:
-    terms = {
-        cube: tuple((j, int(cube[j])) for j in order if cube[j] != "-")
-        for cube in products
+def _product_list(products: dict[str, int]) -> list[tuple[str, int]]:
+    return list(products.items())
+
+
+def _count_sites(name: str, products: dict[str, int], *, share: bool) -> dict[str, int]:
+    rows = _product_list(products)
+    n = len(next(iter(products))) if products else 0
+    row = ledger_from_products(name, n, 1, rows) if rows else {
+        "toffoli": 0,
+        "independent_toffoli": 0,
+        "polarity_not": 0,
+        "and_depth": 0,
+        "order": [],
     }
-    keys: list[tuple[tuple[int, int], ...]] = []
-    if share:
-        seen: set[tuple[tuple[int, int], ...]] = set()
-        for full in terms.values():
-            for length in range(2, len(full) + 1):
-                key = full[:length]
-                if key not in seen:
-                    seen.add(key)
-                    keys.append(key)
+    if rows:
+        order = tuple(row["order"])
+        nodes = prefix_nodes(rows, order)
+        polarity = len(polarity_controls(nodes))
     else:
-        for full in terms.values():
-            keys.extend(full[:length] for length in range(2, len(full) + 1))
-    umg = ung = 0
-    for key in keys:
-        if len(key) == 2 and key[0][1] == 0 and key[1][1] == 0:
-            ung += 1
-        else:
-            umg += 1
-    depth = max((len(full) - 1 for full in terms.values()), default=0)
+        polarity = 0
+    toffoli = int(row["toffoli"] if share else independent_toffoli(rows))
+    n_vs = TOFFOLI_CNFETS * toffoli + POLARITY_CNFETS * polarity
     return {
-        "n_umg": umg,
-        "n_ung": ung,
-        "sites": umg + ung,
-        "n_prefix": UMG_CNFETS * umg + UNG_CNFETS * ung,
-        "and_depth": max(depth, 0),
+        "n_umg": 0,
+        "n_ung": 0,
+        "n_toffoli": toffoli,
+        "n_polarity": polarity,
+        "sites": toffoli,
+        "n_prefix": toffoli,
+        "n_vs": n_vs,
+        "and_depth": int(row["and_depth"]),
     }
 
 
-def _scaled(n_cnfet: int, and_depth: int) -> dict[str, float]:
-    delay_ns = (2 * and_depth + 1) * TAU_NS
+def _side(stats: dict[str, int]) -> dict[str, Any]:
     return {
-        "n_cnfet": n_cnfet,
-        "area_um2": round(A_PER_CNFET * n_cnfet, 2),
-        "power_mw": round(P_PER_CNFET_W * n_cnfet * 1e3, 3),
-        "delay_ns": round(delay_ns, 1),
-    }
-
-
-def _side(stats: dict[str, int], n_other: int | None) -> dict[str, Any]:
-    prefix = _scaled(stats["n_prefix"], stats["and_depth"])
-    out: dict[str, Any] = {
         "n_umg": stats["n_umg"],
         "n_ung": stats["n_ung"],
+        "n_toffoli": stats["n_toffoli"],
+        "n_polarity": stats["n_polarity"],
         "sites": stats["sites"],
         "n_prefix": stats["n_prefix"],
+        "n_vs": stats["n_vs"],
         "and_depth": stats["and_depth"],
-        "prefix_area_um2": prefix["area_um2"],
-        "prefix_power_mw": prefix["power_mw"],
-        "delay_ns": prefix["delay_ns"],
-        "n_other": n_other,
+        "prefix_area_um2": None,
+        "prefix_power_mw": None,
+        "delay_ns": None,
+        "n_other": None,
+        "n_cnfet": stats["n_vs"],
+        "area_um2": None,
+        "power_mw": None,
     }
-    if n_other is not None:
-        full = _scaled(stats["n_prefix"] + n_other, stats["and_depth"])
-        out.update(
-            n_cnfet=full["n_cnfet"],
-            area_um2=full["area_um2"],
-            power_mw=full["power_mw"],
-        )
-    return out
 
 
 def _incidences(products: dict[str, int], outputs: int) -> int:
@@ -218,13 +204,12 @@ def compute_cover_cost(name: str) -> dict[str, Any]:
     order = literal_order(path.stem, cover["inputs"], products)
     names = _named_labels(cover["labels"], cover["inputs"])
     labels = [_literal_name(i, names, cover["inputs"]) for i in order]
-    independent = _count_sites(products, order, share=False)
-    shared = _count_sites(products, order, share=True)
-    n_other = MISEX1_N_OTHER if path.stem == "misex1" else None
-    ind = _side(independent, n_other)
-    sh = _side(shared, n_other)
-    delta = ind["n_prefix"] - sh["n_prefix"]
-    reduction = round(100.0 * delta / ind["n_prefix"], 1) if ind["n_prefix"] else 0.0
+    independent = _count_sites(path.stem, products, share=False)
+    shared = _count_sites(path.stem, products, share=True)
+    ind = _side(independent)
+    sh = _side(shared)
+    delta = ind["n_toffoli"] - sh["n_toffoli"]
+    reduction = round(100.0 * delta / ind["n_toffoli"], 1) if ind["n_toffoli"] else 0.0
     row = {
         "benchmark": path.stem,
         "path": str(path),
@@ -252,52 +237,28 @@ def _report(row: dict[str, Any]) -> str:
     ind = row["independent"]
     sh = row["shared"]
     lines = [
-        f"Algorithm 5 — ConstructCNFETDatapath on {row['benchmark']}",
+        f"ConstructCNFETDatapath — NCT prefix sharing on {row['benchmark']}",
         "Fixed ESOP cover from benchmarks/esop-pla. Identical cubes are XOR-merged.",
         f"Cover: {row['inputs']} inputs, {row['outputs']} outputs, "
         f"{row['products']} products, {row['incidences']} product-output incidences.",
         f"Literal order ({row['order_rule']}): {', '.join(row['literal_order'])}.",
         "",
-        "Each length >= 2 prefix edge is one site. A length-2 double-negative edge",
-        f"is a UNG+X site ({UNG_CNFETS} CNFETs). Every other edge is a UMG site ({UMG_CNFETS} CNFETs).",
-        "Independent chains repeat an edge on every product. Sharing keeps one site",
-        "per distinct ordered prefix.",
+        "Each prefix of length at least 2 is one Toffoli site.",
+        f"A Toffoli has {TOFFOLI_CNFETS} VS-CNFET devices. A polarity inverter has {POLARITY_CNFETS}.",
+        "Independent Toffoli chains repeat a prefix on every product.",
+        "Shared NCT prefixes keep one Toffoli per distinct ordered prefix.",
+        "Polarity inverters are counted once per negative literal used as a control.",
         "",
-        f"Independent: N_UMG={ind['n_umg']}, N_UNG={ind['n_ung']}, "
-        f"N_prefix={ind['n_prefix']}.",
-        f"Shared:      N_UMG={sh['n_umg']}, N_UNG={sh['n_ung']}, "
-        f"N_prefix={sh['n_prefix']}.",
-        f"N_prefix = {UMG_CNFETS}*N_UMG + {UNG_CNFETS}*N_UNG.",
-        f"Sharing removes {row['delta_n_prefix']} prefix CNFETs ({row['reduction_percent']}%).",
+        f"Independent: N_TOF={ind['n_toffoli']}, N_pol={ind['n_polarity']}, "
+        f"N_VS={ind['n_vs']}.",
+        f"Shared:      N_TOF={sh['n_toffoli']}, N_pol={sh['n_polarity']}, "
+        f"N_VS={sh['n_vs']}.",
+        f"N_VS = {TOFFOLI_CNFETS}*N_TOF + {POLARITY_CNFETS}*N_pol.",
+        f"Sharing removes {row['delta_n_prefix']} Toffoli sites ({row['reduction_percent']}%).",
         "",
-        f"AND depth D = {ind['and_depth']}. Delay does not change with sharing:",
-        f"T_C = (2*D + 1) * {TAU_NS} ns = {ind['delay_ns']} ns.",
-        f"Prefix-plane area  a_C*N_prefix: {ind['prefix_area_um2']} µm² independent, "
-        f"{sh['prefix_area_um2']} µm² shared.",
-        f"Prefix-plane power p_C*N_prefix: {ind['prefix_power_mw']} mW independent, "
-        f"{sh['prefix_power_mw']} mW shared.",
-        f"a_C = {A_UMG_UM2}/{UMG_CNFETS} µm², p_C = {P_UMG_W}/{UMG_CNFETS} W.",
+        "Area, power, and delay are left blank. This inventory does not run ngspice",
+        "and does not scale a reference-cell constant.",
     ]
-    if ind["n_other"] is not None:
-        lines.extend(
-            [
-                "",
-                f"misex1 EXOR plane and controls are the published N_other={ind['n_other']},",
-                "identical for both realizations.",
-                f"N_CNFET = N_prefix + N_other: {ind['n_cnfet']} independent, {sh['n_cnfet']} shared.",
-                f"Full area:  {ind['area_um2']} µm² independent, {sh['area_um2']} µm² shared.",
-                f"Full power: {ind['power_mw']} mW independent, {sh['power_mw']} mW shared.",
-            ]
-        )
-    else:
-        lines.extend(
-            [
-                "",
-                "N_other (EXOR trees, polarity loads, bank enables, accumulators) is the",
-                "same on both sides, so it cancels in the sharing reduction. The manuscript",
-                "publishes that count for misex1 only; this cover reports the prefix plane.",
-            ]
-        )
     return "\n".join(lines)
 
 
@@ -325,7 +286,7 @@ def list_esop_covers() -> list[dict[str, Any]]:
 
 def compute_mcnc20_table() -> dict[str, Any]:
     rows = [compute_cover_cost(name) for name in MCNC20]
-    reductions = [row["reduction_percent"] for row in rows if row["independent"]["n_prefix"]]
+    reductions = [row["reduction_percent"] for row in rows if row["independent"]["n_toffoli"]]
     mean_reduction = round(sum(reductions) / len(reductions), 1) if reductions else 0.0
     def _mean(key: str, side: str) -> float:
         return round(sum(row[side][key] for row in rows) / len(rows), 1)
@@ -338,6 +299,8 @@ def compute_mcnc20_table() -> dict[str, Any]:
             "shared_sites": _mean("sites", "shared"),
             "independent_n_prefix": _mean("n_prefix", "independent"),
             "shared_n_prefix": _mean("n_prefix", "shared"),
+            "independent_toffoli": _mean("n_toffoli", "independent"),
+            "shared_toffoli": _mean("n_toffoli", "shared"),
             "reduction_percent": mean_reduction,
         },
     }

@@ -1,6 +1,6 @@
 # Benchmark Analysis
 
-**Prefix-Cube Sharing for Reversible PLA Synthesis: Gate-Minimal AND-Plane Mapping Across Quantum and Post-CMOS Technologies**
+**NCT Prefix Sharing for Reversible PLA Synthesis**
 
 Python package (`eda_hub`) that scores **benchmark PLA/ESOP circuits** with reversible-logic and Qiskit cost algorithms. External EDA programs (ABC, Yosys, OpenROAD, and others) are **not inside this repository**. They must be installed on the same machine, in the **parent folder of this repository**.
 
@@ -28,7 +28,7 @@ benchmarks/mcnc/Combinational/pla/All_PLAs/<name>.pla    # source PLA ON-sets
 | OS | Linux or macOS |
 | Python | 3.10 or newer |
 | Benchmarks | Folder `benchmarks/` in this repository (run `./scripts/download_data.sh` if it is empty) |
-| Library RPLA costs (Mitra / Tara / Optimized) | Python only |
+| Library RPLA costs (Mitra / Tara / NCT prefix sharing) | Python only |
 | Qiskit methodologies | Python and Qiskit (`pip install -e '.[qiskit]'`) |
 | SOP→ESOP, CMOS, PTL, post-CMOS flows | Host EDA programs in the parent folder of this repository (see below) |
 
@@ -108,7 +108,7 @@ Follow each project’s own install docs. Keep the resulting binaries inside the
 
 ## Algorithms and how to run them
 
-### 1. Library RPLA costs — Mitra2016 / Tara2016 / Optimized (Prefix Cube)
+### 1. Library RPLA costs — Mitra2016 / Tara2016 / NCT prefix sharing
 
 Python only. Metrics: gates (GA), garbage (GB), ancilla (AI), quantum cost (QC).
 
@@ -153,12 +153,12 @@ print("Tara2016", t.gates, t.garbages, t.ancilla_input_count, t.quantumCost)
 
 o = OptimizedRPLACalculation(snap(), rpla.totalLiterals, quiet=True)
 o.andPlane(); o.xorPlane()
-print("Optimized", o.gates, o.garbages, o.ancilla_input_count, o.quantumCost)
+print("NCT prefix sharing", o.gates, o.garbages, o.ancilla_input_count, o.quantumCost)
 ```
 
 Code: `eda_hub/pages/benchmarks/`.
 
-### 2. Qiskit methodologies — standard / UMG-UNG / Gaur2024 / Zhou2026
+### 2. Qiskit methodologies — standard / NCT prefix sharing / Gaur2024 / Zhou2026
 
 Needs Qiskit.
 
@@ -184,7 +184,7 @@ python scripts/run_qiskit_analysis.py --circuit misex1
 | Key | What it measures |
 |---|---|
 | `standard_quantum` | CX + CCX count (weight 1) after transpile |
-| `umg_ung` | CX + 5×(UMG + UNG) |
+| `umg_ung` | NCT prefix sharing: CX + 5×CCX |
 | `gaur2024` | FOM = qubit width × Toffoli depth |
 | `zhou2026` | Zhou cost model `C` (microseconds) / LNN routing |
 

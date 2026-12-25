@@ -227,6 +227,126 @@ def build_esop_umg_ung_circuit(rpla: Any):
     return qc, meta
 
 
+def build_esop_nct_prefix_circuit(rpla: Any):
+    """Clean NCT prefix-sharing circuit: shared Toffoli trie, XOR, then uncompute."""
+    ensure_qiskit()
+    from qiskit import QuantumCircuit
+
+    from eda_hub.pages.benchmarks.nct_prefix_sharing import (
+        cover_name,
+        ledger_from_rpla,
+        ordered_literals,
+        products_from_rpla,
+    )
+
+    n_in = _primary_input_count(rpla)
+    n_out = len(list(getattr(rpla, "functions", None) or []))
+    if n_in <= 0 or n_out <= 0:
+        raise QiskitRealizationError("ESOP plane is empty; cannot build a quantum circuit")
+    name = cover_name(getattr(rpla, "esopFileName", ""))
+    row = ledger_from_rpla(rpla, n_in, name=name)
+    products = products_from_rpla(rpla, n_in, n_out)
+    order = tuple(row["order"])
+    prefixes = []
+    seen = set()
+    for cube, _ in products:
+        full = ordered_literals(cube, order)
+        for length in range(2, len(full) + 1):
+            key = full[:length]
+            if key not in seen:
+                seen.add(key)
+                prefixes.append(key)
+    prefixes.sort(key=lambda key: (len(key), key))
+    rails = {key: n_in + i for i, key in enumerate(prefixes)}
+    q_out0 = n_in + len(prefixes)
+    n_qubits = q_out0 + n_out
+    qc = QuantumCircuit(n_qubits, name="esop_nct_prefix")
+
+    def _emit_and(forward: list) -> None:
+        for prefix in prefixes:
+            target = rails[prefix]
+            literal, polarity = prefix[-1]
+            if len(prefix) == 2:
+                parent, parent_polarity = prefix[0]
+            else:
+                parent, parent_polarity = rails[prefix[:-1]], 1
+            negative = []
+            if parent_polarity == 0:
+                negative.append(parent)
+            if polarity == 0:
+                negative.append(literal)
+            for wire in negative:
+                qc.x(wire)
+            qc.ccx(parent, literal, target)
+            for wire in reversed(negative):
+                qc.x(wire)
+            forward.append(prefix)
+
+    _emit_and([])
+    n_cx = 0
+    n_x = 0
+    for cube, mask in products:
+        full = ordered_literals(cube, order)
+        for j in range(n_out):
+            if not mask & (1 << (n_out - 1 - j)):
+                continue
+            out_q = q_out0 + j
+            if not full:
+                qc.x(out_q)
+                n_x += 1
+            elif len(full) == 1:
+                wire, bit = full[0]
+                if not bit:
+                    qc.x(wire)
+                    n_x += 1
+                qc.cx(wire, out_q)
+                n_cx += 1
+                if not bit:
+                    qc.x(wire)
+                    n_x += 1
+            else:
+                qc.cx(rails[full], out_q)
+                n_cx += 1
+    for prefix in reversed(prefixes):
+        target = rails[prefix]
+        literal, polarity = prefix[-1]
+        if len(prefix) == 2:
+            parent, parent_polarity = prefix[0]
+        else:
+            parent, parent_polarity = rails[prefix[:-1]], 1
+        negative = []
+        if parent_polarity == 0:
+            negative.append(parent)
+        if polarity == 0:
+            negative.append(literal)
+        for wire in negative:
+            qc.x(wire)
+        qc.ccx(parent, literal, target)
+        for wire in reversed(negative):
+            qc.x(wire)
+
+    # Count polarity X gates from the finished circuit.
+    ops = qc.count_ops()
+    meta = {
+        "num_qubits": n_qubits,
+        "num_inputs": n_in,
+        "num_products": len(products),
+        "num_outputs": n_out,
+        "num_and_temps": len(prefixes),
+        "ancilla_inputs": len(prefixes) + n_out,
+        "garbages": len(prefixes),
+        "x_gates": int(ops.get("x", 0)),
+        "cnot_gates": int(ops.get("cx", 0)),
+        "toffoli_gates": int(ops.get("ccx", 0)),
+        "umg_templates": 0,
+        "ung_templates": 0,
+        "and_style": "nct_prefix",
+        "logical_toffoli": int(row["toffoli"]),
+        "polarity_not": int(row["polarity_not"]),
+    }
+    return qc, meta
+
+
 def circuit_to_qiskit_source(qc: Any, *, max_lines: int = 400) -> str:
     """Render a QuantumCircuit as importable Qiskit Python (truncated if huge)."""
     ensure_qiskit()

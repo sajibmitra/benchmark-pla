@@ -49,7 +49,7 @@ def latex_table(rows):
     lines = [
         r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcr*{14}{r}@{}}", r"\toprule",
         r" & & & \multicolumn{7}{c}{Existing: NCT chains~\cite{shende2006,fazel2007esop}}"
-        r" & \multicolumn{7}{c}{Proposed: UMG/UNG prefix trie} \\",
+        r" & \multicolumn{7}{c}{Proposed: NCT prefix sharing} \\",
         r"\cmidrule(lr){4-10}\cmidrule(lr){11-17}",
         r"Cover & Pair ranks & Shared & $R_z$ & SX & CZ & X & $G$ & $D$ & $Q$"
         r" & $R_z$ & SX & CZ & X & $G$ & $D$ & $Q$ \\", r"\midrule",

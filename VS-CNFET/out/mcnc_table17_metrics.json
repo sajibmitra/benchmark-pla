@@ -1,0 +1,37 @@
+{
+  "rd53": {
+    "tara": {
+      "ok": true,
+      "devices": 8564,
+      "counts": {
+        "umg": 0,
+        "ung": 0,
+        "toffoli": 0,
+        "tb": 98,
+        "f2g": 31,
+        "inv": 0
+      },
+      "inverters": 0,
+      "t_plh_ps": 294.81579999999997,
+      "t_phl_ps": 240.535,
+      "pavg_w": 4.32911e-05,
+      "area_um2": 61.4973,
+      "wirelength_um": 195.4234,
+      "cube": "11111",
+      "pulsed": "a",
+      "output": "tb79q",
+      "elapsed_s": 774.9,
+      "error": null,
+      "measures": {
+        "td_inv_r": 1.624054e-08,
+        "td_inv_f": -1.570518e-08,
+        "td_same_r": 2.948158e-10,
+        "td_same_f": 2.40535e-10,
+        "pavg": 4.32911e-05,
+        "p_avg": 4.32911e-05
+      },
+      "deck": "/mnt/HC_Volume_105482360/Data/eda/IEEEAccess2026-RPLA/benchmark-pla/VS-CNFET/decks/rd53_tara.cir",
+      "title": "rd53_tara"
+    }
+  }
+}

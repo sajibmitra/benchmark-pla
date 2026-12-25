@@ -1,0 +1,342 @@
+{
+  "alu4": {
+    "inputs": 14,
+    "products": 651,
+    "counts": {
+      "umg": 0,
+      "ung": 0,
+      "toffoli": 2853,
+      "tb": 0,
+      "f2g": 0,
+      "inv": 0
+    },
+    "inverters": 14,
+    "devices": 85618,
+    "products_stamped": 651,
+    "area_um2": 614.4368,
+    "wirelength_um": 1952.8628
+  },
+  "apex1": {
+    "inputs": 45,
+    "products": 465,
+    "counts": {
+      "umg": 0,
+      "ung": 0,
+      "toffoli": 1167,
+      "tb": 0,
+      "f2g": 0,
+      "inv": 0
+    },
+    "inverters": 42,
+    "devices": 35094,
+    "products_stamped": 465,
+    "area_um2": 251.8765,
+    "wirelength_um": 800.5168
+  },
+  "apex3": {
+    "inputs": 54,
+    "products": 580,
+    "counts": {
+      "umg": 0,
+      "ung": 0,
+      "toffoli": 1229,
+      "tb": 0,
+      "f2g": 0,
+      "inv": 0
+    },
+    "inverters": 48,
+    "devices": 36966,
+    "products_stamped": 580,
+    "area_um2": 265.814,
+    "wirelength_um": 844.3724
+  },
+  "apla": {
+    "inputs": 10,
+    "products": 82,
+    "counts": {
+      "umg": 0,
+      "ung": 0,
+      "toffoli": 133,
+      "tb": 0,
+      "f2g": 0,
+      "inv": 0
+    },
+    "inverters": 10,
+    "devices": 4010,
+    "products_stamped": 82,
+    "area_um2": 28.8458,
+    "wirelength_um": 91.6206
+  },
+  "b2": {
+    "inputs": 16,
+    "products": 307,
+    "counts": {
+      "umg": 0,
+      "ung": 0,
+      "toffoli": 884,
+      "tb": 0,
+      "f2g": 0,
+      "inv": 0
+    },
+    "inverters": 15,
+    "devices": 26550,
+    "products_stamped": 307,
+    "area_um2": 190.5928,
+    "wirelength_um": 605.7106
+  },
+  "b3": {
+    "inputs": 32,
+    "products": 294,
+    "counts": {
+      "umg": 0,
+      "ung": 0,
+      "toffoli": 876,
+      "tb": 0,
+      "f2g": 0,
+      "inv": 0
+    },
+    "inverters": 30,
+    "devices": 26340,
+    "products_stamped": 294,
+    "area_um2": 189.2118,
+    "wirelength_um": 601.2107
+  },
+  "chkn": {
+    "inputs": 29,
+    "products": 561,
+    "counts": {
+      "umg": 0,
+      "ung": 0,
+      "toffoli": 1560,
+      "tb": 0,
+      "f2g": 0,
+      "inv": 0
+    },
+    "inverters": 25,
+    "devices": 46850,
+    "products_stamped": 561,
+    "area_um2": 336.2936,
+    "wirelength_um": 1068.7752
+  },
+  "cordic": {
+    "inputs": 23,
+    "products": 1180,
+    "counts": {
+      "umg": 0,
+      "ung": 0,
+      "toffoli": 4968,
+      "tb": 0,
+      "f2g": 0,
+      "inv": 0
+    },
+    "inverters": 23,
+    "devices": 149086,
+    "products_stamped": 1180,
+    "area_um2": 1069.8411,
+    "wirelength_um": 3400.3376
+  },
+  "dk17": {
+    "inputs": 10,
+    "products": 40,
+    "counts": {
+      "umg": 0,
+      "ung": 0,
+      "toffoli": 88,
+      "tb": 0,
+      "f2g": 0,
+      "inv": 0
+    },
+    "inverters": 10,
+    "devices": 2660,
+    "products_stamped": 40,
+    "area_um2": 19.0882,
+    "wirelength_um": 60.669
+  },
+  "duke2": {
+    "inputs": 22,
+    "products": 122,
+    "counts": {
+      "umg": 0,
+      "ung": 0,
+      "toffoli": 335,
+      "tb": 0,
+      "f2g": 0,
+      "inv": 0
+    },
+    "inverters": 21,
+    "devices": 10092,
+    "products_stamped": 122,
+    "area_um2": 72.6162,
+    "wirelength_um": 230.6281
+  },
+  "e64": {
+    "inputs": 65,
+    "products": 65,
+    "counts": {
+      "umg": 0,
+      "ung": 0,
+      "toffoli": 127,
+      "tb": 0,
+      "f2g": 0,
+      "inv": 0
+    },
+    "inverters": 63,
+    "devices": 3936,
+    "products_stamped": 65,
+    "area_um2": 28.9027,
+    "wirelength_um": 91.2852
+  },
+  "f51m": {
+    "inputs": 8,
+    "products": 81,
+    "counts": {
+      "umg": 0,
+      "ung": 0,
+      "toffoli": 155,
+      "tb": 0,
+      "f2g": 0,
+      "inv": 0
+    },
+    "inverters": 8,
+    "devices": 4666,
+    "products_stamped": 81,
+    "area_um2": 33.5252,
+    "wirelength_um": 106.5182
+  },
+  "ibm": {
+    "inputs": 48,
+    "products": 1301,
+    "counts": {
+      "umg": 0,
+      "ung": 0,
+      "toffoli": 2268,
+      "tb": 0,
+      "f2g": 0,
+      "inv": 0
+    },
+    "inverters": 32,
+    "devices": 68104,
+    "products_stamped": 1301,
+    "area_um2": 489.1063,
+    "wirelength_um": 1554.2104
+  },
+  "misex1": {
+    "inputs": 8,
+    "products": 20,
+    "counts": {
+      "umg": 0,
+      "ung": 0,
+      "toffoli": 36,
+      "tb": 0,
+      "f2g": 0,
+      "inv": 0
+    },
+    "inverters": 8,
+    "devices": 1096,
+    "products_stamped": 20,
+    "area_um2": 7.9209,
+    "wirelength_um": 25.1262
+  },
+  "misex3c": {
+    "inputs": 14,
+    "products": 1206,
+    "counts": {
+      "umg": 0,
+      "ung": 0,
+      "toffoli": 2771,
+      "tb": 0,
+      "f2g": 0,
+      "inv": 0
+    },
+    "inverters": 14,
+    "devices": 83158,
+    "products_stamped": 1206,
+    "area_um2": 596.7558,
+    "wirelength_um": 1896.691
+  },
+  "pdc": {
+    "inputs": 16,
+    "products": 349,
+    "counts": {
+      "umg": 0,
+      "ung": 0,
+      "toffoli": 1184,
+      "tb": 0,
+      "f2g": 0,
+      "inv": 0
+    },
+    "inverters": 16,
+    "devices": 35552,
+    "products_stamped": 349,
+    "area_um2": 255.1212,
+    "wirelength_um": 810.8662
+  },
+  "rd53": {
+    "inputs": 5,
+    "products": 35,
+    "counts": {
+      "umg": 0,
+      "ung": 0,
+      "toffoli": 63,
+      "tb": 0,
+      "f2g": 0,
+      "inv": 0
+    },
+    "inverters": 5,
+    "devices": 1900,
+    "products_stamped": 35,
+    "area_um2": 13.6344,
+    "wirelength_um": 43.335
+  },
+  "ryy6": {
+    "inputs": 16,
+    "products": 144,
+    "counts": {
+      "umg": 0,
+      "ung": 0,
+      "toffoli": 493,
+      "tb": 0,
+      "f2g": 0,
+      "inv": 0
+    },
+    "inverters": 16,
+    "devices": 14822,
+    "products_stamped": 144,
+    "area_um2": 106.5447,
+    "wirelength_um": 338.4772
+  },
+  "table3": {
+    "inputs": 14,
+    "products": 367,
+    "counts": {
+      "umg": 0,
+      "ung": 0,
+      "toffoli": 1541,
+      "tb": 0,
+      "f2g": 0,
+      "inv": 0
+    },
+    "inverters": 14,
+    "devices": 46258,
+    "products_stamped": 367,
+    "area_um2": 332.1294,
+    "wirelength_um": 1055.4661
+  },
+  "table5": {
+    "inputs": 17,
+    "products": 314,
+    "counts": {
+      "umg": 0,
+      "ung": 0,
+      "toffoli": 1770,
+      "tb": 0,
+      "f2g": 0,
+      "inv": 0
+    },
+    "inverters": 17,
+    "devices": 53134,
+    "products_stamped": 314,
+    "area_um2": 381.3456,
+    "wirelength_um": 1212.0034
+  }
+}

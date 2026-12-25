@@ -1,0 +1,625 @@
+{
+  "misex1": {
+    "title": "misex1_nct_shared",
+    "cube": "01000---",
+    "literals": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "pulsed": "b",
+    "output": "pre_b_1_c_0_a_0_d_0_e_0",
+    "counts": {
+      "umg": 0,
+      "ung": 0,
+      "toffoli": 36,
+      "tb": 0,
+      "f2g": 0,
+      "inv": 0
+    },
+    "inverters": 8,
+    "devices": 1096,
+    "t_plh_ps": 251.4982,
+    "t_phl_ps": 179.4187,
+    "pavg_w": 6.295898e-06,
+    "area_um2": 7.9209,
+    "wirelength_um": 25.1262,
+    "ok": true,
+    "error": null,
+    "measures": {
+      "td_inv_r": 1.617942e-08,
+      "td_inv_f": -1.57485e-08,
+      "td_same_r": 2.514982e-10,
+      "td_same_f": 1.794187e-10,
+      "pavg": 6.295898e-06,
+      "p_avg": 6.295898e-06
+    },
+    "deck": "/mnt/HC_Volume_105482360/Data/eda/IEEEAccess2026-RPLA/benchmark-pla/VS-CNFET/decks/misex1_nct_shared.cir",
+    "elapsed_s": 62.0,
+    "boolean_mismatches": 0
+  },
+  "rd53": {
+    "title": "rd53_nct_shared",
+    "cube": "11111",
+    "literals": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "pulsed": "d",
+    "output": "pre_d_1_e_1_c_1_a_1_b_1",
+    "counts": {
+      "umg": 0,
+      "ung": 0,
+      "toffoli": 63,
+      "tb": 0,
+      "f2g": 0,
+      "inv": 0
+    },
+    "inverters": 5,
+    "devices": 1900,
+    "t_plh_ps": 253.90099999999998,
+    "t_phl_ps": 183.5072,
+    "pavg_w": 7.039129e-06,
+    "area_um2": 13.6344,
+    "wirelength_um": 43.335,
+    "ok": true,
+    "error": null,
+    "measures": {
+      "td_inv_r": 1.618351e-08,
+      "td_inv_f": -1.57461e-08,
+      "td_same_r": 2.53901e-10,
+      "td_same_f": 1.835072e-10,
+      "pavg": 7.039129e-06,
+      "p_avg": 7.039129e-06
+    },
+    "deck": "/mnt/HC_Volume_105482360/Data/eda/IEEEAccess2026-RPLA/benchmark-pla/VS-CNFET/decks/rd53_nct_shared.cir",
+    "elapsed_s": 119.7
+  },
+  "dk17": {
+    "title": "dk17_nct_shared",
+    "cube": "1000000011",
+    "literals": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        9,
+        1
+      ]
+    ],
+    "pulsed": "a",
+    "output": "pre_a_1_b_0_c_0_d_0_e_0_f_0_g_0_h_0_i_1_j_1",
+    "counts": {
+      "umg": 0,
+      "ung": 0,
+      "toffoli": 88,
+      "tb": 0,
+      "f2g": 0,
+      "inv": 0
+    },
+    "inverters": 10,
+    "devices": 2660,
+    "t_plh_ps": 479.1603,
+    "t_phl_ps": 411.5799,
+    "pavg_w": 7.414862e-06,
+    "area_um2": 19.0882,
+    "wirelength_um": 60.669,
+    "ok": true,
+    "error": null,
+    "measures": {
+      "td_inv_r": 1.641158e-08,
+      "td_inv_f": -1.552084e-08,
+      "td_same_r": 4.791603e-10,
+      "td_same_f": 4.115799e-10,
+      "pavg": 7.414862e-06,
+      "p_avg": 7.414862e-06
+    },
+    "deck": "/mnt/HC_Volume_105482360/Data/eda/IEEEAccess2026-RPLA/benchmark-pla/VS-CNFET/decks/dk17_nct_shared.cir",
+    "elapsed_s": 186.4
+  },
+  "e64": {
+    "title": "e64_nct_shared",
+    "cube": "00000000000000000000000000010100000000000000000000000000000000000",
+    "literals": [
+      [
+        29,
+        1
+      ],
+      [
+        15,
+        0
+      ],
+      [
+        37,
+        0
+      ],
+      [
+        28,
+        0
+      ],
+      [
+        43,
+        0
+      ],
+      [
+        14,
+        0
+      ],
+      [
+        58,
+        0
+      ],
+      [
+        10,
+        0
+      ],
+      [
+        50,
+        0
+      ],
+      [
+        40,
+        0
+      ],
+      [
+        39,
+        0
+      ],
+      [
+        46,
+        0
+      ],
+      [
+        60,
+        0
+      ],
+      [
+        25,
+        0
+      ],
+      [
+        24,
+        0
+      ],
+      [
+        11,
+        0
+      ],
+      [
+        30,
+        0
+      ],
+      [
+        56,
+        0
+      ],
+      [
+        47,
+        0
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        62,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        26,
+        0
+      ],
+      [
+        41,
+        0
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        22,
+        0
+      ],
+      [
+        18,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        51,
+        0
+      ],
+      [
+        35,
+        0
+      ],
+      [
+        55,
+        0
+      ],
+      [
+        61,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        42,
+        0
+      ],
+      [
+        59,
+        0
+      ],
+      [
+        17,
+        0
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        34,
+        0
+      ],
+      [
+        33,
+        0
+      ],
+      [
+        54,
+        0
+      ],
+      [
+        53,
+        0
+      ],
+      [
+        31,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        45,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        49,
+        0
+      ],
+      [
+        48,
+        0
+      ],
+      [
+        57,
+        0
+      ],
+      [
+        64,
+        0
+      ],
+      [
+        63,
+        0
+      ],
+      [
+        12,
+        0
+      ],
+      [
+        36,
+        0
+      ],
+      [
+        21,
+        0
+      ],
+      [
+        52,
+        0
+      ],
+      [
+        16,
+        0
+      ],
+      [
+        20,
+        0
+      ],
+      [
+        13,
+        0
+      ],
+      [
+        32,
+        0
+      ],
+      [
+        19,
+        0
+      ],
+      [
+        23,
+        0
+      ],
+      [
+        38,
+        0
+      ],
+      [
+        44,
+        0
+      ],
+      [
+        27,
+        1
+      ]
+    ],
+    "pulsed": "x29",
+    "output": "pre_x29_1_x15_0_x37_0_x28_0_x43_0_x14_0_x58_0_x10_0_x50_0_x40_0_x39_0_x46_0_x60_0_x25_0_x24_0_x11_0_x30_0_x56_0_x47_0_x8_0_x7_0_x62_0_x3_0_x26_0_x41_0_x6_0_x22_0_x18_0_x0_0_x51_0_x35_0_x55_0_x61_0_x4_0_x42_0_x59_0_x17_0_x9_0_x34_0_x33_0_x54_0_x53_0_x31_0_x5_0_x45_0_x2_0_x1_0_x49_0_x48_0_x57_0_x64_0_x63_0_x12_0_x36_0_x21_0_x52_0_x16_0_x20_0_x13_0_x32_0_x19_0_x23_0_x38_0_x44_0_x27_1",
+    "counts": {
+      "umg": 0,
+      "ung": 0,
+      "toffoli": 127,
+      "tb": 0,
+      "f2g": 0,
+      "inv": 0
+    },
+    "inverters": 63,
+    "devices": 3936,
+    "t_plh_ps": 3046.963,
+    "t_phl_ps": 3053.0769999999998,
+    "pavg_w": 2.639591e-05,
+    "area_um2": 28.9027,
+    "wirelength_um": 91.2852,
+    "ok": true,
+    "error": null,
+    "measures": {
+      "td_inv_r": 1.905308e-08,
+      "td_inv_f": -1.295304e-08,
+      "td_same_r": 3.046963e-09,
+      "td_same_f": 3.053077e-09,
+      "pavg": 2.639591e-05,
+      "p_avg": 2.639591e-05
+    },
+    "deck": "/mnt/HC_Volume_105482360/Data/eda/IEEEAccess2026-RPLA/benchmark-pla/VS-CNFET/decks/e64_nct_shared.cir",
+    "elapsed_s": 354.7
+  },
+  "apla": {
+    "title": "apla_nct_shared",
+    "cube": "1000000111",
+    "literals": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        9,
+        1
+      ]
+    ],
+    "pulsed": "a",
+    "output": "pre_a_1_b_0_c_0_d_0_e_0_f_0_g_0_i_1_h_1_j_1",
+    "counts": {
+      "umg": 0,
+      "ung": 0,
+      "toffoli": 133,
+      "tb": 0,
+      "f2g": 0,
+      "inv": 0
+    },
+    "inverters": 10,
+    "devices": 4010,
+    "t_plh_ps": 480.5118,
+    "t_phl_ps": 413.3175,
+    "pavg_w": 7.953383e-06,
+    "area_um2": 28.8458,
+    "wirelength_um": 91.6206,
+    "ok": true,
+    "error": null,
+    "measures": {
+      "td_inv_r": 1.641332e-08,
+      "td_inv_f": -1.551949e-08,
+      "td_same_r": 4.805118e-10,
+      "td_same_f": 4.133175e-10,
+      "pavg": 7.953383e-06,
+      "p_avg": 7.953383e-06
+    },
+    "deck": "/mnt/HC_Volume_105482360/Data/eda/IEEEAccess2026-RPLA/benchmark-pla/VS-CNFET/decks/apla_nct_shared.cir",
+    "elapsed_s": 322.2
+  },
+  "f51m": {
+    "title": "f51m_nct_shared",
+    "cube": "11100111",
+    "literals": [
+      [
+        4,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "pulsed": "e",
+    "output": "pre_e_0_d_0_f_1_c_1_g_1_b_1_h_1_a_1",
+    "counts": {
+      "umg": 0,
+      "ung": 0,
+      "toffoli": 155,
+      "tb": 0,
+      "f2g": 0,
+      "inv": 0
+    },
+    "inverters": 8,
+    "devices": 4666,
+    "t_plh_ps": 382.8116,
+    "t_phl_ps": 380.9443,
+    "pavg_w": 1.192784e-05,
+    "area_um2": 33.5252,
+    "wirelength_um": 106.5182,
+    "ok": true,
+    "error": null,
+    "measures": {
+      "td_inv_r": 3.828116e-10,
+      "td_inv_f": 3.809443e-10,
+      "td_same_r": -1.561906e-08,
+      "td_same_f": 1.638281e-08,
+      "pavg": 1.192784e-05,
+      "p_avg": 1.192784e-05
+    },
+    "deck": "/mnt/HC_Volume_105482360/Data/eda/IEEEAccess2026-RPLA/benchmark-pla/VS-CNFET/decks/f51m_nct_shared.cir",
+    "elapsed_s": 384.9
+  }
+}

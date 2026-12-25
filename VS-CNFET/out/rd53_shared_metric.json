@@ -1,0 +1,54 @@
+{
+  "title": "rd53_shared",
+  "cube": "11111",
+  "literals": [
+    [
+      3,
+      1
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "pulsed": "d",
+  "output": "pre_d_1_e_1_c_1_a_1_b_1",
+  "counts": {
+    "umg": 62,
+    "ung": 1,
+    "toffoli": 0,
+    "tb": 0,
+    "f2g": 0,
+    "inv": 0
+  },
+  "inverters": 5,
+  "devices": 3144,
+  "t_plh_ps": 259.863,
+  "t_phl_ps": 191.77960000000002,
+  "pavg_w": 9.260886e-06,
+  "area_um2": 22.6033,
+  "wirelength_um": 71.8046,
+  "ok": true,
+  "error": null,
+  "measures": {
+    "td_inv_r": 1.619178e-08,
+    "td_inv_f": -1.574014e-08,
+    "td_same_r": 2.59863e-10,
+    "td_same_f": 1.917796e-10,
+    "pavg": 9.260886e-06,
+    "p_avg": 9.260886e-06
+  },
+  "deck": "/mnt/HC_Volume_105482360/Data/eda/IEEEAccess2026-RPLA/benchmark-pla/VS-CNFET/decks/rd53_shared.cir"
+}

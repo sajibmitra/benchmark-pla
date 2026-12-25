@@ -1,0 +1,56 @@
+{
+  "title": "misex1_nct_shared",
+  "cube": "01000---",
+  "literals": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      4,
+      0
+    ]
+  ],
+  "pulsed": "b",
+  "output": "pre_b_1_c_0_a_0_d_0_e_0",
+  "counts": {
+    "umg": 0,
+    "ung": 0,
+    "toffoli": 36,
+    "tb": 0,
+    "f2g": 0,
+    "inv": 0
+  },
+  "inverters": 8,
+  "devices": 1096,
+  "t_plh_ps": 251.4982,
+  "t_phl_ps": 179.4187,
+  "pavg_w": 6.295898e-06,
+  "area_um2": 7.9209,
+  "wirelength_um": 25.1262,
+  "ok": true,
+  "error": null,
+  "measures": {
+    "td_inv_r": 1.617942e-08,
+    "td_inv_f": -1.57485e-08,
+    "td_same_r": 2.514982e-10,
+    "td_same_f": 1.794187e-10,
+    "pavg": 6.295898e-06,
+    "p_avg": 6.295898e-06
+  },
+  "deck": "/mnt/HC_Volume_105482360/Data/eda/IEEEAccess2026-RPLA/benchmark-pla/VS-CNFET/decks/misex1_nct_shared.cir",
+  "elapsed_s": 62.0,
+  "boolean_mismatches": 0
+}

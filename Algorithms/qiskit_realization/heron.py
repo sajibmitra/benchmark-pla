@@ -48,7 +48,11 @@ def load_cover(text):
 
 
 def plan(n, m, products, order, share):
-    """Return a complete schedule over positive-control CX, CCX, and X."""
+    """Return a complete schedule over positive-control CX, CCX, and X.
+
+    Each AND is one Toffoli. A negative control is conjugated by X before and
+    after that Toffoli. Shared and independent prefixes use the same gate.
+    """
     terms = {cube: tuple((j, int(cube[j])) for j in order if cube[j] != "-")
              for cube in products}
     keys = sorted({("" if share else cube, full[:i])
@@ -63,15 +67,9 @@ def plan(n, m, products, order, share):
             parent, parent_polarity = prefix[0]
         else:
             parent, parent_polarity = rails[owner, prefix[:-1]], 1
-        if share and not (parent_polarity or polarity):
-            # UNG toggles the target by OR; a target X changes OR to NOR.
-            forward.extend(((parent, target), (literal, target), (parent, literal, target), (target,)))
-            continue
+        # One mixed-polarity Toffoli per prefix. A negative control is an X pair.
         negative = [(wire,) for wire, bit in ((parent, parent_polarity), (literal, polarity)) if not bit]
         forward.extend(negative)
-        if share:
-            # UMG(a,b,t) = (a,b xor t,t xor a(b xor t)).
-            forward.append((target, literal))
         forward.append((parent, literal, target))
         forward.extend(reversed(negative))
     for cube in sorted(terms):
@@ -151,7 +149,7 @@ def latex_table(rows):
     lines = [
         r"\begin{tabular}{@{}lrrrrrr@{}}", r"\toprule",
         r" & \multicolumn{3}{c}{Existing: NCT~\cite{shende2006,fazel2007esop}}"
-        r" & \multicolumn{3}{c}{Proposed: Prefix Cube} \\",
+        r" & \multicolumn{3}{c}{Proposed: NCT prefix sharing} \\",
         r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}",
         r"\textbf{Cover} & $G$ & $D$ & $Q$ & $G$ & $D$ & $Q$ \\", r"\midrule",
     ]
