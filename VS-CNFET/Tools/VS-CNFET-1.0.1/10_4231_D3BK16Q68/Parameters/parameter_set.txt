@@ -1,0 +1,17 @@
+In the Stanford VSCNFET model, the empirical parameter extracted from experiments and NEGF-based numerical simulations are embedded in the model source code. The inputs to the VSCNFET model are FET design parameters such as gate length, gate oxide thickness, and CNT diameter. A sample input parameter set is given as follows:
+
+Lg      = 11.7e-9;
+Lc      = 12.9e-9;
+Lext    = 3.2e-9;
+W       = 1e-6;
+tox     = 3e-9;
+kox     = 23;
+geo     = 1;
+Hg      = 20e-9;
+kspa    = 7.5;
+dcnt    = 1.2e-9;
+cspa    = 10e-9;
+Efsd    = 0.258;
+Vfb     = 0.015;
+
+Users can find the extracted parameters from the experiments in the experimental data folder along with the extractor scripts in MATLAB.

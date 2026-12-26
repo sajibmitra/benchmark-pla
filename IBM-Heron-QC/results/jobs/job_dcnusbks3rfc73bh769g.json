@@ -1,0 +1,53 @@
+{
+  "timestamp_utc": "20261226T164108Z",
+  "benchmark": "rd53",
+  "method": "hong",
+  "circuit": "rd53_full_cover_hong_level2",
+  "manuscript_ref": "Full-cover Prefix-Cube / NCT Heron circuit",
+  "backend": "ibm_kingston",
+  "input_bits": 0,
+  "input_bits_bin": "00000",
+  "expected_output_bits": 0,
+  "expected_output_bin": "000",
+  "shots": 256,
+  "gate_counts": {
+    "rz": 3165,
+    "sx": 2910,
+    "cz": 1487,
+    "x": 454
+  },
+  "unrouted": {
+    "ops": 8016,
+    "depth": 3166,
+    "qubits": 129
+  },
+  "isa": {
+    "ops": 24832,
+    "depth": 6256,
+    "qubits": 136,
+    "max_physical_index": 151,
+    "backend_qubits": 156
+  },
+  "scope": "full",
+  "shared_prefix": "",
+  "rank_1": "",
+  "rank_2": "",
+  "pattern_1": "",
+  "pattern_2": "",
+  "dry_run": false,
+  "transpile_only": false,
+  "job_id": "dcnusbks3rfc73bh769g",
+  "usage": "0",
+  "counts": {
+    "011": 24,
+    "010": 43,
+    "110": 16,
+    "111": 12,
+    "001": 44,
+    "000": 69,
+    "101": 22,
+    "100": 26
+  },
+  "mode_output_bin": "000",
+  "match_expected": true
+}

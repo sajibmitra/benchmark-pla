@@ -99,9 +99,13 @@ def print_capacity(limit: int, scopes: tuple[str, ...]) -> None:
         label = "Two-product" if scope == "two_product" else "Full-cover"
         print(f"{label} logical widths versus {limit} qubits")
         for name in COVER_NAMES:
-            widths = {method: scope_width(scope, name, method) for method in ("nct", "trie")}
+            methods = ("nct", "hong", "trie")
+            widths = {method: scope_width(scope, name, method) for method in methods}
             fit = ",".join(method for method, width in widths.items() if width <= limit) or "none"
-            print(f"{name:8s} nct={widths['nct']:5d} trie={widths['trie']:5d} fits={fit}")
+            print(
+                f"{name:8s} nct={widths['nct']:5d} hong={widths['hong']:5d} "
+                f"trie={widths['trie']:5d} fits={fit}"
+            )
         if scope != scopes[-1]:
             print()
 
@@ -304,7 +308,7 @@ def main():
     )
     parser.add_argument(
         "--method",
-        choices=("nct", "trie", "both"),
+        choices=("nct", "hong", "trie", "both"),
         default=None,
         help="Realization to run (default: both when --benchmark is set)",
     )
@@ -401,7 +405,10 @@ def main():
     except ImportError:  # pragma: no cover
         from qiskit_ibm_runtime import Sampler
 
-    service_kwargs = {}
+    service_kwargs = {"channel": "ibm_quantum_platform"}
+    token = os.environ.get("IBM_QUANTUM_TOKEN")
+    if token:
+        service_kwargs["token"] = token
     if args.instance:
         service_kwargs["instance"] = args.instance
     service = QiskitRuntimeService(**service_kwargs)

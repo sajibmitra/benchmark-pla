@@ -1,0 +1,10 @@
+Stanford Virtual-Source Carbon Nanotube Field-Effect Transistors (VSCNFET) Model
+Version 1.0.1
+
+Authors: 
+Chi-Shuen Lee
+H.-S. Philip Wong
+Dept. of Electrical Engineering, Stanford University
+
+Abstract:
+The Stanford Virtual-Source Carbon Nanotube Field-Effect Transistors (VSCNFET) model is a semi-empirical compact model for CNFETs that captures the dimensional scaling properties and includes parasitic resistance, capacitance, and tunneling leakage currents. The VSCNFET model aims to assess the potentials of CNFET technology for the sub-10-nm technology nodes.

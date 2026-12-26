@@ -24,12 +24,21 @@ BASIS = ("rz", "sx", "cz", "x")
 
 sys.path.insert(0, str(HERON_DIR))
 from heron import NAMES, check, compile_heron, load_cover, plan  # noqa: E402
+from hypergraph_match import circuit_gates, gates_to_ops, load_templates, optimize  # noqa: E402
 from two_product import reduce_cover  # noqa: E402
 
 TABLE_XI_NAMES = tuple(NAMES)
 TWO_PRODUCT_NAMES = TABLE_XI_NAMES
-METHODS = ("nct", "trie")
+METHODS = ("nct", "hong", "trie")
 HERON_QUBITS = 156
+_TEMPLATES = None
+
+
+def _templates():
+    global _TEMPLATES
+    if _TEMPLATES is None:
+        _TEMPLATES = load_templates()
+    return _TEMPLATES
 
 
 @dataclass(frozen=True)
@@ -140,6 +149,9 @@ def build_two_product(
     info = load_two_product(benchmark)
     n, m = info["n"], info["m"]
     out, operations = plan(n, m, info["reduced"], range(n), share=(method == "trie"))
+    if method == "hong":
+        gates, _passes = optimize(circuit_gates(operations), out + m, _templates())
+        operations = gates_to_ops(gates)
     check(n, m, list(info["reduced"].items()), out, operations)
     circuit = compile_heron(out + m, operations, optimization_level=optimization_level)
     counts = {g: circuit.count_ops().get(g, 0) for g in BASIS}

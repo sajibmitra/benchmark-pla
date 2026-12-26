@@ -1,0 +1,7 @@
+This folder contains the Matlab files in which the Stanford virtual source carbon nanotube field-effect transistor (VSCNFET) model is implemented. The users are encouraged to run "Demo_IV.m" and "Demo_CV.m" to generate I-V and C-V curves and get familiar with the functions.
+
+The main function is contained in the "vscnfet_1_0_1.m", which takes the device dimensions and CNT diameter as the inputs, and outputs are the drain current and terminal charges. To account for the series resistance, the VSCNFET_1_0_0.m solves the drain current using an internal solver for. On the other hand, the VSCNFET_1_0_0_woi.m solves the drain current using an approximate solution to avoid numerical iterations, resulting in much higher computational efficiency. The approximation should hold as long as the voltage drop on the series resistance is not significant. 
+
+The Matlab version of the VSCNFET version 1.0.1 only provides n-type CNFETs. The Verilog-A version instead provides both n-type and p-type CNFETs.
+
+The calculation of the tunneling current involves for-loop for numerical integrals. The simulation can run much faster by setting SDTmod = 0 and BTBTmod = 0, which turns the tunneling currents off.

@@ -1,0 +1,73 @@
+DUT d g s
+
+model DUT cntfet currmod=1 \
+idstn=0.36112 \
+vthin=0.5 \
+vth0in=80.162 \
+athin=32.829 \
+sthin=0.99 \
+idstp=0 \
+vthip=0 \
+vth0ip=1 \
+athip=1 \
+sthip=0.5 \
+vdcr=0.185 \
+betdcr=0.9 \
+smss=10 \
+facss=1 \
+rscs=2.142 \
+rdcs=2.142 \
+chargemod=1 \
+ctn0=6.1173e-14 \
+ctp0=0 \
+pqsd=0.5 \
+vthqs=-0.49 \
+vth0qs=0.45 \
+athqs=0.5 \
+vthqd=0.29 \
+vth0qd=1.55 \
+athqd=0.5 \
+rmta=0 \
+amto=0 \
+cmt=0 \
+pqmt=0.49425 \
+rscm=0 \
+rdcm=0 \
+rsf=0 \
+rdf=0 \
+rg=5.88 \
+cgspar1=0 \
+cgdpar1=0 \
+cgspar2=4.2e-14 \
+cgdpar2=2.856e-14 \
+cdspar=5.292e-14 \
+tnom=26.85 \
+rths=0 \
+rthm=0 \
+zetrmta=0 \
+zetamto=0 \
+alvthin=0 \
+alvth0in=0 \
+alvthip=0 \
+alvth0ip=0 \
+alidst=0 \
+alct0=0 \
+alvthqs=0 \
+alvth0qs=0 \
+alvthqd=0 \
+alvth0qd=0 \
+alrscon=0 \
+alrmcon=0 \
+fanof=1 \
+fanofmt=1 \
+hoogef=0.002 \
+beta_fn=1 \
+atrap=0 \
+btrap=0 \
+ctrap=0 \
+w0trap=0 \
+strap=0 \
+
+
+
+ ;end

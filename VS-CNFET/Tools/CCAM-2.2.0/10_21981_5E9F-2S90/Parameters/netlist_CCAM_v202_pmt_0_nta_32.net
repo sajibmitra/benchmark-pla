@@ -1,0 +1,17 @@
+.SUBCKT TRA1   1   2   3
+M     1   2   3  cntfet 
++ idstn=1.5296 vthin=-0.17594 vth0in=35.662 athin=18.029 sthin=0.2 
++ idstp=0 vthip=-0.032389 vth0ip=84.762 athip=9.0461 sthip=0.2 
++ vdcr=2.0132  betdcr=1.0266 smss=10 facss=1 rscs=4.5482  rdcs=2.0386 
++ ctn0=1.194e-12 ctp0=1.194e-12  vthqs=-0.1 vth0qs=0.66693 athqs=3 
++ vthqd=-1.1  vth0qd=3.0386  athqd=2.6667 pqsd=0.16667 
++ rmta=0 amto=26.432 cmt=0 pqmt=0.49425 rscm=0 rdcm=0 
++ fanof=1.0 fanofmt=1.0 hoogef=2e-3 beta_fn=1 
++ rsf=0.001 rdf=0.001 rg=1 cgspar1=0 cgdpar1=3e-14 cgspar2=8e-14 cgdpar2=3e-14 cdspar=2e-14 
++ tnom=26.85 rths=0 rthm=0 zetrmta=0 zetamto=0 
++ alvthin=0 alvth0in=0 alvthip=0 alvth0ip=0 
++ alidst=0 alct0=0 alvthqs=0 alvth0qs=0 alvthqd=0 alvth0qd=0 
++ alrscon=0 alrmcon=0 
++ atrap=0 btrap=0 ctrap=0 w0trap=0 strap=0 
+
+.ENDS  TRA1

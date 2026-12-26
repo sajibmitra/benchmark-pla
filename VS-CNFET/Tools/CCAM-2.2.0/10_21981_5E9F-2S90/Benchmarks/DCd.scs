@@ -1,0 +1,22 @@
+simulator lang=spectre 
+global 0
+
+ahdl_include "CCAM_v202.va"
+
+simulator1Options options temp=27 saveahdlvars=selected try_fast_op=no 
+include "netlist_CCAM_v202_single_tube_franklin_100nm.net"
+MCNT1 (d  g  s) TRA1
+parameters p1=1
+parameters p2=2
+
+
+
+V1 (d 0) vsource dc=p1  type=dc
+V2 (g 0) vsource dc=p2  type=dc
+V3 (s 0) vsource dc=0 type=dc
+
+
+swpV1 sweep param=p2 values=[0 0.5 1 2 ] {
+analysisDC dc param=p1 start=0 stop=1 step=0.01
+}
+save p2 V3:p
